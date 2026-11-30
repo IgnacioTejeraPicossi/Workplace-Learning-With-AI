@@ -8,6 +8,11 @@ pydantic[email]
 httpx==0.25.2
 requests==2.31.0
 
+# Web search — DuckDuckGo (handles the vqd anti-bot flow the raw HTML endpoint
+# blocks with HTTP 202). Used by backend/simple_web_search.py (Map of Knowledge,
+# AGI Hub Live Signals, Andrés web research, etc.).
+ddgs==9.16.1
+
 # Authentication & Security
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4

@@ -2,10 +2,18 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List, Dict
 from urllib.parse import quote_plus
-import httpx
-import re
 import asyncio
 import time
+
+# DuckDuckGo search via the `ddgs` library. The raw html.duckduckgo.com scrape
+# is blocked server-side (HTTP 202 anti-bot), so plain httpx returns 0 results.
+# `ddgs` performs the proper vqd-token flow DuckDuckGo expects and returns real
+# results. Optional import so the module still loads (honest empty results) if
+# the dependency is missing.
+try:
+    from ddgs import DDGS
+except Exception:  # pragma: no cover - dependency missing
+    DDGS = None
 
 router = APIRouter()
 
@@ -18,100 +26,62 @@ class SearchResult(BaseModel):
     url: str
     snippet: str
 
+def _ddgs_text_sync(query: str, limit: int):
+    """Blocking ddgs text search — run via asyncio.to_thread.
+
+    Returns the raw ddgs result dicts ([{title, href, body}, ...]).
+    """
+    with DDGS() as ddgs:
+        return list(ddgs.text(query, max_results=limit))
+
+
 @router.post("/simple-search")
 async def simple_web_search(request: SimpleSearchRequest):
-    """Simple web search using DuckDuckGo (no API key required)"""
+    """Web search using DuckDuckGo via the `ddgs` library (no API key required).
+
+    Uses the user's query verbatim. `ddgs` handles DuckDuckGo's vqd anti-bot
+    flow, so it returns real results where the old raw html.duckduckgo.com
+    scrape only got an HTTP 202 challenge page (0 results). On throttling or a
+    network error we return an honest empty result set plus a link to run the
+    same query on DuckDuckGo — the frontend renders a localized "no results"
+    state. Response shape is unchanged (results / query / provider / fallback_url).
+    """
+    query = (request.topic or "").strip()
+    if not query:
+        raise HTTPException(status_code=422, detail="Empty search query")
+    limit = request.limit or 10
+    ddg_url = f"https://duckduckgo.com/?q={quote_plus(query)}"
+
+    if DDGS is None:
+        print("⚠️ ddgs library not installed — returning empty web-search results")
+        return {"results": [], "query": query, "provider": "DuckDuckGo", "fallback_url": ddg_url}
+
     try:
-        # Use the user's query verbatim. (Previously we appended
-        # "best practices tutorial guide" to every query, which skewed all
-        # results toward tutorials and broke news/factual/fresh lookups.)
-        query = (request.topic or "").strip()
-        if not query:
-            raise HTTPException(status_code=422, detail="Empty search query")
-        url = "https://html.duckduckgo.com/html/"
-        params = {"q": query}
-
-        # Use a realistic, current user agent to avoid blocking.
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml",
-            "Accept-Language": "en-US,en;q=0.9",
-        }
-
-        async with httpx.AsyncClient(timeout=15, follow_redirects=True) as client:
-            # POST (form submit) instead of GET: DuckDuckGo answers a GET to the
-            # html endpoint with a 202 anti-bot "please wait" page (0 results),
-            # but returns real results to the POST form submission.
-            response = await client.post(url, headers=headers, data=params)
-            response.raise_for_status()
-
-            # A 202 (or any non-200) is DuckDuckGo's rate-limit / challenge page,
-            # not results — treat it as an honest "no results" instead of parsing
-            # the challenge HTML into garbage.
-            if response.status_code != 200:
-                print(f"⚠️ DuckDuckGo returned status {response.status_code} for: {query}")
-                ddg_url = f"https://duckduckgo.com/?q={quote_plus(query)}"
-                return {"results": [], "query": query, "provider": "DuckDuckGo", "fallback_url": ddg_url}
-
-            # Parse HTML response to extract search results
-            html_content = response.text
-            
-            # Extract results using regex patterns for DuckDuckGo HTML
-            results = []
-            
-            # Pattern for DuckDuckGo result links
-            # Look for links with class "result__a" or similar
-            link_pattern = r'<a[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]*)"[^>]*>([^<]*)</a>'
-            snippet_pattern = r'<a[^>]*class="[^"]*result__snippet[^"]*"[^>]*>([^<]*)</a>'
-            
-            # Find all links
-            links = re.findall(link_pattern, html_content)
-            snippets = re.findall(snippet_pattern, html_content)
-            
-            # Process results (limit to requested amount)
-            for i, (url, title) in enumerate(links[:request.limit]):
-                if url.startswith('/'):
-                    # Skip internal DuckDuckGo links
-                    continue
-                    
-                # Clean up the title
-                title = re.sub(r'<[^>]+>', '', title).strip()
-                
-                # Get snippet if available
-                snippet = ""
-                if i < len(snippets):
-                    snippet = re.sub(r'<[^>]+>', '', snippets[i]).strip()
-                
-                # Skip if no meaningful content
-                if not title or len(title) < 10:
-                    continue
-                
-                results.append(SearchResult(
-                    title=title,
-                    url=url,
-                    snippet=snippet[:200] + "..." if len(snippet) > 200 else snippet
-                ))
-            
-            # If parsing yielded nothing, be honest: return an empty result set
-            # (the frontend shows a localized "no results" state) plus a link to
-            # run the same query on DuckDuckGo. Previously this fabricated 10
-            # fake, English-only "results" that looked real but were not.
-            if not results:
-                print(f"⚠️ DuckDuckGo parsing returned no results for: {query}")
-                ddg_url = f"https://duckduckgo.com/?q={quote_plus(query)}"
-                return {
-                    "results": [],
-                    "query": query,
-                    "provider": "DuckDuckGo",
-                    "fallback_url": ddg_url,
-                }
-
-            return {"results": results[:request.limit], "query": query, "provider": "DuckDuckGo"}
-            
-    except httpx.HTTPStatusError as e:
-        raise HTTPException(status_code=e.response.status_code, detail=f"Search API error: {e}")
+        # ddgs is synchronous/blocking — run it off the event loop.
+        raw = await asyncio.to_thread(_ddgs_text_sync, query, limit)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Search failed: {str(e)}")
+        # DuckDuckGo throttling (rate limit) or a network error — be honest.
+        print(f"⚠️ ddgs search failed for '{query}': {type(e).__name__}: {e}")
+        return {"results": [], "query": query, "provider": "DuckDuckGo", "fallback_url": ddg_url}
+
+    results = []
+    for item in raw[:limit]:
+        title = (item.get("title") or "").strip()
+        url = (item.get("href") or item.get("url") or "").strip()
+        snippet = (item.get("body") or item.get("snippet") or "").strip()
+        if not url or not title:
+            continue
+        results.append(SearchResult(
+            title=title,
+            url=url,
+            snippet=(snippet[:200] + "...") if len(snippet) > 200 else snippet,
+        ))
+
+    if not results:
+        print(f"⚠️ ddgs returned no usable results for: {query}")
+        return {"results": [], "query": query, "provider": "DuckDuckGo", "fallback_url": ddg_url}
+
+    return {"results": results[:limit], "query": query, "provider": "DuckDuckGo"}
 
 @router.get("/search-health")
 async def search_health():
