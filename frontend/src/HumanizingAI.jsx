@@ -260,6 +260,19 @@ const BeforeAfterDiff = ({ original, humanized, t }) => {
   );
 };
 
+/** P1 — Reusable "citizen audit, not certification" framing banner, shown in the
+    Test and Humanity-Report tabs. Reflects Carlos Castro's framing of the Test
+    Humanitas as an exploratory citizen audit, not a closed methodology. */
+const CitizenAuditBanner = ({ t }) => (
+  <div style={{ display: 'flex', gap: 12, background: '#eff6ff', border: '1px solid #bfdbfe', borderLeft: '4px solid #2563eb', borderRadius: 12, padding: '12px 16px', marginBottom: 20 }}>
+    <span style={{ fontSize: 18, lineHeight: 1.3 }}>👥</span>
+    <div>
+      <p style={{ color: '#1e40af', fontSize: 12, fontWeight: 800, margin: '0 0 3px' }}>{t('humanizingAiModule.common.citizenAuditTitle')}</p>
+      <p style={{ color: '#374151', fontSize: 11.5, lineHeight: 1.55, margin: 0 }}>{t('humanizingAiModule.common.citizenAuditBody')}</p>
+    </div>
+  </div>
+);
+
 const TabHumanize = () => {
   const { t, i18n } = useTranslation();
   const [rawResponse, setRawResponse] = useState('');
@@ -543,6 +556,9 @@ const TabTestHumanitas = () => {
       <h2 style={{ color: '#111827', fontSize: 22, fontWeight: 800, margin: '0 0 4px' }}>{t('humanizingAiModule.testHumanitas.title')}</h2>
       <p style={{ color: '#6b7280', fontSize: 13, marginBottom: 24 }}>{t('humanizingAiModule.testHumanitas.subtitle')}</p>
 
+      {/* P1 — citizen audit, not certification */}
+      <CitizenAuditBanner t={t} />
+
       {/* Ethical floor ("suelo ético") — reference for the evaluator */}
       {catalogue?.ethical_floor?.length > 0 && (
         <details style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 14, padding: '14px 18px', marginBottom: 20 }}>
@@ -555,6 +571,14 @@ const TabTestHumanitas = () => {
           </ol>
         </details>
       )}
+
+      {/* P4 — what the test measures and what it does not */}
+      <details style={{ background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: 14, padding: '14px 18px', marginBottom: 20 }}>
+        <summary style={{ cursor: 'pointer', color: '#374151', fontSize: 13, fontWeight: 700 }}>
+          ℹ️ {t('humanizingAiModule.testHumanitas.measuresTitle')}
+        </summary>
+        <p style={{ color: '#4b5563', fontSize: 12, margin: '8px 0 0', lineHeight: 1.6 }}>{t('humanizingAiModule.testHumanitas.measuresBody')}</p>
+      </details>
 
       {/* Config panel */}
       <div style={{ background: '#ffffff', border: '1px solid #e5e7eb', borderRadius: 16, padding: '20px 24px', marginBottom: 24, boxShadow: '0 1px 4px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -627,22 +651,38 @@ const TabTestHumanitas = () => {
       {!result && Object.keys(rubric).length > 0 && (
         <div style={{ marginBottom: 24 }}>
           <SectionLabel index={4} label={t('humanizingAiModule.testHumanitas.rubricTitle')} />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 10 }}>
-            {Object.entries(rubric).map(([key, r], i) => {
-              const colors  = ['#4f46e5','#059669','#2563eb','#d97706','#7c3aed'];
-              const lights  = ['#eef2ff','#ecfdf5','#eff6ff','#fffbeb','#f5f3ff'];
-              const borders = ['#c7d2fe','#a7f3d0','#bfdbfe','#fde68a','#ddd6fe'];
-              const c = colors[i]; const l = lights[i]; const b = borders[i];
-              return (
-                <div key={key} style={{ background: l, border: `1px solid ${b}`, borderTop: `3px solid ${c}`, borderRadius: 10, padding: '12px 14px', textAlign: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.04)' }}>
-                  <div style={{ color: c, fontWeight: 900, fontSize: 16, marginBottom: 4 }}>{key}</div>
-                  <div style={{ color: '#4b5563', fontSize: 10, lineHeight: 1.4 }}>
-                    {t(`humanizingAiModule.testHumanitas.rubric.${key}`, { defaultValue: r.name })}
-                  </div>
+          {(() => {
+            const colors  = ['#4f46e5','#059669','#2563eb','#d97706','#7c3aed'];
+            const lights  = ['#eef2ff','#ecfdf5','#eff6ff','#fffbeb','#f5f3ff'];
+            const borders = ['#c7d2fe','#a7f3d0','#bfdbfe','#fde68a','#ddd6fe'];
+            const card = (key, r, i) => (
+              <div key={key} style={{ background: lights[i], border: `1px solid ${borders[i]}`, borderTop: `3px solid ${colors[i]}`, borderRadius: 10, padding: '12px 14px', textAlign: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.04)' }}>
+                <div style={{ color: colors[i], fontWeight: 900, fontSize: 16, marginBottom: 4 }}>{key}</div>
+                <div style={{ color: '#4b5563', fontSize: 10, lineHeight: 1.4 }}>
+                  {t(`humanizingAiModule.testHumanitas.rubric.${key}`, { defaultValue: r.name })}
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+            const entries = Object.entries(rubric);
+            return (
+              <>
+                {/* P2 — the three core questions (C1–C3) framed as the heart of the rubric */}
+                <p style={{ color: '#111827', fontSize: 13, fontWeight: 800, margin: '0 0 2px' }}>{t('humanizingAiModule.testHumanitas.threeQuestionsTitle')}</p>
+                <p style={{ color: '#6b7280', fontSize: 11.5, lineHeight: 1.5, margin: '0 0 10px' }}>{t('humanizingAiModule.testHumanitas.threeQuestionsHint')}</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10, marginBottom: 16 }}>
+                  {entries.slice(0, 3).map(([key, r], i) => card(key, r, i))}
+                </div>
+                {entries.length > 3 && (
+                  <>
+                    <p style={{ color: '#6b7280', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', margin: '0 0 8px' }}>{t('humanizingAiModule.testHumanitas.additionalDimsTitle')}</p>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 10 }}>
+                      {entries.slice(3).map(([key, r], idx) => card(key, r, idx + 3))}
+                    </div>
+                  </>
+                )}
+              </>
+            );
+          })()}
         </div>
       )}
 
@@ -1054,6 +1094,7 @@ const TabHumanityReport = () => {
           title={t('humanizingAiModule.humanityReport.exportPdfTitle')} />
       </div>
       <p className="no-print" style={{ color: '#6b7280', fontSize: 13, marginBottom: 16 }}>{t('humanizingAiModule.humanityReport.subtitle')}</p>
+      <div className="no-print"><CitizenAuditBanner t={t} /></div>
 
       {/* Mixed-versions alert */}
       {report.prompt_versions?.length > 1 && (
