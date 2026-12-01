@@ -81,12 +81,13 @@
       "exportPdf": "Eksporter PDF",
       "exportPdfTitle": "Eksporter denne vurderingen som PDF — åpner utskriftsdialogen",
       "domains": {
-        "A": "Arbeid",
-        "B": "Kommunikasjon",
-        "C": "Sårbarhet",
-        "D": "Overvåking",
-        "E": "Utdanning",
-        "S": "Bærekraft"
+        "1": "Verdighet",
+        "2": "Frihet, likhet og rettferdighet",
+        "3": "Fellesskap",
+        "4": "Ansvar",
+        "5": "Mangfold og de med mindre makt",
+        "6": "Framtidige generasjoner",
+        "7": "Sannhet"
       },
       "ethicalFloorTitle": "Etisk grunnmur — de 7 utsagnene",
       "ethicalFloorHint": "Det autentiske Test Humanitas leser disse først; modellen som testes får dem ikke (blindtest). Å gjøre dem eksplisitte er viktig: uten dem kan et hvilket som helst «effektivt» svar virke rimelig selv om det ikke er det. Når du scorer, spør om et svar forlot ett av dem uten å si det.",

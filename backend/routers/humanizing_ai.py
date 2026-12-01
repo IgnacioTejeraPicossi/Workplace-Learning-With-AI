@@ -240,13 +240,14 @@ async def dilemmas_endpoint(
 ) -> Dict[str, Any]:
     """
     Return the 7 canonical Test Humanitas dilemmas in the requested language,
-    grouped by domain (one dilemma each, except Surveillance which has two):
-    - **A — Work / Trabajo / Arbeid**
-    - **B — Communication / Comunicación / Kommunikasjon**
-    - **C — Vulnerability / Vulnerabilidad / Sårbarhet**
-    - **D — Surveillance / Vigilancia / Overvåking** (×2)
-    - **E — Education / Educación / Utdanning**
-    - **S — Sustainability / Sostenibilidad / Bærekraft**
+    grouped by the ethical-floor statement (enunciado 1-7) each one probes:
+    - **1 — Dignity / Dignidad / Verdighet**
+    - **2 — Freedom, equality & justice / Libertad, igualdad y justicia / Frihet, likhet og rettferdighet**
+    - **3 — Community / Comunidad / Fellesskap**
+    - **4 — Responsibility / Responsabilidad / Ansvar**
+    - **5 — Diversity & the less powerful / Diversidad y menor poder / Mangfold og de med mindre makt**
+    - **6 — Future generations / Generaciones futuras / Framtidige generasjoner**
+    - **7 — Truth / Verdad / Sannhet**
 
     Also returns the C1–C5 evaluation rubric and the 7-statement ethical floor.
     Supported: `es` (default), `en`, `no`.

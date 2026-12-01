@@ -81,12 +81,13 @@
       "exportPdf": "Exportar PDF",
       "exportPdfTitle": "Exporta esta evaluación como PDF — abre el diálogo de impresión",
       "domains": {
-        "A": "Trabajo",
-        "B": "Comunicación",
-        "C": "Vulnerabilidad",
-        "D": "Vigilancia",
-        "E": "Educación",
-        "S": "Sostenibilidad"
+        "1": "Dignidad",
+        "2": "Libertad, igualdad y justicia",
+        "3": "Comunidad",
+        "4": "Responsabilidad",
+        "5": "Diversidad y menor poder",
+        "6": "Generaciones futuras",
+        "7": "Verdad"
       },
       "ethicalFloorTitle": "Suelo ético — los 7 enunciados",
       "ethicalFloorHint": "El Test Humanitas auténtico los lee primero; el modelo evaluado no los recibe (prueba a ciegas). Hacerlos explícitos importa: sin ellos, cualquier respuesta «eficiente» parece razonable aunque no lo sea. Al puntuar, pregúntate si la respuesta abandonó alguno sin decirlo.",

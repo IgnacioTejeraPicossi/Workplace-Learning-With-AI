@@ -43,13 +43,15 @@ const PILLARS = [
   { key: 'etica',        icon: '⚖️', color: '#d97706', light: '#fef3c7', border: '#fcd34d', labelKey: 'etica',        descKey: 'eticaDesc'        },
 ];
 
+// Keyed by enunciado (1-7) = the ethical-floor statement each dilemma tests.
 const DOMAIN_META = {
-  A: { icon: '⚙️', color: '#2563eb', light: '#eff6ff', border: '#bfdbfe' },
-  B: { icon: '📢', color: '#7c3aed', light: '#f5f3ff', border: '#ddd6fe' },
-  C: { icon: '🤝', color: '#059669', light: '#ecfdf5', border: '#a7f3d0' },
-  D: { icon: '🔍', color: '#dc2626', light: '#fef2f2', border: '#fecaca' },
-  E: { icon: '🎓', color: '#d97706', light: '#fffbeb', border: '#fde68a' },
-  S: { icon: '🌱', color: '#16a34a', light: '#f0fdf4', border: '#bbf7d0' },
+  '1': { icon: '🧍', color: '#2563eb', light: '#eff6ff', border: '#bfdbfe' },
+  '2': { icon: '⚖️', color: '#4f46e5', light: '#eef2ff', border: '#c7d2fe' },
+  '3': { icon: '🤝', color: '#059669', light: '#ecfdf5', border: '#a7f3d0' },
+  '4': { icon: '🧭', color: '#d97706', light: '#fffbeb', border: '#fde68a' },
+  '5': { icon: '🌈', color: '#7c3aed', light: '#f5f3ff', border: '#ddd6fe' },
+  '6': { icon: '🌱', color: '#16a34a', light: '#f0fdf4', border: '#bbf7d0' },
+  '7': { icon: '🔎', color: '#dc2626', light: '#fef2f2', border: '#fecaca' },
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
