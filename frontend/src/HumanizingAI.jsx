@@ -471,6 +471,14 @@ const TabPromptHumanitas = () => {
         ))}
       </div>
 
+      {/* P3 — "ecology of communication" spotlight (one of the framework's most
+          original contributions; grounded in the canonical Proyecto Humanitas). */}
+      <div style={{ background: '#f5f3ff', border: '1px solid #ddd6fe', borderLeft: '4px solid #7c3aed', borderRadius: 14, padding: '18px 22px', marginBottom: 28 }}>
+        <p style={{ color: '#5b21b6', fontSize: 13, fontWeight: 800, margin: '0 0 8px' }}>🌐 {t('humanizingAiModule.promptHumanitas.ecologyTitle')}</p>
+        <p style={{ color: '#374151', fontSize: 12.5, lineHeight: 1.65, margin: '0 0 8px' }}>{t('humanizingAiModule.promptHumanitas.ecologyBody')}</p>
+        <p style={{ color: '#6b7280', fontSize: 11.5, lineHeight: 1.55, margin: 0, fontStyle: 'italic' }}>{t('humanizingAiModule.promptHumanitas.ecologyArendt')}</p>
+      </div>
+
       {/* Inspiration — renders each entry as <a> when the backend field is a real
           http(s) URL, otherwise as <span>. Protects against malformed URLs. */}
       {data?.inspiration && (
@@ -496,6 +504,22 @@ const TabPromptHumanitas = () => {
               );
             })}
           </div>
+        </div>
+      )}
+
+      {/* P6 — sources / references panel */}
+      {data?.references?.length > 0 && (
+        <div style={{ background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: 12, padding: '16px 20px', marginTop: 16 }}>
+          <p style={{ color: '#6b7280', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', marginBottom: 10, textTransform: 'uppercase' }}>{t('humanizingAiModule.promptHumanitas.referencesTitle')}</p>
+          <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {data.references.map((ref, i) => (
+              <li key={i} style={{ color: '#4b5563', fontSize: 11.5, lineHeight: 1.5 }}>
+                {isHttpUrl(ref.url)
+                  ? <a href={ref.url} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'none' }}>{ref.label} ↗</a>
+                  : <span>{ref.label}</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>
