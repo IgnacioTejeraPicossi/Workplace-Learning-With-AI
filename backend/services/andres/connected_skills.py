@@ -68,6 +68,26 @@ CONNECTED_SKILLS: List[Dict[str, Any]] = [
         "evidence_aware": True,
         "agent_route": "agi-progress",
     },
+    {
+        "id": "map-of-knowledge",
+        "name": "Map of Knowledge Expert",
+        "icon": "🗺️",
+        "domain": ("The Map of Knowledge module — knowledge clusters, topics, mastery & the level "
+                   "filter, the data sources (micro-lessons & videos), recommendations, and how to "
+                   "read and navigate the map"),
+        "description": ("A grounded expert on the Map of Knowledge module. Andrés consults it for what "
+                        "the map shows and how it is built — clusters, mastery/metrics, data sources and "
+                        "navigation — answering with cited sources and evidence levels. It explains the "
+                        "map; it does not hold your live per-user scores."),
+        "suggested_use": [
+            "What the knowledge clusters are and how a topic lands in one",
+            "What node size, colour, mastery and the level filter mean",
+            "Where the topics come from (micro-lessons & videos) and how to add more",
+            "How recommendations and the recommended-next topic are chosen",
+        ],
+        "evidence_aware": True,
+        "agent_route": "map-of-knowledge",
+    },
 ]
 
 
@@ -85,6 +105,14 @@ def _availability(skill_id: str) -> Dict[str, Any]:
         try:
             from backend.services import agi_consult as agi
             h = agi.health()
+            return {"available": True, "llm_available": bool(h.get("llm_available")),
+                    "kb_chunks": h.get("kb_chunks")}
+        except Exception:
+            return {"available": False, "llm_available": False}
+    if skill_id == "map-of-knowledge":
+        try:
+            from backend.services import map_consult as mk
+            h = mk.health()
             return {"available": True, "llm_available": bool(h.get("llm_available")),
                     "kb_chunks": h.get("kb_chunks")}
         except Exception:
@@ -122,6 +150,9 @@ async def consult(skill_id: str, question: str,
         elif skill_id == "agi-progress":
             from backend.services import agi_consult as agi
             answer = await agi.answer(question, lang)
+        elif skill_id == "map-of-knowledge":
+            from backend.services import map_consult as mk
+            answer = await mk.answer(question, lang)
         else:
             raise HTTPException(status_code=400, detail="No handler for this connected skill")
     except HTTPException:

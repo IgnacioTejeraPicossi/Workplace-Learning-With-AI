@@ -19,7 +19,7 @@ from backend.services.andres.prompt_assembler import assemble_system_prompt
 def test_registry_lists_experts_with_availability():
     skills = cs.list_connected()
     ids = [s["id"] for s in skills]
-    assert "enonic-red-cross" in ids and "agi-progress" in ids
+    assert "enonic-red-cross" in ids and "agi-progress" in ids and "map-of-knowledge" in ids
     for sk in skills:
         assert sk["health"]["available"] is True     # backing services import
         assert sk["name"] and sk["domain"] and sk["description"]
@@ -36,6 +36,19 @@ async def test_consult_agi_progress_expert():
     # every section carries one of the AGI expert's own evidence levels
     allowed = {"workshop-verdict", "principle", "tracker", "scenario", "benefit", "guidance", "unsupported"}
     assert all(s["level"] in allowed for s in ans["sections"])
+
+
+@pytest.mark.asyncio
+async def test_consult_map_of_knowledge_expert():
+    res = await cs.consult("map-of-knowledge", "What do the knowledge clusters mean?", "en")
+    assert res["skill_id"] == "map-of-knowledge"
+    assert "Map of Knowledge" in res["skill_name"]
+    ans = res["answer"]
+    assert set(("short_answer", "sections", "evidence_status", "is_mock")).issubset(ans.keys())
+    allowed = {"module-fact", "metric", "cluster", "recommendation", "navigation", "guidance", "unsupported"}
+    assert all(s["level"] in allowed for s in ans["sections"])
+    # attribution keeps the knowledge the expert's, not Andrés'
+    assert "not to Andr" in res["attribution"] or "not Andr" in res["attribution"]
 
 
 @pytest.mark.asyncio

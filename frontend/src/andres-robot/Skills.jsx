@@ -16,6 +16,9 @@ const EVIDENCE_COLORS = {
   // AGI Progress Hub expert levels
   "workshop-verdict": "#be185d", principle: "#1d4ed8", tracker: "#047857",
   scenario: "#b45309", benefit: "#6d28d9",
+  // Map of Knowledge expert levels
+  "module-fact": "#1d4ed8", metric: "#047857", cluster: "#6d28d9",
+  recommendation: "#b45309", navigation: "#0e7490",
   // evidence_status
   supported: "#047857", partial: "#b45309", insufficient: "#b91c1c",
 };
