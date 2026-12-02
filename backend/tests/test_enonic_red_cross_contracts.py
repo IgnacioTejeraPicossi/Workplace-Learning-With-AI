@@ -77,7 +77,7 @@ def test_catalog_seed_and_filters():
     s7 = svc.test_catalog(sprint="7")
     s8 = svc.test_catalog(sprint="8")
     assert len(s5) + len(s6) + len(s7) + len(s8) == len(cat)  # every case has a sprint
-    assert len(s5) == 152 and len(s6) == 58 and len(s7) == 115 and len(s8) == 65
+    assert len(s5) == 152 and len(s6) == 58 and len(s7) == 115 and len(s8) == 102
     assert svc.test_catalog(sprint="999") == []
     assert all(c["sprint"] == "6" for c in s6)
     # imported outcomes: Sprint 5 has 7 recorded failures, Sprint 6 has 2
@@ -85,6 +85,11 @@ def test_catalog_seed_and_filters():
     assert len(svc.test_catalog(sprint="6", result="fail")) == 2
     # Sprint 7 (complete) has many not-yet-run 'Active' cases → 'planned'
     assert len(svc.test_catalog(sprint="7", result="planned")) >= 40
+    # Sprint 8 (plan 29603) complete: Sluttbruker 69 + Redaktør 33, 2 failures (30433, 32328)
+    assert len(svc.test_catalog(sprint="8", persona="Sluttbruker")) == 69
+    assert len(svc.test_catalog(sprint="8", persona="Redaktør")) == 33
+    assert len(svc.test_catalog(sprint="8", result="fail")) == 2
+    assert len(svc.test_catalog(sprint="8", result="planned")) == 0
 
 
 def test_health_and_accessors():

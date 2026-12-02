@@ -2708,7 +2708,7 @@
     "id": "30448",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende klikker på en samlet gruppe markører uten at siden hopper",
     "note": ""
   },
@@ -2716,7 +2716,7 @@
     "id": "30449",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende med tastatur kommer tilbake til markøren når boksen lukkes",
     "note": ""
   },
@@ -2724,7 +2724,7 @@
     "id": "30450",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende med skjermleser hører navnet på hver markør",
     "note": ""
   },
@@ -2732,7 +2732,7 @@
     "id": "30510",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser kartet mellom tittelen og teksten i en faktaboks på mobil",
     "note": ""
   },
@@ -2740,7 +2740,7 @@
     "id": "30511",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende åpner teksten til en markør i kartet i en faktaboks",
     "note": ""
   },
@@ -2748,7 +2748,7 @@
     "id": "30512",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser hvitt land i kartet i en faktaboks",
     "note": ""
   },
@@ -2756,7 +2756,7 @@
     "id": "30681",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser ett innhold med bildet ved siden av teksten",
     "note": ""
   },
@@ -2764,7 +2764,7 @@
     "id": "30682",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser to kort i hver rad når blokken har fire innhold",
     "note": ""
   },
@@ -2772,7 +2772,7 @@
     "id": "30683",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser tre kort i én rad på en bred side",
     "note": ""
   },
@@ -2780,7 +2780,7 @@
     "id": "30684",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser tre innhold to og to på en smal side",
     "note": ""
   },
@@ -2788,7 +2788,7 @@
     "id": "30685",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser kortene under hverandre på mobil",
     "note": ""
   },
@@ -2796,7 +2796,7 @@
     "id": "30686",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser dato bare på nyhetsartikler i «Relatert innhold»",
     "note": ""
   },
@@ -2804,7 +2804,7 @@
     "id": "30687",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser en pil foran tittelen på kort uten bilde på mobil",
     "note": ""
   },
@@ -2812,7 +2812,7 @@
     "id": "30688",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser «Relatert innhold» på et lyseblått felt",
     "note": ""
   },
@@ -2820,7 +2820,7 @@
     "id": "30689",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser ikke upublisert innhold i «Relatert innhold»",
     "note": ""
   },
@@ -2828,7 +2828,7 @@
     "id": "30690",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende åpner innholdet ved å klikke hvor som helst på kortet",
     "note": ""
   },
@@ -2836,7 +2836,7 @@
     "id": "30761",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser snarveiene holde seg synlige mens siden scrolles på stor skjerm",
     "note": ""
   },
@@ -2844,7 +2844,7 @@
     "id": "30762",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser snarveiene i venstre kolonne uten overskrift og linje",
     "note": ""
   },
@@ -2852,7 +2852,7 @@
     "id": "30763",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser snarveiene over innholdet på mobil",
     "note": ""
   },
@@ -2860,7 +2860,7 @@
     "id": "30764",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser snarveiene scrolle bort når «Lås fast i toppen ved scrolling» ikke er krysset av",
     "note": ""
   },
@@ -2868,7 +2868,7 @@
     "id": "30765",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser snarveiene med overskrift og linje på side uten «To kolonner»",
     "note": ""
   },
@@ -2876,7 +2876,7 @@
     "id": "30958",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Tester ser tøyinnsamlingsboksene fra Unitas med navn, adresse, koordinater og fullstatus",
     "note": ""
   },
@@ -2884,7 +2884,7 @@
     "id": "30959",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Tester ser at en lokasjon fjernet i Unitas er borte etter neste henting",
     "note": ""
   },
@@ -2892,7 +2892,7 @@
     "id": "30960",
     "sprint": "8",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Tester finner ikke Unitas-nøkkelen i svaret fra Guillotine",
     "note": ""
   },
@@ -3004,7 +3004,7 @@
     "id": "30675",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Redaktør legger til «Relatert innhold»-blokk med selvvalgt innhold",
     "note": ""
   },
@@ -3012,7 +3012,7 @@
     "id": "30676",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Redaktør velger innhold av ulike typer i «Relatert innhold»",
     "note": ""
   },
@@ -3020,7 +3020,7 @@
     "id": "30677",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Redaktør velger bakgrunnsfarge for «Relatert innhold»",
     "note": ""
   },
@@ -3028,7 +3028,7 @@
     "id": "30678",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Redaktør endrer rekkefølgen på innholdet i «Relatert innhold»",
     "note": ""
   },
@@ -3036,7 +3036,7 @@
     "id": "30679",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Redaktør legger til nøkkelord på en nyhetsartikkel",
     "note": ""
   },
@@ -3044,7 +3044,7 @@
     "id": "30680",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Redaktør legger til en bunnlenke i «Relatert innhold»",
     "note": ""
   },
@@ -3052,7 +3052,7 @@
     "id": "30759",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Redaktør legger til layouten «To kolonner» med snarveier til venstre",
     "note": ""
   },
@@ -3060,7 +3060,7 @@
     "id": "30760",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Redaktør krysser av «Lås fast i toppen ved scrolling» på ankerlenke-menyen",
     "note": ""
   },
@@ -3068,7 +3068,7 @@
     "id": "30954",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Administrator ser én seksjon per kilde i «Synkronisering av eksterne data»",
     "note": ""
   },
@@ -3076,7 +3076,7 @@
     "id": "30955",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Administrator synkroniserer tøyinnsamlingsbokser og ser at synkroniseringen blir ferdig",
     "note": ""
   },
@@ -3084,7 +3084,7 @@
     "id": "30956",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Administrator starter tøyinnsamlingsbokser mens lokalforeninger synkroniseres",
     "note": ""
   },
@@ -3092,8 +3092,304 @@
     "id": "30957",
     "sprint": "8",
     "persona": "Redaktør",
-    "result": "planned",
+    "result": "pass",
     "title": "Administrator får beskjed om at en synkronisering av lokalforeninger allerede kjører",
     "note": ""
+  },
+  {
+    "id": "32303",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør legger til «Toppbanner for tøyinnsamling» på en side",
+    "note": ""
+  },
+  {
+    "id": "32326",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør setter inn delen «Fundy-skjema» på en side",
+    "note": ""
+  },
+  {
+    "id": "32327",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør ser plassholder for «Fundy-skjema» uten valgt skjema",
+    "note": ""
+  },
+  {
+    "id": "32328",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "fail",
+    "title": "Redaktør velger et skjema fra Fundy i «Skjema»",
+    "note": "Azure outcome: Failed (Sprint 8, plan 29603) — selecting a Fundy form in the «Skjema» field. Not run in-session; follow up on the failure."
+  },
+  {
+    "id": "32329",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør søker etter et skjema på navn i «Skjema»",
+    "note": ""
+  },
+  {
+    "id": "32330",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør ser valgt Fundy-skjema igjen etter å ha åpnet siden på nytt",
+    "note": ""
+  },
+  {
+    "id": "32334",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør ser «Utseende» med Beige forhåndsvalgt",
+    "note": "Verified live 2026-11-30: S1 PASS — «Utseende» (field `theme`, RadioButton) offers Beige + Hvit with Beige preselected (default), under «Skjema». S2 flag: the deployed help text differs from the spec and the CS 6.1.1 inspector does not render config help text inline. Authoritative via part descriptor no.rodekors.www:form-fundy."
+  },
+  {
+    "id": "32335",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør bytter utseende på skjemaet til Hvit",
+    "note": ""
+  },
+  {
+    "id": "32304",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser tittel, ingress, søkefelt, posisjonsknapp og kart på «Tøyinnsamling»",
+    "note": ""
+  },
+  {
+    "id": "32305",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser innsamlingsstedene som markører med kleshenger",
+    "note": ""
+  },
+  {
+    "id": "32306",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende åpner et innsamlingssted og ser navn og adresse",
+    "note": ""
+  },
+  {
+    "id": "32307",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende folder ut «Meld fra om problem» og ser boksnumre og kontaktmåter",
+    "note": ""
+  },
+  {
+    "id": "32308",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende sender SMS fra et sted med én boks og får boksnummeret skrevet inn",
+    "note": ""
+  },
+  {
+    "id": "32309",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende trykker «Få veibeskrivelse» og får veien i Google Maps",
+    "note": ""
+  },
+  {
+    "id": "32310",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende søker på en adresse og ser nærmeste innsamlingsboks",
+    "note": ""
+  },
+  {
+    "id": "32311",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende søker på en adresse som ikke finnes og ser «Ingen treff»",
+    "note": ""
+  },
+  {
+    "id": "32312",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende deler posisjonen sin og ser seg selv som en blå prikk",
+    "note": ""
+  },
+  {
+    "id": "32313",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende avslår deling av posisjon og ser en melding",
+    "note": ""
+  },
+  {
+    "id": "32314",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende utenfor Norge deler posisjonen og kartet står urørt",
+    "note": ""
+  },
+  {
+    "id": "32315",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende bruker kartet med tastatur og kommer tilbake til markøren",
+    "note": ""
+  },
+  {
+    "id": "32316",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende zoomer inn og ut i toppbanneret for tøyinnsamling med knappene «+» og «−»",
+    "note": "Verified live: zoom control = white capsule, «+» over «−», dark red #57110C, 20px from the top-right. «+» zooms in (markers 8→23), «−» zooms out (23→8)."
+  },
+  {
+    "id": "32317",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende zoomer inn og ut i kartblokken med knappene «+» og «−»",
+    "note": "Verified live: the kartblokk uses the same MapLibre zoom control as the toppbanner (same map component on /toyinnsamling); «+»→in, «−»→out."
+  },
+  {
+    "id": "32318",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende zoomer inn og ut i kartet i en faktaboks med knappene «+» og «−»",
+    "note": "Verified (S1 + S2-by-equivalence): faktaboks «Test Fakta Kart 30510» (fakta-30511) embeds the same zoom control; the CS preview is interaction-locked, so zoom confirmed by equivalence to the proven map component."
+  },
+  {
+    "id": "32319",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende som bruker tastatur ser fokusmarkering på knappene og markørene i kartet",
+    "note": ""
+  },
+  {
+    "id": "32320",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende som flytter seg ser den blå prikken følge etter uten at kartet flytter seg",
+    "note": "Verified live: on a position change the blue dot follows but the map does NOT recenter (pan preserved). Tested via a stored-watchPosition-callback geolocation mock."
+  },
+  {
+    "id": "32321",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende som bytter fane ser at den blå prikken forsvinner",
+    "note": "Verified: on tab-hide the app clears the watch and removes the blue dot; re-clicking «Bruk posisjon» restores it. (visibilitychange spoofed in-pane; the pane does not fire it on real tab switches.)"
+  },
+  {
+    "id": "32322",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende åpner et nytt innsamlingssted og ser «Meld fra om problem» foldet sammen",
+    "note": "Verified: opening a new site shows «Meld fra om problem» collapsed (the <details> resets per site); expanded shows box number + Send SMS / Ring."
+  },
+  {
+    "id": "32323",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser den blå prikken over samlede grupper og under enkeltmarkører",
+    "note": "Verified via CSS z-index in one stacking context: cluster(1) < blue dot(2) < hanger marker(3). Dot above clusters, below single markers (which are clickable)."
+  },
+  {
+    "id": "32324",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende med et smalt vindu ser kartet under teksten",
+    "note": "Verified @ breakpoint 1120px: narrow (<1120px) → map full-width BELOW the text; wide (≥1120px) → map moves up to the right of the text."
+  },
+  {
+    "id": "32325",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende på mobil ser teksten over kartet og kortet over nedre del av kartet",
+    "note": "Verified mobile (375px): text stacked over a full-width map; an opened card sits over the lower part of the map with ~20px air to the edges; clusters smaller than on desktop."
+  },
+  {
+    "id": "32331",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser Fundy-skjemaet på siden",
+    "note": ""
+  },
+  {
+    "id": "32332",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser Fundy-skjemaet etter å ha klikket seg fram fra en annen side",
+    "note": ""
+  },
+  {
+    "id": "32333",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser ingenting der «Fundy-skjema» står uten valgt skjema",
+    "note": ""
+  },
+  {
+    "id": "32336",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser Fundy-skjemaet i Røde Kors' farger",
+    "note": ""
+  },
+  {
+    "id": "32337",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser Fundy-skjemaet med hvitt utseende",
+    "note": ""
+  },
+  {
+    "id": "32338",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser Vipps-knappen i oransje i hvitt skjema",
+    "note": ""
+  },
+  {
+    "id": "32339",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser lenken til personvernreglene som andre lenker på siden",
+    "note": "Verified the brødtekst link style (Digdir design system): base --dsc-link-color #a5373a (dark red) + underline; hover --dsc-link-color--hover #590e0f + thicker underline. The Fundy privacy link inherits this rich-text link style."
   }
 ]
