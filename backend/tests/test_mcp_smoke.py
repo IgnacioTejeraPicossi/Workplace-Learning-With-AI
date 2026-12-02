@@ -65,6 +65,53 @@ async def test_j_messages_manifest_tools():
     assert "file_url" in required
 
 
+async def test_enonic_red_cross_manifest_tools():
+    """enonic-red-cross manifest exposes the 3 read-only catalog/KB tools, well-formed."""
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=BASE) as client:
+        r = await client.get("/api/mcp/manifest")
+    servers = r.json()["servers"]
+
+    ids = {s["id"] for s in servers}
+    assert "enonic-red-cross" in ids
+
+    erc = next(s["manifest"] for s in servers if s["id"] == "enonic-red-cross")
+    tool_names = {t["name"] for t in erc["tools"]}
+    assert {"redcross_test_catalog", "redcross_retrieve", "redcross_case"} <= tool_names
+
+    # every tool is a GET (read-only) with a valid input schema
+    for t in erc["tools"]:
+        assert t["invoke"]["method"] == "GET"
+        assert t["input_schema"]["type"] == "object"
+    # the two lookup tools require their key argument
+    retr = next(t for t in erc["tools"] if t["name"] == "redcross_retrieve")
+    assert "query" in retr["input_schema"]["required"]
+    case = next(t for t in erc["tools"] if t["name"] == "redcross_case")
+    assert "case_id" in case["input_schema"]["required"]
+
+
+async def test_enonic_red_cross_tool_endpoints_resolve():
+    """The HTTP endpoints the 3 MCP tools map to are reachable and shaped correctly."""
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=BASE) as client:
+        cat = await client.get("/api/enonic-red-cross/test-catalog", params={"sprint": "8", "result": "fail"})
+        retr = await client.get("/api/enonic-red-cross/retrieve", params={"query": "Fundy form theme Beige"})
+        case = await client.get("/api/enonic-red-cross/case/32334")
+        missing = await client.get("/api/enonic-red-cross/case/00000")
+
+    assert cat.status_code == 200
+    assert all(c["result"] == "fail" and c["sprint"] == "8" for c in cat.json()["cases"])
+
+    assert retr.status_code == 200
+    rbody = retr.json()
+    assert rbody["count"] >= 1 and isinstance(rbody["grounding"], list)
+
+    assert case.status_code == 200
+    cbody = case.json()
+    assert cbody["count"] >= 1 and all(c["id"] == "32334" for c in cbody["cases"])
+
+    # an unknown id resolves cleanly to an empty match (not an error)
+    assert missing.status_code == 200 and missing.json()["count"] == 0
+
+
 async def test_compliance_and_productivity_manifests():
     """compliance and productivity manifests each expose dispatch_action_bundle."""
     async with AsyncClient(transport=ASGITransport(app=app), base_url=BASE) as client:

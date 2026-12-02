@@ -19,10 +19,12 @@ from typing import Any, Dict, List, Optional
 try:
     from backend.services.enonic_red_cross import (
         answer, answer_stream_events, knowledge, test_catalog, project_context, health, sprints,
+        retrieve,
     )
 except ImportError:  # pragma: no cover
     from services.enonic_red_cross import (  # type: ignore
         answer, answer_stream_events, knowledge, test_catalog, project_context, health, sprints,
+        retrieve,
     )
 
 router = APIRouter(prefix="/api/enonic-red-cross")
@@ -62,6 +64,25 @@ def test_catalog_endpoint(
 ) -> Dict[str, Any]:
     items = test_catalog(query=query, persona=persona, result=result, sprint=sprint)
     return {"count": len(items), "cases": items, "sprints": sprints(),
+            "disclaimer": "Observations at test time, not imported official steps or live status."}
+
+
+@router.get("/retrieve", summary="Grounding chunks the agent would cite for a question (read-only)")
+def retrieve_endpoint(
+    query: str = Query(..., min_length=1, max_length=400,
+                       description="Free-text question; returns the KB chunks + catalog "
+                                   "cases the grounded agent would retrieve for it"),
+) -> Dict[str, Any]:
+    chunks = retrieve(query)
+    return {"query": query, "count": len(chunks), "grounding": chunks,
+            "disclaimer": "Retrieval preview (what the agent would cite); not a generated answer."}
+
+
+@router.get("/case/{case_id}", summary="Catalog entries for one exact test-case id (read-only)")
+def case_endpoint(case_id: str) -> Dict[str, Any]:
+    # A case id can belong to several sprint suites → return every matching entry.
+    matches = [c for c in test_catalog() if str(c.get("id")) == str(case_id)]
+    return {"id": case_id, "count": len(matches), "cases": matches,
             "disclaimer": "Observations at test time, not imported official steps or live status."}
 
 

@@ -179,6 +179,81 @@ def j_messages_manifest():
     }
 
 
+def enonic_red_cross_manifest():
+    """
+    MCP manifest for the Enonic 'Red Cross' agent.
+
+    Exposes the grounded project-knowledge & testing catalog as read-only MCP
+    tools so external MCP clients (Claude Desktop, Cursor, ChatGPT) can query the
+    same cited catalog + knowledge base the in-app agent uses. All tools are
+    GET / read-only: they never mutate content and never touch the live Enonic
+    instance (they read WLWAI's own seeded catalog and curated KB).
+    """
+    _RESULTS = ["pass", "fail", "partial", "blocked", "planned"]
+    return {
+        "name": "wlwai-enonic-red-cross-mcp",
+        "version": "1.0.0",
+        "description": "Internal MCP server exposing the Enonic 'Red Cross' testing "
+                       "catalog and grounded knowledge base from WLWAI (read-only).",
+        "tools": [
+            {
+                "name": "redcross_test_catalog",
+                "description": "List executed Red Cross test cases (observations at test "
+                               "time, not official steps or live status). Optional filters: "
+                               "free-text query (id/title/note), persona (Sluttbruker / "
+                               "Redaktør), result (pass/fail/partial/blocked/planned), sprint "
+                               "(e.g. 8). Returns matching cases plus the list of known sprints.",
+                "input_schema": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string",
+                                  "description": "Match against case id, title or note"},
+                        "persona": {"type": "string",
+                                    "description": "Sluttbruker (visitor) or Redaktør (editor)"},
+                        "result": {"type": "string", "enum": _RESULTS,
+                                   "description": "Filter by recorded outcome"},
+                        "sprint": {"type": "string",
+                                   "description": "Filter by sprint number, e.g. '8'"},
+                    },
+                    "required": [],
+                },
+                "invoke": {"method": "GET", "path": "/api/enonic-red-cross/test-catalog"},
+            },
+            {
+                "name": "redcross_retrieve",
+                "description": "Preview the grounding the agent would cite for a question: "
+                               "the curated knowledge-base chunks and catalog cases retrieved "
+                               "for a free-text query (each tagged with an epistemic level and "
+                               "sources). This is a retrieval preview, NOT a generated answer.",
+                "input_schema": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string",
+                                  "description": "Free-text question about the Enonic platform "
+                                                 "or the Red Cross installation / its testing"},
+                    },
+                    "required": ["query"],
+                },
+                "invoke": {"method": "GET", "path": "/api/enonic-red-cross/retrieve"},
+            },
+            {
+                "name": "redcross_case",
+                "description": "Fetch every catalog entry for one exact test-case id (a case "
+                               "can belong to several sprint suites, so a list is returned).",
+                "input_schema": {
+                    "type": "object",
+                    "properties": {
+                        "case_id": {"type": "string",
+                                    "description": "Exact Azure DevOps test-case id, e.g. '32334'"},
+                    },
+                    "required": ["case_id"],
+                },
+                "invoke": {"method": "GET", "path": "/api/enonic-red-cross/case/{case_id}"},
+            },
+        ],
+    }
+
+
 def _resolve_api_headers(request: Request, label: str = "MCP") -> tuple:
     """
     Resolve API provider headers for internal MCP sub-calls.
@@ -570,5 +645,6 @@ async def mcp_index():
     return {"servers": [
         {"id": "compliance", "manifest": compliance_manifest()},
         {"id": "productivity", "manifest": productivity_manifest()},
-        {"id": "j-messages", "manifest": j_messages_manifest()}
+        {"id": "j-messages", "manifest": j_messages_manifest()},
+        {"id": "enonic-red-cross", "manifest": enonic_red_cross_manifest()}
     ]}

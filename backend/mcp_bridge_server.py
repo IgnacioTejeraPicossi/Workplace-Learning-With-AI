@@ -40,40 +40,30 @@ async def handle_mcp_request(request: Dict[str, Any]) -> Dict[str, Any]:
             }
         
         elif method == "tools/list":
-            # Fetch manifest from HTTP API and return tools
+            # Fetch manifest from HTTP API and return tools.
+            # We surface the user-facing agent servers (j-messages + enonic-red-cross);
+            # the internal compliance/productivity dispatch tools are intentionally omitted
+            # (they share generic names like dispatch_action_bundle and are not for desktop use).
             async with httpx.AsyncClient(timeout=10.0) as client:
                 resp = await client.get(f"{MCP_BASE_URL}/api/mcp/manifest")
                 manifest = resp.json()
-                
-                # Extract tools from j-messages manifest
-                j_messages_manifest = None
+
+                exposed_ids = {"j-messages", "enonic-red-cross"}
+                tools = []
                 for server in manifest.get("servers", []):
-                    if server.get("id") == "j-messages":
-                        j_messages_manifest = server.get("manifest")
-                        break
-                
-                if j_messages_manifest:
-                    tools = j_messages_manifest.get("tools", [])
-                    return {
-                        "jsonrpc": "2.0",
-                        "id": request_id,
-                        "result": {
-                            "tools": [
-                                {
-                                    "name": tool["name"],
-                                    "description": tool["description"],
-                                    "inputSchema": tool["input_schema"]
-                                }
-                                for tool in tools
-                            ]
-                        }
-                    }
-                else:
-                    return {
-                        "jsonrpc": "2.0",
-                        "id": request_id,
-                        "result": {"tools": []}
-                    }
+                    if server.get("id") in exposed_ids:
+                        for tool in server.get("manifest", {}).get("tools", []):
+                            tools.append({
+                                "name": tool["name"],
+                                "description": tool["description"],
+                                "inputSchema": tool["input_schema"],
+                            })
+
+                return {
+                    "jsonrpc": "2.0",
+                    "id": request_id,
+                    "result": {"tools": tools},
+                }
         
         elif method == "tools/call":
             # Call tool via HTTP API
@@ -150,6 +140,36 @@ async def handle_mcp_request(request: Dict[str, Any]) -> Dict[str, Any]:
                         }
                     }
             
+            elif tool_name in ("redcross_test_catalog", "redcross_retrieve", "redcross_case"):
+                # Enonic 'Red Cross' agent — read-only GET tools (no mutation, no live Enonic).
+                if tool_name == "redcross_test_catalog":
+                    url = f"{MCP_BASE_URL}/api/enonic-red-cross/test-catalog"
+                    query_params = {k: v for k, v in arguments.items() if v not in (None, "")}
+                elif tool_name == "redcross_retrieve":
+                    url = f"{MCP_BASE_URL}/api/enonic-red-cross/retrieve"
+                    query_params = {"query": arguments.get("query", "")}
+                else:  # redcross_case
+                    case_id = str(arguments.get("case_id", "")).strip()
+                    url = f"{MCP_BASE_URL}/api/enonic-red-cross/case/{case_id}"
+                    query_params = {}
+
+                async with httpx.AsyncClient(timeout=30.0) as client:
+                    resp = await client.get(url, params=query_params)
+                    resp.raise_for_status()
+                    result = resp.json()
+                    return {
+                        "jsonrpc": "2.0",
+                        "id": request_id,
+                        "result": {
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": json.dumps(result, indent=2, ensure_ascii=False)
+                                }
+                            ]
+                        }
+                    }
+
             else:
                 return {
                     "jsonrpc": "2.0",

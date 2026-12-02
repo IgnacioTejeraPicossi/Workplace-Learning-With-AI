@@ -415,3 +415,33 @@ Once it works with local files, you can:
 1. Upload files to a production server
 2. Integrate with Enonic CMS using the MCP protocol
 3. Configure authentication if needed for protected URLs
+
+---
+
+## Appendix: Enonic 'Red Cross' agent tools (read-only)
+
+The same `mcp_bridge_server.py` bridge now also exposes the **Enonic 'Red Cross'**
+agent's grounded testing catalog + knowledge base as MCP tools, so external MCP
+clients (Claude Desktop, Cursor, ChatGPT) can query the same cited data the in-app
+agent uses. All three are **GET / read-only**: they never mutate content and never
+touch the live Enonic instance — they read WLWAI's own seeded catalog and curated KB.
+
+Discover them in the manifest under the server id `enonic-red-cross`
+(`GET /api/mcp/manifest`), or via `tools/list` through the bridge.
+
+| Tool | Arguments | HTTP endpoint | Returns |
+|------|-----------|---------------|---------|
+| `redcross_test_catalog` | `query?`, `persona?` (Sluttbruker/Redaktør), `result?` (pass/fail/partial/blocked/planned), `sprint?` (e.g. `8`) | `GET /api/enonic-red-cross/test-catalog` | Matching executed cases + known sprints |
+| `redcross_retrieve` | `query` (required) | `GET /api/enonic-red-cross/retrieve` | The KB chunks + catalog cases the agent would cite (each epistemically tagged). A retrieval preview, **not** a generated answer |
+| `redcross_case` | `case_id` (required, e.g. `32334`) | `GET /api/enonic-red-cross/case/{case_id}` | Every catalog entry for that exact id (a case may span several sprint suites) |
+
+Quick check (backend running on :8000):
+
+```bash
+curl "http://localhost:8000/api/enonic-red-cross/test-catalog?sprint=8&result=fail" | python -m json.tool
+curl "http://localhost:8000/api/enonic-red-cross/case/32334" | python -m json.tool
+```
+
+> Note: the internal `compliance` / `productivity` manifests are intentionally **not**
+> surfaced by the bridge's `tools/list` (they share generic names and are not meant
+> for desktop use). Only `j-messages` and `enonic-red-cross` tools are exposed.
