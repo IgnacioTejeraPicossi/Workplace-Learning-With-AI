@@ -221,7 +221,7 @@
     "id": "rk-undeployed-features",
     "title": "Feature deployment status (authored vs merged)",
     "level": "project-observation",
-    "text": "Several test cases were authored before their feature was merged. Status as of Sprint 8 (2026-11): NOW DEPLOYED and testable — the multi-page form/skjema (no.item.forms:form), the ankerlenke-meny / SNARVEIER anchor menu, the Kart (map) Innholdsblokk, and the «Vis mer» long-fakta truncation. STILL NOT in the deployed frontend — the toppbanner CTA buttons ('Bli frivillig', 29376 FAIL) and the 2-column / wide faktaboks layout (renders stacked; 30075/30080). New Sprint 8 areas (Relatert innhold cards, sticky snarveier, Unitas external-data sync) are authored but not yet executed. Confirm a feature's status with the dev before deep testing.",
+    "text": "Several test cases were authored before their feature was merged. Status as of Sprint 8 (2026-11): NOW DEPLOYED and testable — the multi-page form/skjema (no.item.forms:form), the ankerlenke-meny / SNARVEIER anchor menu, the Kart (map) Innholdsblokk, and the «Vis mer» long-fakta truncation. STILL NOT in the deployed frontend — the toppbanner CTA buttons ('Bli frivillig', 29376 FAIL) and the 2-column / wide faktaboks layout (renders stacked; 30075/30080). Sprint 8 (plan 29603) is now 100% run — 102 cases (Sluttbruker 69 + Redaktør 33), 2 failures (30433 address-search marker, 32328 Fundy form selection). The new areas (Relatert innhold cards, sticky snarveier, Unitas external-data sync, Fundy form, Kart/map) are deployed and executed. Confirm a feature's status with the dev before deep testing.",
     "sources": [
       "Red Cross QA test log (deployment status, 2026-11, Sprint 7-8)"
     ],

@@ -93,8 +93,9 @@ PROJECT_CONTEXT = {
         "Exact installed XP / Content Studio / Red Cross app minor+patch versions.",
         "Full Azure DevOps export (official steps + expected results for both personas).",
         "Approved content schemas, role matrix and acceptance criteria.",
-        "Expected behaviour / acceptance for the not-yet-run Sprint 8 areas "
-        "(Relatert innhold cards, sticky snarveier, Unitas external-data sync).",
+        "Official per-step acceptance criteria for the Sprint 8 areas (Kart/map, «Vis mer», "
+        "Relatert innhold cards, sticky snarveier, Unitas external-data sync, Fundy form) — "
+        "these cases are now executed (catalog), but the official AzDO steps are not captured.",
     ],
 }
 
