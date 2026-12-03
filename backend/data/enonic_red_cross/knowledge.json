@@ -367,5 +367,52 @@
       "expected result",
       "negative"
     ]
+  },
+  {
+    "id": "xp-mcp-server",
+    "title": "Enonic MCP Server (platform-native, pre-release)",
+    "level": "platform-doc",
+    "text": "Enonic is building a platform-native MCP (Model Context Protocol) server that makes XP itself an MCP server, so an AI assistant can call tools that read the instance. Headline pieces from Enonic's roadmap: an 'XP MCP server' core; a 'Guillotine MCP content-query tool' that lets an LLM query LIVE site content through Guillotine (XP's GraphQL API); an app-contribution model where apps add their own MCP tools/prompts/resources; and a security layer (OAuth scopes, permissions, endpoint budgets, audit). It is PRE-RELEASE (tracked on Enonic's public project board, not yet shipped) — treat its capabilities, scopes and transport as not-yet-final until Enonic releases it, and note the Red Cross installation does not run it today.",
+    "sources": [
+      "https://github.com/orgs/enonic/projects/92",
+      "Enonic MCP Server project board (flagged by Tom, Enonic, 2026-12-02)"
+    ],
+    "tags": [
+      "mcp",
+      "model context protocol",
+      "enonic",
+      "xp",
+      "guillotine",
+      "graphql",
+      "oauth",
+      "pre-release",
+      "roadmap",
+      "platform",
+      "tom"
+    ]
+  },
+  {
+    "id": "rk-mcp-tools",
+    "title": "This agent's own MCP tools (read-only, shipped)",
+    "level": "project-fact",
+    "text": "The Enonic 'Red Cross' agent exposes its own catalog and knowledge base as read-only MCP tools, so an external MCP client can query them with no live Enonic and no Red Cross access. Three tools are published under the MCP server id 'enonic-red-cross' through the app's MCP bridge (manifest at /api/mcp/manifest): 'redcross_test_catalog' (list test cases — observations at test time, not official steps or live status; optional filters query/persona/result/sprint), 'redcross_retrieve' (preview the grounding — knowledge chunks + catalog cases — the agent would cite for a question; it returns grounding, not an answer; requires 'query'), and 'redcross_case' (fetch every catalog entry for one exact case id; requires 'case_id'; a case can span several sprint suites, so a list is returned). All three are GET/read-only and mutate nothing. This is 'Direction B' (the agent AS an MCP server). The complementary 'Direction A' (the agent as a CLIENT of Enonic's MCP Server, see xp-mcp-server) is a readiness plan only, not built — gated on an Enonic release, a Red Cross deploy and a privacy sign-off.",
+    "sources": [
+      "docs/MCP_TESTING_GUIDE.md (appendix)",
+      "docs/enonic-red-cross-mcp-client-plan.md",
+      "backend/routers/agentops/__init__.py (enonic_red_cross_manifest)"
+    ],
+    "tags": [
+      "mcp",
+      "model context protocol",
+      "redcross_test_catalog",
+      "redcross_retrieve",
+      "redcross_case",
+      "read-only",
+      "manifest",
+      "bridge",
+      "direction b",
+      "tools",
+      "integration"
+    ]
   }
 ]
