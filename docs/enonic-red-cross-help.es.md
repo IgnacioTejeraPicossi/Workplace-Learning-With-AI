@@ -76,6 +76,38 @@ defecto generado no es un test ejecutado. La subida de documentos propios (un pi
 ingesta/aprobación) y conectores en vivo de solo lectura a Enonic / Azure DevOps se planean para
 una versión posterior — ver `docs/enonic-red-cross-agent-plan.md`.
 
+## Conexión vía MCP
+
+Además de las pestañas, el agente también se expone en parte por **MCP** (Model Context
+Protocol), para que otra herramienta — un asistente de IA, o el cliente propio de un
+compañero — pueda consultarlo directamente. Es de **solo lectura** y no necesita **Enonic en
+vivo ni acceso a la Cruz Roja**: sirve el mismo catálogo y la misma base de conocimiento que
+ya ves en las pestañas.
+
+Se publican tres herramientas bajo el id de servidor MCP `enonic-red-cross` (a través del
+puente MCP de la app; el manifiesto completo está en `/api/mcp/manifest`):
+
+- **`redcross_test_catalog`** — lista casos de test (observaciones del momento de la prueba, no
+  pasos oficiales y no estado en vivo). Filtros opcionales: query, persona, resultado, sprint.
+- **`redcross_retrieve`** — previsualiza el fundamento que el agente citaría para una pregunta
+  (los fragmentos de conocimiento y los casos del catálogo que recuperaría). Devuelve el
+  fundamento, **no** una respuesta.
+- **`redcross_case`** — obtiene todas las entradas del catálogo para un id de caso exacto (un
+  caso puede pertenecer a varias suites de sprint, así que se devuelve una lista).
+
+Las tres son de solo lectura y no cambian nada. Para validarlas, ver
+`docs/MCP_TESTING_GUIDE.md` (o ejecutar `/mcp-validate`).
+
+**El propio MCP Server de Enonic (futuro, no construido).** Enonic está construyendo un MCP
+Server nativo de la plataforma — incluida una herramienta de consulta de contenido Guillotine
+que permitiría a un asistente leer contenido del sitio **en vivo**. Convertir *este* agente en
+un **cliente** de ese servidor (para responder preguntas en vivo de «¿qué está desplegado?» y
+retirar algunas incógnitas conocidas) está documentado **solo como plan de preparación** en
+`docs/enonic-red-cross-mcp-client-plan.md`. A propósito, aún no está construido: depende de que
+Enonic publique el servidor, de que la Cruz Roja lo despliegue y de una aprobación de
+privacidad — así que por defecto el agente permanece totalmente sin conexión y nunca consulta
+una instancia en vivo.
+
 ## Idiomas y configuración
 
 El agente responde en inglés, noruego o español, según el idioma de la app. Usa la misma

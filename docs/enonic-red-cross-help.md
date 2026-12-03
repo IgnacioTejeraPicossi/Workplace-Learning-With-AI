@@ -73,6 +73,34 @@ defect draft is not an executed test. Uploading your own documents (an ingestion
 pipeline) and read-only live connectors to Enonic / Azure DevOps are planned for a later
 version — see `docs/enonic-red-cross-agent-plan.md`.
 
+## Connecting via MCP
+
+Beyond the tabs, the agent also exposes part of itself over **MCP** (Model Context Protocol),
+so another tool — an AI assistant, or a teammate's own client — can query it directly. This is
+**read-only** and needs **no live Enonic and no Red Cross access**: it serves the same catalog
+and knowledge base you already see in the tabs.
+
+Three tools are published under the MCP server id `enonic-red-cross` (through the app's MCP
+bridge; the full manifest lives at `/api/mcp/manifest`):
+
+- **`redcross_test_catalog`** — list test cases (observations at test time, not official steps
+  and not live status). Optional filters: query, persona, result, sprint.
+- **`redcross_retrieve`** — preview the grounding the agent would cite for a question (the
+  knowledge chunks and catalog cases it would retrieve). It returns grounding, **not** an answer.
+- **`redcross_case`** — fetch every catalog entry for one exact case id (a case can belong to
+  several sprint suites, so a list is returned).
+
+All three are read-only and change nothing. To validate them, see `docs/MCP_TESTING_GUIDE.md`
+(or run `/mcp-validate`).
+
+**Enonic's own MCP Server (future, not built).** Enonic is building a platform-native MCP
+Server — including a Guillotine content-query tool that would let an assistant read **live**
+site content. Turning *this* agent into a **client** of that server (to answer live "what is
+deployed?" questions and retire some known unknowns) is written up as a **readiness plan only**
+in `docs/enonic-red-cross-mcp-client-plan.md`. It is deliberately not built yet: it is gated on
+Enonic releasing the server, the Red Cross deploying it, and a privacy sign-off — so by default
+the agent stays fully offline and never queries a live instance.
+
 ## Languages & configuration
 
 The agent answers in English, Norwegian or Spanish, following the app's language. It uses the

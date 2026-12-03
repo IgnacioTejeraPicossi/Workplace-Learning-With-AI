@@ -74,6 +74,35 @@ Et generert test- eller feilutkast er ikke en kjørt test. Opplasting av egne do
 innlasting/godkjennings-pipeline) og skrivebeskyttede live-koblinger til Enonic / Azure DevOps er
 planlagt for en senere versjon — se `docs/enonic-red-cross-agent-plan.md`.
 
+## Kobling via MCP
+
+I tillegg til fanene eksponerer agenten også deler av seg selv over **MCP** (Model Context
+Protocol), slik at et annet verktøy — en KI-assistent, eller en kollegas egen klient — kan
+spørre den direkte. Dette er **skrivebeskyttet** og krever **verken live Enonic eller Røde
+Kors-tilgang**: det serverer samme katalog og kunnskapsbase som du allerede ser i fanene.
+
+Tre verktøy publiseres under MCP-server-id-en `enonic-red-cross` (via appens MCP-bro; hele
+manifestet ligger på `/api/mcp/manifest`):
+
+- **`redcross_test_catalog`** — lister testsaker (observasjoner på testtidspunktet, ikke
+  offisielle steg og ikke live status). Valgfrie filtre: query, persona, resultat, sprint.
+- **`redcross_retrieve`** — forhåndsviser grunnlaget agenten ville sitert for et spørsmål
+  (kunnskapsbitene og katalogsakene den ville hentet). Den returnerer grunnlag, **ikke** et svar.
+- **`redcross_case`** — henter hver katalogoppføring for én eksakt saks-id (en sak kan høre til
+  flere sprint-suiter, så en liste kommer tilbake).
+
+Alle tre er skrivebeskyttet og endrer ingenting. For å validere dem, se
+`docs/MCP_TESTING_GUIDE.md` (eller kjør `/mcp-validate`).
+
+**Enonics egen MCP Server (framtid, ikke bygd).** Enonic bygger en plattform-nativ MCP Server
+— inkludert et Guillotine innholds-spørreverktøy som vil la en assistent lese **live**
+nettstedsinnhold. Å gjøre *denne* agenten til en **klient** av den serveren (for å svare på
+live «hva er utrullet?»-spørsmål og pensjonere noen kjente ukjente) er beskrevet **kun som en
+beredskapsplan** i `docs/enonic-red-cross-mcp-client-plan.md`. Den er bevisst ikke bygd ennå:
+den er betinget av at Enonic slipper serveren, at Røde Kors ruller den ut, og en
+personvern-godkjenning — så som standard forblir agenten helt frakoblet og spør aldri en
+live-instans.
+
 ## Språk og konfigurasjon
 
 Agenten svarer på engelsk, norsk eller spansk, i tråd med appens språk. Den bruker samme delte
