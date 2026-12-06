@@ -32,7 +32,7 @@
 | **Enterprise & Operations** | EA Second Brain (Portfolio, Impact Scoring, Heatmap, Deprecation Radar, Ask), Process Designer, Catalog Manager |
 | **Cloud Deployment** | Cloud Install workbench, readiness score, deploy checklist, automated smoke tests, cost baseline, Dockerfile + Cloud Run config |
 | **Security Center** | 6-module platform security & privacy: local encryption (AES-GCM 256), automatic data deletion, user data control & export, PII anonymization, dynamic security score, real-time event monitoring |
-| **Cybersecurity** | 10-tab security platform: threat library, real vulnerability scanning, NIST CSF 2.0 posture, compliance tracker, secure coding coach, incident drills, knowledge base, agent security monitor |
+| **Cybersecurity** | 12-tab security platform: threat library, **Quantum & Post-Quantum (PQC)** briefing, real vulnerability scanning, NIST CSF 2.0 posture, compliance tracker, secure coding coach, incident drills, knowledge base, agent security monitor, live threat intel |
 | **QA & Test Automation** | Red Cross Web QA Agent (20 tabs / 50 endpoints): Playwright + Cypress generators, Skjemabygger + Fundy forms QA, content migration audit, Enonic-specific perf, Designsystemet (Digdir) compliance, role permission matrix, **Azure DevOps work-item bundle**, **Sprint Report generator**, **DPIA / DoD verifier / Resilience / UAT-støtte / Risk Matrix**, **k6 + Loadster dual load-testing**, **Storybook + Postman + GraphQL introspection** (Phase F), **NVDA + WAVE** accessibility (Phase G), **Phase H · Pack 2 — Sikkerhet og personvern workbench** (backend-driven, persistent, status preserved across re-scans, structured DPIA), **Phase H · Pack 3 — 5 workflow extensions** (📥 Markdown export of findings + DPIA + history, 🎯 idempotent single-finding ADO dispatch with deterministic mock work-item IDs, 🔀 scan-diff with new/fixed/regressed/persisted buckets, ✅ verify-fix flow auto-promoting `fixed` → `verified`, 🌐 environment matrix across local/test/staging/prod), aligned to Trine Bruu's Teststrategi 30.3 |
 | **Enonic Red Cross (project knowledge)** | **Enonic 'Red Cross'** agent — a grounded knowledge & testing assistant for the Norwegian Red Cross **Enonic XP 8 / Content Studio 6** installation (Item Agents, below Humanizing AI): evidence-tagged cited chat, curated knowledge base, imported **test catalog** (Sprint 5 / 6 / 7 — filter by persona / result / sprint), and project context. Complements the Red Cross Web QA Agent (knowledge & guidance, not execution). User guide: [docs/enonic-red-cross-help.md](docs/enonic-red-cross-help.md) |
 | **Language Agents** | 6 language tutors (Japanese, Chinese, Korean, English Mastery, Norwegian, Spanish) — pronunciation, grammar, vocab SRS, conversation; **native cloned-voice examples** (Voicebox, local) and **spoken Conversation Audio** (Web Speech ASR + TTS, optional web research) |
@@ -458,8 +458,12 @@ Full implementation of the 10-tab Cybersecurity platform across 3 sprints:
 - **Sprint 3**: Incident Drills (6 scenarios with step-by-step feedback) + Knowledge Base (8 articles + AI Q&A)
 - **Bugfixes**: MongoDB persistence for Agent Security, real vulnerability scanners with graceful fallback
 
-Backend: `backend/routers/cybersecurity.py` (1499 lines) + `agent_security.py` (785 lines)
-Frontend: `frontend/src/cyber/` (11 components)
+Later additions:
+- **Top Cyber Attacks** reference in the Threat Library (curated, source-credited; Nov 2026).
+- **Quantum & Post-Quantum (PQC)** tab (Dec 2026): a grounded, honest-corrective briefing on the quantum threat to Bitcoin and the move to post-quantum cryptography (NIST FIPS 203/204/205, NSA CNSA 2.0) — `GET /api/cyber/quantum/briefing`, `frontend/src/cyber/QuantumSecurity.jsx`. Module help: `docs/cybersecurity-help.md` (EN/ES/NO).
+
+Backend: `backend/routers/cybersecurity.py` + `agent_security.py`
+Frontend: `frontend/src/cyber/` (12 tabs)
 
 ### Automatic Testing and AI Validation
 

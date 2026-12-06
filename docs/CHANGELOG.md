@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.49.0] - 2026-12-06
+
+### Cybersecurity — new "Quantum & Post-Quantum (PQC)" tab + app help
+
+Added a grounded, **honest-corrective** Quantum & PQC tab to the Cybersecurity module, prompted by
+the December-2026 "quantum breaks Bitcoin" market scare. Built from a web-research pass; every claim
+is paraphrased and source-credited. The framing: the market fear is real, an imminent technical
+break is not — no quantum computer breaks Bitcoin or mainstream crypto today, and AI is a research
+accelerator, not a decryption engine.
+
+- **Backend** — `backend/models/cyber_models.py`: new `QuantumBriefing` (+ `QuantumSource`,
+  `CryptoExposure`, `QuantumMyth`, `QuantumTimelineItem`, `PQCStandard`).
+  `backend/routers/cybersecurity.py`: `_QUANTUM_BRIEFING` seed (9 cited sources) + endpoint
+  `GET /api/cyber/quantum/briefing` (one object, static, offline-capable). Refreshed two crypto
+  guidance strings (OWASP-TOP10:A02, NIST-CSF:PR.DS-1) with post-quantum / crypto-agility notes.
+- **Frontend** — new `frontend/src/cyber/QuantumSecurity.jsx`: reality-check banner, the dated
+  market event, the three different "256-bits" (ECC-256/secp256k1 = Shor = vulnerable; AES-256 &
+  SHA-256 = safe), myth-vs-reality cards, Bitcoin's exposure (harvest-now-decrypt-later, ~30% of
+  supply in exposed-key addresses, BIP-361), a timeline, the NIST FIPS 203/204/205 + NSA CNSA 2.0
+  table, a sources list, and a live FreshInsights panel. Wired into `Cybersecurity.jsx` as the 12th
+  tab (after Threat Library).
+- **i18n** — tab label added to en/es/no `common.json` (`cyber.tabs.quantum`); briefing content is
+  backend-served English (source of truth), minimal i18n churn.
+- **App help** — the Cybersecurity module had no help doc; added trilingual
+  `docs/cybersecurity-help.md` (+ `.es`/`.no`) and registered it in `_HELP_DOCS` (AI Study
+  Companion corpus), `_README_VIEWER_DOCS`, and the ReadmeViewer `<select>`.
+- **Validation** — `test_cyber_api_contracts.py` 15/15 (new `test_quantum_briefing_contract` asserts
+  the asymmetric-vulnerable vs. symmetric-safe split); `test_hologram_agent.py` 4/4; the help doc is
+  indexed and retrievable in all three languages; JSX parses clean.
+
+---
+
 ## [1.48.0] - 2026-11-09
 
 ### Andrés the Robot — autonomous Memory Garden writes (Phase 1): he can propose his own memories
