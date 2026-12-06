@@ -73,6 +73,32 @@ async def test_knowledge_articles_and_categories():
     assert r3.status_code == 200
 
 
+# ── Quantum & Post-Quantum briefing (static, offline, cited) ─────────────────
+
+@pytest.mark.asyncio
+async def test_quantum_briefing_contract():
+    r = await _get("/api/cyber/quantum/briefing")
+    assert r.status_code == 200
+    d = r.json()
+    for field in ("headline", "summary", "crypto_map", "myths", "timeline",
+                  "pqc_standards", "bitcoin_exposure", "bottom_line",
+                  "last_updated", "sources"):
+        assert field in d
+    # The honest-corrective core: the crypto map must distinguish asymmetric
+    # (vulnerable) from symmetric/hash (safe) — the whole point of the tab.
+    kinds = {c["kind"] for c in d["crypto_map"]}
+    statuses = {c["status"] for c in d["crypto_map"]}
+    assert "asymmetric" in kinds and "symmetric" in kinds
+    assert "vulnerable" in statuses and "safe" in statuses
+    # Myths carry sources (grounded, not invented)
+    assert d["myths"] and all("myth" in m and "reality" in m for m in d["myths"])
+    assert any(m.get("sources") for m in d["myths"])
+    # Timeline items are dated
+    assert d["timeline"] and all("date" in it and "title" in it for it in d["timeline"])
+    # PQC standards reference NIST/CNSA
+    assert d["pqc_standards"] and all("standard_ref" in p for p in d["pqc_standards"])
+
+
 # ── Posture / risk ───────────────────────────────────────────────────────────
 
 @pytest.mark.asyncio

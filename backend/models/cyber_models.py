@@ -206,3 +206,65 @@ class TopAttack(BaseModel):
     related_controls: List[str] = []          # existing ControlMap ids
     year: int = 2026
     source: Dict[str, str] = {}               # {name, url, infographic}
+
+
+# --- Quantum & Post-Quantum security briefing (owner-sourced, dated, cited) ---
+# Grounded, honest-corrective reference for the "quantum breaks crypto / Bitcoin"
+# narrative. Content is paraphrased from public reporting; every claim carries a
+# source. The model is static seed data (works fully offline), same pattern as
+# TopAttack. See docs / CHANGELOG for the research trail.
+
+class QuantumSource(BaseModel):
+    name: str
+    url: str
+
+class CryptoExposure(BaseModel):
+    """One cryptographic primitive and how (or whether) quantum computing hits it.
+
+    Exists to debunk the '256-bit is broken' conflation: asymmetric ECC-256 is the
+    real exposure (Shor), while AES-256 (symmetric) and SHA-256 (hash) stay strong.
+    """
+    id: str
+    name: str                                  # e.g. "secp256k1 / ECDSA"
+    kind: str                                  # "asymmetric" | "symmetric" | "hash"
+    bits: str                                  # "256", "2048"
+    used_for: str
+    quantum_algorithm: str                     # "Shor" | "Grover (quadratic)"
+    status: str                                # "vulnerable" | "weakened" | "safe"
+    note: str
+
+class QuantumMyth(BaseModel):
+    id: str
+    myth: str
+    reality: str
+    sources: List[QuantumSource] = []
+
+class QuantumTimelineItem(BaseModel):
+    id: str
+    date: str                                  # ISO-ish display date, e.g. "2026-12-01"
+    title: str
+    detail: str
+    kind: str = "event"                        # "event" | "standard" | "research" | "market"
+    source: Optional[QuantumSource] = None
+
+class PQCStandard(BaseModel):
+    id: str
+    name: str                                  # "ML-KEM (CRYSTALS-Kyber)"
+    family: str                                # "lattice" | "hash-based" | "symmetric" | "hash"
+    purpose: str                               # "Key encapsulation", "Digital signatures"
+    standard_ref: str                          # "NIST FIPS 203"
+    note: str
+
+class QuantumBriefing(BaseModel):
+    """The whole Quantum & Post-Quantum tab, served as one object (one fetch)."""
+    headline: str
+    summary: str
+    market_event: Dict[str, Any] = {}          # dated, cited market facts
+    crypto_map: List[CryptoExposure] = []
+    myths: List[QuantumMyth] = []
+    timeline: List[QuantumTimelineItem] = []
+    pqc_standards: List[PQCStandard] = []
+    bitcoin_exposure: Dict[str, Any] = {}
+    bottom_line: str
+    last_updated: str
+    sources: List[QuantumSource] = []

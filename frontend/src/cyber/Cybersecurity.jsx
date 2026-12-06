@@ -11,6 +11,7 @@ import ComplianceTracker from './ComplianceTracker';
 import SecureCodingCoach from './SecureCodingCoach';
 import IncidentDrills from './IncidentDrills';
 import KnowledgeBase from './KnowledgeBase';
+import QuantumSecurity from './QuantumSecurity';
 import FreshInsights from '../FreshInsights';
 
 export default function Cybersecurity() {
@@ -21,6 +22,7 @@ export default function Cybersecurity() {
     { id: 'dashboard', label: t('cyber.tabs.dashboard'), icon: '📊' },
     { id: 'agent-security', label: t('cyber.tabs.agentSecurity'), icon: '🤖' },
     { id: 'threats', label: t('cyber.tabs.threatLibrary'), icon: '🛡️' },
+    { id: 'quantum', label: t('cyber.tabs.quantum'), icon: '⚛️' },
     { id: 'tools', label: t('cyber.tabs.toolsFrameworks'), icon: '🧰' },
     { id: 'posture', label: t('cyber.tabs.postureRisk'), icon: '📈' },
     { id: 'vulnerabilities', label: t('cyber.tabs.vulnerabilities'), icon: '🔍' },
@@ -39,6 +41,8 @@ export default function Cybersecurity() {
         return <AgentSecurity />;
       case 'threats':
         return <ThreatLibrary />;
+      case 'quantum':
+        return <QuantumSecurity />;
       case 'tools':
         return <ToolsFrameworks />;
       case 'posture':

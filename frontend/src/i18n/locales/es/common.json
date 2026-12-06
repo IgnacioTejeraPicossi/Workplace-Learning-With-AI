@@ -3687,7 +3687,8 @@
       "complianceTracker": "Seguimiento de cumplimiento",
       "incidentDrills": "Simulacros de incidentes",
       "knowledge": "Conocimiento",
-      "threatIntel": "Amenazas recientes"
+      "threatIntel": "Amenazas recientes",
+      "quantum": "Cuántica y PQC"
     },
     "common": {
       "loading": "Cargando...",

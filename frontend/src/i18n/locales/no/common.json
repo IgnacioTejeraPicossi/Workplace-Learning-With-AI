@@ -3674,7 +3674,8 @@
       "complianceTracker": "Samsvarssporing",
       "incidentDrills": "Hendelsesøvelser",
       "knowledge": "Kunnskap",
-      "threatIntel": "Trusselinfo (live)"
+      "threatIntel": "Trusselinfo (live)",
+      "quantum": "Kvante & PQC"
     },
     "common": {
       "loading": "Laster...",

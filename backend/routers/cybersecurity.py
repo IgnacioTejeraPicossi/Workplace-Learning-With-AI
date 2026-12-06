@@ -19,7 +19,9 @@ from backend.models.cyber_models import (
     ComplianceStatus, VulnerabilityScanRequest, CyberRAGRequest,
     SecureCodingLessonRequest, CyberRAGResponse, SecureCodingLessonResponse,
     ScanResult, SeverityLevel, ComplianceUpdateRequest, CoachTopic,
-    DrillScenario, DrillStep, DrillSession, KnowledgeArticle, TopAttack
+    DrillScenario, DrillStep, DrillSession, KnowledgeArticle, TopAttack,
+    QuantumBriefing, QuantumSource, CryptoExposure, QuantumMyth,
+    QuantumTimelineItem, PQCStandard,
 )
 import uuid
 
@@ -282,7 +284,7 @@ _MOCK_CONTROLS = [
                tags=["access-control", "identity", "authentication"], implementation_guidance="Implement MFA and role-based access control."),
     ControlMap(id="NIST-CSF:PR.DS-1", title="Data Security", framework="NIST-CSF",
                description="Data-at-rest is protected.",
-               tags=["encryption", "data-protection"], implementation_guidance="Encrypt sensitive data at rest using AES-256 or equivalent."),
+               tags=["encryption", "data-protection"], implementation_guidance="Encrypt sensitive data at rest using AES-256 or equivalent. AES-256 is quantum-resistant (Grover only halves it to ~128-bit); keep crypto-agility so signature/key-exchange algorithms can move to post-quantum standards."),
     ControlMap(id="NIST-CSF:DE.CM-1", title="Continuous Monitoring", framework="NIST-CSF",
                description="Networks and network services are monitored to detect potential cybersecurity events.",
                tags=["monitoring", "detection"], implementation_guidance="Deploy SIEM and network monitoring with alerting."),
@@ -331,7 +333,7 @@ _MOCK_CONTROLS = [
                tags=["access-control", "authorization"], implementation_guidance="Deny by default; enforce server-side access checks."),
     ControlMap(id="OWASP-TOP10:A02", title="Cryptographic Failures", framework="OWASP-TOP10",
                description="Failures related to cryptography leading to data exposure.",
-               tags=["crypto", "encryption"], implementation_guidance="Use strong algorithms (AES-256, RSA-2048+); never roll your own crypto."),
+               tags=["crypto", "encryption", "post-quantum"], implementation_guidance="Use strong algorithms (AES-256, RSA-2048+); never roll your own crypto. Plan post-quantum migration: RSA and elliptic-curve (ECC) keys are quantum-vulnerable (Shor's algorithm), so adopt crypto-agility and the NIST/NSA PQC standards (ML-KEM, ML-DSA; NSA CNSA 2.0). See the Quantum & PQC tab."),
     ControlMap(id="OWASP-TOP10:A03", title="Injection", framework="OWASP-TOP10",
                description="User-supplied data is sent to an interpreter as part of a command or query.",
                tags=["injection", "input-validation"], implementation_guidance="Use parameterized queries and ORM; validate all input."),
@@ -1831,6 +1833,183 @@ async def get_knowledge_categories():
     for a in _KNOWLEDGE_ARTICLES:
         cats[a.category] = cats.get(a.category, 0) + 1
     return [{"category": k, "count": v} for k, v in sorted(cats.items())]
+
+
+# --- Quantum & Post-Quantum security briefing -------------------------------
+# Honest-corrective reference built from a December-2026 web research pass. The
+# market event (Bitcoin's quantum-fear sell-off) is real; an imminent technical
+# break is NOT. Every claim is paraphrased and source-credited. Static seed =
+# always available offline, no LLM required. See CHANGELOG for the research trail.
+
+_Q_SRC = {
+    "anthropic_cnbc":  QuantumSource(name="CNBC — Anthropic AI math security shortcut (2026-12-01)", url="https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html"),
+    "anthropic_decrypt": QuantumSource(name="Decrypt — Anthropic broke cryptography, why nobody's panicking", url="https://decrypt.co/384360/anthropic-break-cryptography-why-nobody-panicking"),
+    "joint_casrai":    QuantumSource(name="Anthropic & OpenAI joint statement (2026-12-05)", url="https://casrai.org/news/anthropic-openai-ai-models-cryptography-weaknesses-joint-statement-2026"),
+    "nsa_qcr":         QuantumSource(name="NSA advisory — accelerate PQC ahead of 2027 CNSA 2.0 (2026-12-02)", url="https://quantumcomputingreport.com/nsa-advises-immediate-acceleration-of-post-quantum-cryptography-transition-ahead-of-2027-cnsa-2-0-procurement-mandate/"),
+    "cnsa_entrust":    QuantumSource(name="Entrust — What is CNSA 2.0", url="https://www.entrust.com/resources/learn/what-is-cnsa-2-0"),
+    "qday_decrypt":    QuantumSource(name="Decrypt — What is Q-Day? The quantum threat to Bitcoin", url="https://decrypt.co/348754/what-q-day-quantum-threat-bitcoin-explained"),
+    "google_blog":     QuantumSource(name="Google — Tracking the cost of quantum factoring (Gidney 2025)", url="https://blog.google/security/tracking-cost-of-quantum-factori/"),
+    "pymnts":          QuantumSource(name="PYMNTS — Bitcoin prices fall after quantum warnings", url="https://www.pymnts.com/cryptocurrency/2026/bitcoin-prices-fall-after-quantum-computing-warnings/"),
+    "arxiv_horizon":   QuantumSource(name="arXiv — Quantum Horizon: Bitcoin's exposed-key analysis (2026)", url="https://arxiv.org/html/2606.14484v1"),
+}
+
+_QUANTUM_BRIEFING = QuantumBriefing(
+    headline="Quantum & Post-Quantum Security",
+    summary=(
+        "Why Bitcoin dropped on quantum fears in December 2026 — and what is actually true. "
+        "A grounded look at the real threat (Shor's algorithm vs. the signatures), the myths "
+        "(AI is not cracking keys today), and the fix (migration to post-quantum cryptography)."
+    ),
+    market_event={
+        "date": "2026-12-03 to 05",
+        "headline": "Bitcoin hit a ~2-year low amid quantum-computing fears",
+        "facts": [
+            "Bitcoin fell to multi-month/2-year lows in early December 2026 — reported lows ranged from below $51,000 to about $40,810 on Coinbase on Dec 5 (figures vary by source).",
+            "Around $200 billion was wiped from the total crypto market in a single day; leveraged liquidations topped $2 billion.",
+            "Standard Chartered cut its year-end 2026 target to $60,000 (from $100,000) and halved its 2030 target to $250,000, explicitly citing AI and quantum risk.",
+        ],
+        "trigger": (
+            "Fear, not a live break. Three things landed at once: an NSA advisory urging faster "
+            "post-quantum migration (Dec 2), Anthropic's disclosure of a THEORETICAL weakness in "
+            "post-quantum math found with unreleased AI models (Dec 1, 'no immediate real-world "
+            "threat'), and broader tech-sector warnings."
+        ),
+        "caveat": "No verified source establishes quantum as the sole cause; Binance's co-CEO and several analysts stressed that current quantum computers cannot break crypto signatures.",
+    },
+    crypto_map=[
+        CryptoExposure(
+            id="ce1", name="secp256k1 / ECDSA", kind="asymmetric", bits="256",
+            used_for="Bitcoin & Ethereum signatures (proving you own the coins)",
+            quantum_algorithm="Shor", status="vulnerable",
+            note="The real quantum exposure. On a large fault-tolerant quantum computer, Shor's algorithm can derive the PRIVATE key from an exposed PUBLIC key. This is what 'Bitcoin's 256-bit crypto' actually refers to.",
+        ),
+        CryptoExposure(
+            id="ce2", name="RSA-2048", kind="asymmetric", bits="2048",
+            used_for="TLS/HTTPS, code signing, legacy key exchange",
+            quantum_algorithm="Shor", status="vulnerable",
+            note="Also broken by Shor. 2025 estimates dropped to under 1 million qubits to factor it in under a week — a 20x fall from the 20 million estimated in 2019. Still far beyond today's hardware, but the trend is the story.",
+        ),
+        CryptoExposure(
+            id="ce3", name="AES-256", kind="symmetric", bits="256",
+            used_for="Encrypting data at rest and in transit",
+            quantum_algorithm="Grover (quadratic)", status="safe",
+            note="NOT broken by quantum. Grover's algorithm only halves effective strength to ~128-bit security — still strong. Google: symmetric cryptography is not affected by the Shor-based threat.",
+        ),
+        CryptoExposure(
+            id="ce4", name="SHA-256", kind="hash", bits="256",
+            used_for="Bitcoin mining (proof-of-work) and data integrity",
+            quantum_algorithm="Grover (quadratic)", status="safe",
+            note="Minimal risk. Only a quadratic speedup applies, so hashing and Bitcoin mining stay essentially safe. Bitcoin's exposure is its signatures, not its mining.",
+        ),
+    ],
+    myths=[
+        QuantumMyth(
+            id="m1",
+            myth="AI (LLMs like ChatGPT or Claude) can already decrypt 256-bit keys.",
+            reality="No. LLMs do not brute-force keys. The real AI angle is narrower and ironic: unreleased models helped find THEORETICAL math weaknesses in the REPLACEMENT post-quantum algorithms (ML-KEM / ML-DSA). Anthropic said it is not a practical threat and only applies to lattices far larger than any used in the real world.",
+            sources=[_Q_SRC["anthropic_cnbc"], _Q_SRC["anthropic_decrypt"]],
+        ),
+        QuantumMyth(
+            id="m2",
+            myth="Quantum computers are breaking Bitcoin right now.",
+            reality="No current quantum computer can break Bitcoin's signatures. An April 2026 public demo cracked only a toy-sized ECC key, not Bitcoin's. The concern is a FUTURE machine plus 'harvest-now, decrypt-later' — record exposed keys today, break them later.",
+            sources=[_Q_SRC["qday_decrypt"]],
+        ),
+        QuantumMyth(
+            id="m3",
+            myth="All '256-bit' cryptography is now unsafe.",
+            reality="Only asymmetric ECC-256 (Shor) is the concern. AES-256 (symmetric encryption) and SHA-256 (hashing) stay strong against a quantum attacker. The headline conflates three very different '256-bit' things.",
+            sources=[_Q_SRC["google_blog"]],
+        ),
+        QuantumMyth(
+            id="m4",
+            myth="Post-quantum security just means using longer keys (e.g. more than ~380 bits).",
+            reality="No — post-quantum cryptography is DIFFERENT MATH (lattice-based ML-KEM/ML-DSA, hash-based SLH-DSA), not longer classical keys. On the symmetric side, NSA's CNSA 2.0 pairs those with AES-256 and SHA-384/512. 'More bits' alone does not make a scheme quantum-safe.",
+            sources=[_Q_SRC["cnsa_entrust"]],
+        ),
+    ],
+    timeline=[
+        QuantumTimelineItem(id="t1", date="2024-08", kind="standard",
+            title="NIST finalizes the first post-quantum standards",
+            detail="FIPS 203 (ML-KEM, key exchange), FIPS 204 (ML-DSA, signatures) and FIPS 205 (SLH-DSA, hash-based signatures).",
+            source=_Q_SRC["cnsa_entrust"]),
+        QuantumTimelineItem(id="t2", date="2025-05", kind="research",
+            title="RSA-2048 qubit estimate falls 20x",
+            detail="Google's Craig Gidney argues RSA-2048 could be factored in under a week with fewer than 1 million qubits — down from 20 million estimated in 2019.",
+            source=_Q_SRC["google_blog"]),
+        QuantumTimelineItem(id="t3", date="2026-04", kind="research",
+            title="Demo breaks a toy ECC key",
+            detail="A widely reported demonstration cracked only a simplified, small elliptic-curve key on a public quantum machine — not a live attack on Bitcoin-scale cryptography.",
+            source=_Q_SRC["qday_decrypt"]),
+        QuantumTimelineItem(id="t4", date="2026-12-01", kind="research",
+            title="Anthropic discloses a theoretical PQC weakness",
+            detail="Unreleased versions of Claude helped find an asymptotically faster algorithm against the math behind ML-KEM/ML-DSA — on paper only, for lattices far larger than any in use. Anthropic said it poses no immediate real-world threat and shared results with the US government first.",
+            source=_Q_SRC["anthropic_cnbc"]),
+        QuantumTimelineItem(id="t5", date="2026-12-02", kind="event",
+            title="NSA urges faster post-quantum migration",
+            detail="An NSA advisory pushes owners/operators/vendors to accelerate the move to PQC. It sets no new deadline; the 2027 CNSA 2.0 procurement gate stands.",
+            source=_Q_SRC["nsa_qcr"]),
+        QuantumTimelineItem(id="t6", date="2026-12-03", kind="market",
+            title="Bitcoin sells off on quantum fears",
+            detail="Bitcoin slid to a ~2-year low; about $200 billion was wiped from the crypto market in a day. The driver was narrative and fear, not a demonstrated break.",
+            source=_Q_SRC["pymnts"]),
+        QuantumTimelineItem(id="t7", date="2026-12-05", kind="research",
+            title="Anthropic and OpenAI joint note",
+            detail="Both companies said their researchers separately found weaknesses in some internet cryptography while testing unreleased models. NIST's post-quantum standards were reported as unaffected.",
+            source=_Q_SRC["joint_casrai"]),
+    ],
+    pqc_standards=[
+        PQCStandard(id="p1", name="ML-KEM (CRYSTALS-Kyber)", family="lattice",
+            purpose="Key establishment / encapsulation", standard_ref="NIST FIPS 203",
+            note="The primary post-quantum key-exchange standard; part of NSA CNSA 2.0."),
+        PQCStandard(id="p2", name="ML-DSA (CRYSTALS-Dilithium)", family="lattice",
+            purpose="Digital signatures", standard_ref="NIST FIPS 204",
+            note="The primary post-quantum signature standard; part of CNSA 2.0."),
+        PQCStandard(id="p3", name="SLH-DSA (SPHINCS+)", family="hash-based",
+            purpose="Digital signatures", standard_ref="NIST FIPS 205",
+            note="A conservative, hash-based backup signature scheme (different math from the lattice ones)."),
+        PQCStandard(id="p4", name="AES-256", family="symmetric",
+            purpose="Symmetric encryption", standard_ref="FIPS 197 / CNSA 2.0",
+            note="Already quantum-resistant; CNSA 2.0 symmetric baseline (no migration needed, just key size)."),
+        PQCStandard(id="p5", name="SHA-384 / SHA-512", family="hash",
+            purpose="Hashing / integrity", standard_ref="FIPS 180-4 / CNSA 2.0",
+            note="CNSA 2.0 hash functions — the '384' often mis-remembered as 'more than 380-bit keys'."),
+    ],
+    bitcoin_exposure={
+        "what_is_at_risk": "Bitcoin's SIGNATURES (ECDSA over the secp256k1 curve) — not its SHA-256 mining, and not AES.",
+        "why": "Spending from an address permanently reveals its public key on-chain. A future large quantum computer running Shor's algorithm could derive the private key from that exposed public key.",
+        "exposed_supply": "Estimates put ~6.0–6.4 million BTC (~30–32% of circulating supply) in address types with exposed public keys (early pay-to-public-key outputs and reused addresses).",
+        "today": "No quantum computer can do this today. The April 2026 demo broke only a toy ECC key.",
+        "odds": "Researcher Justin Drake put at least a 10% chance that, by 2032, a quantum computer recovers a secp256k1 private key from an exposed public key.",
+        "response": "Proposals such as BIP-361 would phase out quantum-vulnerable signatures and could freeze legacy exposed coins. Moving funds to fresh, unexposed addresses reduces (but does not eliminate) exposure.",
+        "sources": ["qday_decrypt", "arxiv_horizon"],
+    },
+    bottom_line=(
+        "The market fear is real; an imminent technical break is not. No quantum computer can break "
+        "Bitcoin or mainstream encryption today, and AI is a research accelerator — not a decryption "
+        "engine. But the qubit estimates keep falling, 'harvest-now, decrypt-later' is a genuine risk, "
+        "and migrating to NIST/NSA post-quantum standards is the rational response. Treat this as a "
+        "crypto-agility deadline, not a doomsday."
+    ),
+    last_updated="2026-12-06",
+    sources=[
+        _Q_SRC["pymnts"], _Q_SRC["anthropic_cnbc"], _Q_SRC["anthropic_decrypt"],
+        _Q_SRC["joint_casrai"], _Q_SRC["nsa_qcr"], _Q_SRC["cnsa_entrust"],
+        _Q_SRC["qday_decrypt"], _Q_SRC["google_blog"], _Q_SRC["arxiv_horizon"],
+    ],
+)
+
+
+@router.get("/quantum/briefing", response_model=QuantumBriefing)
+async def get_quantum_briefing():
+    """Grounded, honest-corrective 'Quantum & Post-Quantum' briefing.
+
+    Static, source-credited seed (works offline). Covers the Dec-2026 Bitcoin
+    quantum-fear sell-off, the real cryptographic exposure (Shor vs. the
+    signatures), myth-vs-reality, a dated timeline, the NIST/NSA post-quantum
+    standards, and Bitcoin's specific exposure.
+    """
+    return _QUANTUM_BRIEFING
 
 
 @router.get("/health")

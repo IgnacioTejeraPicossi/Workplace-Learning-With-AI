@@ -2515,7 +2515,8 @@
       "complianceTracker": "Compliance Tracker",
       "incidentDrills": "Incident Drills",
       "knowledge": "Knowledge",
-      "threatIntel": "Threat Intel (live)"
+      "threatIntel": "Threat Intel (live)",
+      "quantum": "Quantum & PQC"
     },
     "common": {
       "loading": "Loading...",
