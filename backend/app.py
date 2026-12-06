@@ -2569,6 +2569,7 @@ _HELP_DOCS = [
     "docs/self-sim-reality-help.md",
     "docs/red-cross-qa-help.md",
     "docs/enonic-red-cross-help.md",
+    "docs/cybersecurity-help.md",
     "docs/api-config-help.md",
     "docs/ai-study-buddy.md",
     "docs/architecture.md",
