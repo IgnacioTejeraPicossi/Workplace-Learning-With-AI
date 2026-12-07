@@ -26,18 +26,46 @@ class SearchResult(BaseModel):
     url: str
     snippet: str
 
+# ddgs 9.x is flaky per-engine: any single backend (including "auto") can raise
+# `DDGSException: No results found` while another engine answers the SAME query
+# fine (observed: "auto"/google/bing fail, "yahoo" returns results). So we try a
+# chain of backends and return the first that yields results — far more reliable
+# than any single backend. Order: "auto" (fast, internally rotates) first, then
+# explicit engines as fallbacks.
+_DDGS_BACKENDS = ("auto", "yahoo", "google", "bing", "brave", "mojeek")
+_DDGS_ATTEMPTS = 2        # a full-chain failure is often transient — retry once
+_DDGS_RETRY_SLEEP_S = 0.6
+
+
 def _ddgs_text_sync(query: str, limit: int):
     """Blocking ddgs text search — run via asyncio.to_thread.
 
-    Returns the raw ddgs result dicts ([{title, href, body}, ...]).
-
-    `backend="auto"` is REQUIRED: in ddgs 9.x the single default backend fails
-    intermittently with `DDGSException: No results found` (one search engine
-    throttling/blocking the request), while "auto" falls over across several
-    engines (yahoo/google/bing/brave/…) and returns from whichever responds.
+    Tries each backend in `_DDGS_BACKENDS` until one returns results, and retries
+    the whole chain once because `DDGSException: No results found` is frequently
+    transient (observed: same query returns 0 then 5 on the very next attempt).
+    Returns the raw ddgs result dicts ([{title, href, body}, ...]). Raises the last
+    error only if EVERY backend failed on EVERY attempt (the async caller turns
+    that into an honest empty result set + a DuckDuckGo fallback link).
     """
-    with DDGS() as ddgs:
-        return list(ddgs.text(query, max_results=limit, backend="auto"))
+    last_exc = None
+    for attempt in range(_DDGS_ATTEMPTS):
+        with DDGS() as ddgs:
+            for backend in _DDGS_BACKENDS:
+                try:
+                    res = list(ddgs.text(query, max_results=limit, backend=backend))
+                except Exception as e:
+                    last_exc = e
+                    continue
+                if res:
+                    if backend != _DDGS_BACKENDS[0] or attempt > 0:
+                        print(f"🌐 ddgs: backend '{backend}' answered {len(res)} "
+                              f"(attempt {attempt + 1}) for: {query[:80]}")
+                    return res
+        if attempt + 1 < _DDGS_ATTEMPTS:
+            time.sleep(_DDGS_RETRY_SLEEP_S)
+    if last_exc is not None:
+        raise last_exc
+    return []
 
 
 @router.post("/simple-search")
