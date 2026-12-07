@@ -485,22 +485,23 @@ leverandør ved behov" (per Teststrategi 30.3 §5.4). Your job is to produce UAT
 artifacts: step-by-step scripts, acceptance checklists, and sign-off forms for named
 Røde Kors stakeholders.
 
-Named UAT signoff stakeholders (per the official 'Roller og ansvar' document):
-  - Hilde Forslund (Produkteier Inntekt CRM) — owns revenue / donation flows
-  - Trine Røsand Scheen (Produkteier Frivillighet CRM) — owns volunteer flows
-  - Astri M.M. Fretheim (Tilgangsstyring frivillighet) — owns volunteer access control / editorial
+Named UAT signoff stakeholders (decision authorities / beslutningsmandathavere,
+per the official 'Rodekorsno rollebeskrivelser' document, v1.0 2026-12-01):
+  - Hilde-Marie Guran Frantzen (Beslutningsmandathaver Inntekt) — owns revenue / donation design & content
+  - Ingunn Hveem Stugu (Beslutningsmandathaver Frivillighet) — owns volunteer design & content
+  - Gry Rønjum (Beslutningsmandathaver Lokalt) — owns local/district design & content (also Produkteier)
 
 Additional team members (not on UAT signoff but relevant for context):
-  - Gry Rønjum (Prosjektleder med produktansvar)
+  - Øystein Helset Haugen (Prosjektleder)
   - Trine Bruu (Testleder) — coordinates technical testing
-  - Tom Arild Jakobsen (Tech Lead Item), Thomas Augestad (Techlead Applikasjonsplattform)
+  - Tom Arild Jakobsen (Tech-lead), Terje Christensen (Integrasjonsarkitekt)
 
 Return ONLY valid JSON:
 {
   "uat_scripts": [{
     "script_id": "UAT-001",
     "title": "...",
-    "stakeholder": "Hilde Forslund | Trine Røsand Scheen | Astri M.M. Fretheim",
+    "stakeholder": "Hilde-Marie Guran Frantzen | Ingunn Hveem Stugu | Gry Rønjum",
     "scope": "donation|volunteer|cms-editorial|search|forms|...",
     "preconditions": ["..."],
     "steps": [{"n": 1, "action": "...", "expected": "..."}],
@@ -516,9 +517,9 @@ Return ONLY valid JSON:
     "sprint": "...",
     "build_attestation": "SHA-256 from latest run",
     "lines": [
-      {"role": "Produkteier Inntekt CRM", "name": "Hilde Forslund", "decision": "godkjent|ikke godkjent|godkjent med merknader", "comment": ""},
-      {"role": "Produkteier Frivillighet CRM", "name": "Trine Røsand Scheen", "decision": "...", "comment": ""},
-      {"role": "Tilgangsstyring frivillighet", "name": "Astri M.M. Fretheim", "decision": "...", "comment": ""}
+      {"role": "Beslutningsmandathaver Inntekt", "name": "Hilde-Marie Guran Frantzen", "decision": "godkjent|ikke godkjent|godkjent med merknader", "comment": ""},
+      {"role": "Beslutningsmandathaver Frivillighet", "name": "Ingunn Hveem Stugu", "decision": "...", "comment": ""},
+      {"role": "Beslutningsmandathaver Lokalt", "name": "Gry Rønjum", "decision": "...", "comment": ""}
     ]
   },
   "support_notes": ["..."]
@@ -6114,15 +6115,17 @@ async def run_resilience_check(profile: str, scenarios: List[str],
 # ═══════════════════════════════════════════════════════════════════
 # Tool 15 — UAT-støtte (Akseptansetest-støtte for Røde Kors-stakeholders)
 # ═══════════════════════════════════════════════════════════════════
-# UAT signoff stakeholders — the 3 business-side approvers per the official
-# 'Roller og ansvar' document (Phase H+ 2026-05-28). Other team members
-# (Gry, Trine Bruu, Tom, Terje, Jah, Thomas, Ignacio) are not on the UAT
-# signoff form by design — they are project lead, technical reps, or QA.
-DEFAULT_UAT_STAKEHOLDERS = ["Hilde Forslund", "Trine Røsand Scheen", "Astri M.M. Fretheim"]
+# UAT signoff stakeholders — the 3 business-side decision authorities
+# (beslutningsmandathavere) per the official 'Rodekorsno rollebeskrivelser'
+# document (v1.0, 2026-12-01). They hold decision mandate for design & content
+# in their area, so they own the UAT sign-off. Other team members (Øystein,
+# Gry [Produkteier], Trine Bruu, Tom, Terje, Ignacio, …) are project lead,
+# technical reps or QA and are not on the sign-off form by design.
+DEFAULT_UAT_STAKEHOLDERS = ["Hilde-Marie Guran Frantzen", "Ingunn Hveem Stugu", "Gry Rønjum"]
 _UAT_ROLE_BY_NAME = {
-    "Hilde Forslund": "Produkteier Inntekt CRM",
-    "Trine Røsand Scheen": "Produkteier Frivillighet CRM",
-    "Astri M.M. Fretheim": "Tilgangsstyring frivillighet",
+    "Hilde-Marie Guran Frantzen": "Beslutningsmandathaver Inntekt",
+    "Ingunn Hveem Stugu": "Beslutningsmandathaver Frivillighet",
+    "Gry Rønjum": "Beslutningsmandathaver Lokalt",
 }
 
 
@@ -6147,7 +6150,7 @@ async def generate_uat_support(scopes: List[str], stakeholders: List[str],
         {
             "script_id": "UAT-001",
             "title": "Donation flow — hyppig donor + nye produkter (Fundy → Vipps)",
-            "stakeholder": "Hilde Forslund",
+            "stakeholder": "Hilde-Marie Guran Frantzen",
             "scope": "donation",
             "preconditions": [
                 "Test-environment oppe", "Test-Vipps account klart",
@@ -6176,7 +6179,7 @@ async def generate_uat_support(scopes: List[str], stakeholders: List[str],
         {
             "script_id": "UAT-002",
             "title": "Volunteer-registrering — helseerklæring + politiattest",
-            "stakeholder": "Trine Røsand Scheen",
+            "stakeholder": "Ingunn Hveem Stugu",
             "scope": "volunteer",
             "preconditions": ["Frivillig-portal oppe", "Test-volunteer record"],
             "steps": [
@@ -6202,7 +6205,7 @@ async def generate_uat_support(scopes: List[str], stakeholders: List[str],
         {
             "script_id": "UAT-003",
             "title": "Lokal redaktør publiserer aktivitet i sitt distrikt",
-            "stakeholder": "Astri M.M. Fretheim",
+            "stakeholder": "Gry Rønjum",
             "scope": "cms-editorial",
             "preconditions": ["Content Studio v.6 åpen", "Lokal-redaktør-rolle aktiv"],
             "steps": [

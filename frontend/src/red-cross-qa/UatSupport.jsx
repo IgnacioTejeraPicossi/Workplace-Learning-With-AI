@@ -14,29 +14,30 @@ const SCOPES = [
   { key: 'beredskap',      icon: '🚨' },
 ];
 
-// UAT signoff stakeholders — the 3 business-side approvers per the
-// official 'Roller og ansvar' document (Phase H+ 2026-05-28: Astri's full
-// name corrected to 'Astri M.M. Fretheim', role labels mapped to i18n keys).
-const STAKEHOLDERS = ['Hilde Forslund', 'Trine Røsand Scheen', 'Astri M.M. Fretheim'];
+// UAT signoff stakeholders — the 3 business-side decision authorities
+// (beslutningsmandathavere) per the official 'Rodekorsno rollebeskrivelser'
+// document (v1.0, 2026-12-01). These hold sign-off mandate for their domains.
+const STAKEHOLDERS = ['Hilde-Marie Guran Frantzen', 'Ingunn Hveem Stugu', 'Gry Rønjum'];
 
 const ROLE_KEY_BY_NAME = {
-  'Hilde Forslund': 'poInntektCrm',
-  'Trine Røsand Scheen': 'poFrivillighetCrm',
-  'Astri M.M. Fretheim': 'tilgangsstyringFrivillighet',
+  'Hilde-Marie Guran Frantzen': 'innholdInntekt',
+  'Ingunn Hveem Stugu': 'beslutningFrivillighet',
+  'Gry Rønjum': 'beslutningLokalt',
 };
 
 // Reverse lookup for backend-provided role labels (in Norwegian, per the
-// official 'Roller og ansvar' document). Used to localize the role column
-// of signoff_form.lines[] when the user runs the app in EN or ES. When the
-// label is not recognized (e.g. backend evolves with a new role), we fall
+// official 'Rodekorsno rollebeskrivelser' document). Used to localize the role
+// column of signoff_form.lines[] when the user runs the app in EN or ES. When
+// the label is not recognized (e.g. backend evolves with a new role), we fall
 // back to rendering the raw label as-is.
 const ROLE_KEY_BY_LABEL = {
-  'Produkteier Inntekt CRM': 'poInntektCrm',
-  'Produkteier Frivillighet CRM': 'poFrivillighetCrm',
-  'Tilgangsstyring frivillighet': 'tilgangsstyringFrivillighet',
-  // Defensive: pre-2026-05-28 historic labels (in case old runs are replayed)
-  'Produkteier': 'poInntektCrm',
-  'Fagperson': 'poFrivillighetCrm',
+  'Beslutningsmandathaver Inntekt': 'innholdInntekt',
+  'Beslutningsmandathaver Frivillighet': 'beslutningFrivillighet',
+  'Beslutningsmandathaver Lokalt': 'beslutningLokalt',
+  // Defensive: pre-2026-12-07 historic labels (in case old runs are replayed)
+  'Produkteier Inntekt CRM': 'innholdInntekt',
+  'Produkteier Frivillighet CRM': 'beslutningFrivillighet',
+  'Tilgangsstyring frivillighet': 'beslutningFrivillighet',
 };
 
 const DECISION_COLOR = {

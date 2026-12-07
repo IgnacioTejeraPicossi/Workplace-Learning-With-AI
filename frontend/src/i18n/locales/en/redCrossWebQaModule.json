@@ -765,70 +765,126 @@
     },
     "stakeholders": {
       "header": "Stakeholders & Roles — Røde Kors team",
-      "subheader": "Single source of truth for who owns decisions on the rodekors.no rebuild. Sourced from the official 'Roller og ansvar' document. Used by UAT support, sprint reports and sign-off forms.",
+      "subheader": "Single source of truth for who owns decisions on the rodekors.no rebuild. Sourced from the official 'Rodekorsno rollebeskrivelser' document (v1.0). Used by UAT support, sprint reports and sign-off forms.",
       "responsibilities": "Responsibilities",
       "roles": {
-        "projectManagerProductOwner": "Project Manager with product responsibility (Prosjektleder)",
-        "rkTechnicalRep": "Røde Kors technical representative",
-        "techLeadItem": "Tech Lead — Item (vendor)",
-        "iamStakeholder": "IAM — Identity & Access Management",
-        "poInntektCrm": "Product Owner — Revenue CRM (Inntekt)",
-        "poFrivillighetCrm": "Product Owner — Volunteer CRM (Frivillighet)",
-        "tilgangsstyringFrivillighet": "Volunteer access management",
-        "techleadAppPlatform": "Tech Lead — Application Platform",
+        "prosjektleder": "Project Manager (Prosjektleder)",
+        "produkteier": "Product Owner (Produkteier)",
+        "designLead": "Design Lead",
+        "tjenestedesigner": "Service Designer (Tjenestedesigner)",
+        "innholdsdesigner": "Content Designer (Innholdsdesigner)",
+        "designsystemansvarlig": "Design System Lead (Designsystemansvarlig)",
+        "uxDesigner": "UX Designer",
+        "scrummaster": "Scrum Master",
+        "techLead": "Tech Lead",
+        "backendUtvikler": "Backend Developer (Backend utvikler)",
+        "utvikler": "Developer (Utvikler)",
         "testleder": "Test Manager (Testleder)",
-        "qaTester": "QA / Tester"
+        "tester": "Tester",
+        "integrasjonsarkitekt": "Integration Architect (Integrasjonsarkitekt)",
+        "digitalForvaltning": "Digital Governance (Digital forvaltning)",
+        "innholdsansvarligHelhet": "Content Lead — Overall (Innholdsansvarlig helhet)",
+        "innholdInntekt": "Content Lead & Decision Authority — Revenue (Inntekt)",
+        "beslutningFrivillighet": "Decision Authority — Volunteering (Frivillighet)",
+        "innholdFrivillighet": "Content Lead — Volunteering (Frivillighet)",
+        "beslutningLokalt": "Decision Authority — Local (Lokalt)"
       },
       "people": {
-        "gry": {
-          "r1": "Project leadership",
-          "r2": "Product responsibility",
-          "r3": "Release approval"
+        "oystein": {
+          "r1": "Overall progress, plan & schedule",
+          "r2": "Budget, finances & risk management",
+          "r3": "Ensure capacity & decision processes"
         },
-        "terje": {
-          "r1": "Røde Kors technical liaison",
-          "r2": "Architecture input",
-          "r3": "Operations handover"
+        "gry": {
+          "r1": "Own & prioritise the product backlog",
+          "r2": "Ensure product coherence & value for Røde Kors",
+          "r3": "Safeguard user & business needs"
+        },
+        "jonas": {
+          "r1": "Progress & delivery of design work",
+          "r2": "Facilitate clarification workshops",
+          "r3": "Produce Figma sketches as needed"
+        },
+        "ella": {
+          "r1": "Drive the service-design workstream with the vendor",
+          "r2": "Prepare & follow up clarification workshops",
+          "r3": "Plan & run end-user tests of the site"
+        },
+        "bruno": {
+          "r1": "Content structure & plain language (tone of voice)",
+          "r2": "Content templates, user journeys & SEO",
+          "r3": "Migration & pre-publish quality assurance"
+        },
+        "riccardo": {
+          "r1": "Own design-system deliverables",
+          "r2": "Align design & visual profile with the Røde Kors brand"
+        },
+        "nini": {
+          "r1": "Produce sketches in Figma"
+        },
+        "tonje": {
+          "r1": "Team leadership & collaboration",
+          "r2": "Daily progress & removing blockers",
+          "r3": "Scrum coaching (standup, review, planning, retro), DevOps"
         },
         "tom": {
-          "r1": "Item technical leadership",
-          "r2": "Implementation guidance",
-          "r3": "Code review"
+          "r1": "Overall technical responsibility: architecture, choices & quality",
+          "r2": "Set standards for code, review, security, performance & accessibility",
+          "r3": "Environments, deployment & technical handover to governance"
         },
-        "jah": {
-          "r1": "Identity & access",
-          "r2": "Single sign-on",
-          "r3": "Auth flow review"
+        "ola": {
+          "r1": "Develops & maintains all non-frontend functionality",
+          "r2": "CMS-side integrations; user setup, groups & login via OKTA",
+          "r3": "Unit tests; fixes defects reported by test / test manager"
         },
-        "hilde": {
-          "r1": "Revenue CRM ownership",
-          "r2": "Donation flow priorities",
-          "r3": "Fundy + Vipps handoff"
-        },
-        "trineScheen": {
-          "r1": "Volunteer CRM ownership",
-          "r2": "Volunteer onboarding flow",
-          "r3": "Aktivitet (Activity) editorial"
-        },
-        "astri": {
-          "r1": "Volunteer access control",
-          "r2": "Roles & permissions matrix",
-          "r3": "Volunteer data governance"
-        },
-        "thomas": {
-          "r1": "Platform architecture",
-          "r2": "Integrations",
-          "r3": "Operability"
+        "alona": {
+          "r1": "Builds Next.js + Enonic XP blocks, page types & components from Figma",
+          "r2": "Ensures mobile, accessibility (WCAG) & design fidelity; fixes defects",
+          "r3": "Owns design-system sync (components, tokens, Storybook); AI in dev & migration"
         },
         "trineBruu": {
-          "r1": "Coordinate test activities",
-          "r2": "Structure technical testing",
-          "r3": "Report test status"
+          "r1": "Owns test strategy & test plan",
+          "r2": "Defines test criteria, data & environments with the tech lead",
+          "r3": "Coordinates test execution; recommends go/no-go for launch"
         },
         "ignacio": {
-          "r1": "Test execution",
-          "r2": "Defect reporting",
-          "r3": "Regression testing"
+          "r1": "Perform functional testing per Item's contractual scope",
+          "r2": "Assist & advise the test manager when capacity allows"
+        },
+        "terje": {
+          "r1": "Ensure solid integrations across CMS, Dataverse & identity platforms",
+          "r2": "Guard security, privacy, operations & governance requirements",
+          "r3": "Bridge between product team, IT & Røde Kors technical initiatives"
+        },
+        "peer": {
+          "r1": "Develop information architecture & content model",
+          "r2": "Represent the editor perspective; coordinate the editor network",
+          "r3": "Plan & run editor testing (editor-interface testing)"
+        },
+        "katrine": {
+          "r1": "Ensure content supports user needs & organisational goals",
+          "r2": "Coordinate content work across domains & audiences",
+          "r3": "Ensure coherence between content, design & user journeys"
+        },
+        "hildeMarie": {
+          "r1": "Represent donor & revenue needs; strong donor journeys",
+          "r2": "Contribute content, priorities & goals for revenue",
+          "r3": "Decision authority for revenue design & content"
+        },
+        "ingunn": {
+          "r1": "Represent volunteering needs",
+          "r2": "Develop journeys for recruiting & following up volunteers",
+          "r3": "Decision authority for volunteering design & content"
+        },
+        "agnieszka": {
+          "r1": "Represent volunteering needs",
+          "r2": "Support journeys for recruiting & following up volunteers",
+          "r3": "Prioritise & quality-assure volunteering content"
+        },
+        "gryLokalt": {
+          "r1": "Represent local chapters & district needs",
+          "r2": "Ensure content & features support local chapters and district offices",
+          "r3": "Decision authority for local-area design & content"
         }
       }
     },
@@ -893,7 +949,7 @@
     },
     "uatSupport": {
       "header": "UAT Support — Acceptance test assistance",
-      "subheader": "Item does not run UAT — Røde Kors does. Generates scripts, checklists and sign-off forms for Hilde, Trine and Astri.",
+      "subheader": "Item does not run UAT — Røde Kors does. Generates scripts, checklists and sign-off forms for Hilde-Marie, Ingunn and Gry.",
       "scopes": "Scopes",
       "stakeholders": "Stakeholders",
       "scope_donation": "Donation",

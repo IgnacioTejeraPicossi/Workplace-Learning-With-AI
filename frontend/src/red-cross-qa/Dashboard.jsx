@@ -92,20 +92,31 @@ const Dashboard = ({ environment, executionMode, onNavigate, onNavigateSection }
     { title: 'Missing Content-Security-Policy header on staging',                 severity: 'medium', category: 'security' },
   ];
 
-  // Røde Kors stakeholders — single source of truth (also rendered in Settings).
-  // Phase H+ (2026-05-28): synced with the official 'Roller og ansvar' document
-  // (10 people). Role labels come from i18n keys to stay in NO/EN/ES sync.
+  // Røde Kors stakeholders — mirrors the roster rendered in Settings.
+  // Updated 2026-12-07: synced with the official 'Rodekorsno rollebeskrivelser'
+  // document (v1.0, 2026-12-01) — 20 roles. Role labels come from i18n keys to
+  // stay in NO/EN/ES sync. Gry Rønjum holds two roles (produkteier + beslutningLokalt).
   const stakeholders = [
-    { name: 'Gry Rønjum',              roleKey: 'projectManagerProductOwner', initials: 'GR', color: '#dc2626' },
-    { name: 'Terje Christensen',       roleKey: 'rkTechnicalRep',             initials: 'TC', color: '#9333ea' },
-    { name: 'Tom Arild Jakobsen',      roleKey: 'techLeadItem',               initials: 'TJ', color: '#0891b2' },
-    { name: 'Jah Langleite',           roleKey: 'iamStakeholder',             initials: 'JL', color: '#0d9488' },
-    { name: 'Hilde Forslund',          roleKey: 'poInntektCrm',               initials: 'HF', color: '#f59e0b' },
-    { name: 'Trine Røsand Scheen',     roleKey: 'poFrivillighetCrm',          initials: 'TS', color: '#1d4ed8' },
-    { name: 'Astri M.M. Fretheim',     roleKey: 'tilgangsstyringFrivillighet', initials: 'AF', color: '#7c3aed' },
-    { name: 'Thomas Augestad',         roleKey: 'techleadAppPlatform',        initials: 'TA', color: '#be185d' },
-    { name: 'Trine Bruu',              roleKey: 'testleder',                  initials: 'TB', color: '#15803d' },
-    { name: 'Ignacio Tejera Picossi',  roleKey: 'qaTester',                   initials: 'IT', color: '#ea580c' },
+    { name: 'Øystein Helset Haugen',    roleKey: 'prosjektleder',           initials: 'ØH', color: '#dc2626' },
+    { name: 'Gry Rønjum',               roleKey: 'produkteier',             initials: 'GR', color: '#ea580c' },
+    { name: 'Jonas Helgeneset',         roleKey: 'designLead',              initials: 'JH', color: '#d97706' },
+    { name: 'Ella Swan',                roleKey: 'tjenestedesigner',        initials: 'ES', color: '#ca8a04' },
+    { name: 'Bruno Jovanovic',          roleKey: 'innholdsdesigner',        initials: 'BJ', color: '#65a30d' },
+    { name: 'Riccardo Marini',          roleKey: 'designsystemansvarlig',   initials: 'RM', color: '#16a34a' },
+    { name: 'Nini Granrud',             roleKey: 'uxDesigner',              initials: 'NG', color: '#0d9488' },
+    { name: 'Tonje Holm',               roleKey: 'scrummaster',             initials: 'TH', color: '#0891b2' },
+    { name: 'Tom Arild Jakobsen',       roleKey: 'techLead',                initials: 'TJ', color: '#0284c7' },
+    { name: 'Ola Østtveit',             roleKey: 'backendUtvikler',         initials: 'OØ', color: '#2563eb' },
+    { name: 'Alona Dushyn',             roleKey: 'utvikler',                initials: 'AD', color: '#4f46e5' },
+    { name: 'Trine Bruu',               roleKey: 'testleder',               initials: 'TB', color: '#7c3aed' },
+    { name: 'Ignacio Tejera',           roleKey: 'tester',                  initials: 'IT', color: '#9333ea' },
+    { name: 'Terje Christensen',        roleKey: 'integrasjonsarkitekt',    initials: 'TC', color: '#c026d3' },
+    { name: 'Peer Manley Rohrer',       roleKey: 'digitalForvaltning',      initials: 'PR', color: '#db2777' },
+    { name: 'Katrine Holland',          roleKey: 'innholdsansvarligHelhet', initials: 'KH', color: '#e11d48' },
+    { name: 'Hilde-Marie Guran Frantzen', roleKey: 'innholdInntekt',        initials: 'HF', color: '#b45309' },
+    { name: 'Ingunn Hveem Stugu',       roleKey: 'beslutningFrivillighet',  initials: 'IS', color: '#15803d' },
+    { name: 'Agnieszka Legutko',        roleKey: 'innholdFrivillighet',     initials: 'AL', color: '#0f766e' },
+    { name: 'Gry Rønjum',               roleKey: 'beslutningLokalt',        initials: 'GR', color: '#1d4ed8' },
   ];
 
   const statusPill = (s) => ({
@@ -273,7 +284,7 @@ const Dashboard = ({ environment, executionMode, onNavigate, onNavigateSection }
           <h3 style={panelTitle}>👥 {t('redCrossWebQaModule.stakeholders.header')}</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
             {stakeholders.map(s => (
-              <div key={s.name} style={{
+              <div key={s.roleKey} style={{
                 display: 'flex', alignItems: 'center', gap: 12,
                 padding: '12px 14px', borderRadius: 10,
                 backgroundColor: `${s.color}08`, border: `1px solid ${s.color}30`,

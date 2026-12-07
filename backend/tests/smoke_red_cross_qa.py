@@ -185,14 +185,15 @@ async def main():
     assert uat["status"] == "ok"
     assert len(uat["uat_scripts"]) >= 3, "expected 3+ UAT scripts"
     sample_script = uat["uat_scripts"][0]
-    # Per official 'Roller og ansvar' document (2026-05-28): Astri's full name
-    # is 'Astri M.M. Fretheim' — the smoke now asserts against the corrected set.
+    # Per official 'Rodekorsno rollebeskrivelser' document (v1.0, 2026-12-01):
+    # the 3 business-side decision authorities (beslutningsmandathavere) are the
+    # UAT sign-off set — the smoke asserts against that updated roster.
     assert sample_script["stakeholder"] in {
-        "Hilde Forslund", "Trine Røsand Scheen", "Astri M.M. Fretheim",
+        "Hilde-Marie Guran Frantzen", "Ingunn Hveem Stugu", "Gry Rønjum",
     }, "stakeholder must be a named Røde Kors person"
     signoff_names = [ln["name"] for ln in uat["signoff_form"]["lines"]]
-    assert "Hilde Forslund" in signoff_names, "Hilde must be on sign-off form"
-    assert "Astri M.M. Fretheim" in signoff_names, "Astri (full name) must be on sign-off form"
+    assert "Hilde-Marie Guran Frantzen" in signoff_names, "Hilde-Marie must be on sign-off form"
+    assert "Ingunn Hveem Stugu" in signoff_names, "Ingunn must be on sign-off form"
     print(
         f"[OK] UAT support ({len(uat['uat_scripts'])} scripts, "
         f"{len(uat['signoff_form']['lines'])} sign-off lines)"

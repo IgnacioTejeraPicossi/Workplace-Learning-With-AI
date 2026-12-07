@@ -16,90 +16,41 @@ const PAYMENT_OPTIONS = [
  * Used by Dashboard, UAT-støtte, Sprint Report and Settings to consistently
  * show the named people who own decisions on the rodekors.no rebuild.
  *
- * Phase H+ (2026-05-28): updated to reflect the OFFICIAL "Roller og ansvar"
- * document received from Røde Kors. Replaces the earlier 4-person placeholder
- * with the actual 10-person team (project lead, technical reps, 5 stakeholders,
- * test lead, QA tester).
+ * 2026-12-07: updated to the OFFICIAL "Rodekorsno rollebeskrivelser" document
+ * (v1.0, 2026-12-01, owner Øystein Helset Haugen). Full 20-role roster in
+ * document order (§2.1–2.20). Gry Rønjum appears twice (Produkteier + decision
+ * authority for Lokalt), mirroring the source document.
  *
  * Names stay hardcoded (proper nouns). Role labels + responsibilities live in
- * i18n keys under redCrossWebQaModule.stakeholders.{roles,people}.
+ * i18n keys under redCrossWebQaModule.stakeholders.{roles,people}. Each person
+ * carries `respCount` (1–3) because the source lists a different number of
+ * "Ansvar og oppgaver" per role.
  */
 const STAKEHOLDERS = [
-  {
-    slug: 'gry',
-    name: 'Gry Rønjum',
-    roleKey: 'projectManagerProductOwner',
-    color: '#dc2626',
-    initials: 'GR',
-  },
-  {
-    slug: 'terje',
-    name: 'Terje Christensen',
-    roleKey: 'rkTechnicalRep',
-    color: '#9333ea',
-    initials: 'TC',
-  },
-  {
-    slug: 'tom',
-    name: 'Tom Arild Jakobsen',
-    roleKey: 'techLeadItem',
-    color: '#0891b2',
-    initials: 'TJ',
-  },
-  {
-    slug: 'jah',
-    name: 'Jah Langleite',
-    roleKey: 'iamStakeholder',
-    color: '#0d9488',
-    initials: 'JL',
-  },
-  {
-    slug: 'hilde',
-    name: 'Hilde Forslund',
-    roleKey: 'poInntektCrm',
-    color: '#f59e0b',
-    initials: 'HF',
-  },
-  {
-    slug: 'trineScheen',
-    name: 'Trine Røsand Scheen',
-    roleKey: 'poFrivillighetCrm',
-    color: '#1d4ed8',
-    initials: 'TS',
-  },
-  {
-    slug: 'astri',
-    name: 'Astri M.M. Fretheim',
-    roleKey: 'tilgangsstyringFrivillighet',
-    color: '#7c3aed',
-    initials: 'AF',
-  },
-  {
-    slug: 'thomas',
-    name: 'Thomas Augestad',
-    roleKey: 'techleadAppPlatform',
-    color: '#be185d',
-    initials: 'TA',
-  },
-  {
-    slug: 'trineBruu',
-    name: 'Trine Bruu',
-    roleKey: 'testleder',
-    color: '#15803d',
-    initials: 'TB',
-  },
-  {
-    slug: 'ignacio',
-    name: 'Ignacio Tejera Picossi',
-    roleKey: 'qaTester',
-    color: '#ea580c',
-    initials: 'IT',
-  },
+  { slug: 'oystein',    name: 'Øystein Helset Haugen',       roleKey: 'prosjektleder',           color: '#dc2626', initials: 'ØH', respCount: 3 },
+  { slug: 'gry',        name: 'Gry Rønjum',                 roleKey: 'produkteier',             color: '#ea580c', initials: 'GR', respCount: 3 },
+  { slug: 'jonas',      name: 'Jonas Helgeneset',           roleKey: 'designLead',              color: '#d97706', initials: 'JH', respCount: 3 },
+  { slug: 'ella',       name: 'Ella Swan',                  roleKey: 'tjenestedesigner',        color: '#ca8a04', initials: 'ES', respCount: 3 },
+  { slug: 'bruno',      name: 'Bruno Jovanovic',            roleKey: 'innholdsdesigner',        color: '#65a30d', initials: 'BJ', respCount: 3 },
+  { slug: 'riccardo',   name: 'Riccardo Marini',            roleKey: 'designsystemansvarlig',   color: '#16a34a', initials: 'RM', respCount: 2 },
+  { slug: 'nini',       name: 'Nini Granrud',               roleKey: 'uxDesigner',              color: '#0d9488', initials: 'NG', respCount: 1 },
+  { slug: 'tonje',      name: 'Tonje Holm',                 roleKey: 'scrummaster',             color: '#0891b2', initials: 'TH', respCount: 3 },
+  { slug: 'tom',        name: 'Tom Arild Jakobsen',         roleKey: 'techLead',                color: '#0284c7', initials: 'TJ', respCount: 3 },
+  { slug: 'ola',        name: 'Ola Østtveit',               roleKey: 'backendUtvikler',         color: '#2563eb', initials: 'OØ', respCount: 3 },
+  { slug: 'alona',      name: 'Alona Dushyn',               roleKey: 'utvikler',                color: '#4f46e5', initials: 'AD', respCount: 3 },
+  { slug: 'trineBruu',  name: 'Trine Bruu',                 roleKey: 'testleder',               color: '#7c3aed', initials: 'TB', respCount: 3 },
+  { slug: 'ignacio',    name: 'Ignacio Tejera',             roleKey: 'tester',                  color: '#9333ea', initials: 'IT', respCount: 2 },
+  { slug: 'terje',      name: 'Terje Christensen',          roleKey: 'integrasjonsarkitekt',    color: '#c026d3', initials: 'TC', respCount: 3 },
+  { slug: 'peer',       name: 'Peer Manley Rohrer',         roleKey: 'digitalForvaltning',      color: '#db2777', initials: 'PR', respCount: 3 },
+  { slug: 'katrine',    name: 'Katrine Holland',            roleKey: 'innholdsansvarligHelhet', color: '#e11d48', initials: 'KH', respCount: 3 },
+  { slug: 'hildeMarie', name: 'Hilde-Marie Guran Frantzen', roleKey: 'innholdInntekt',          color: '#b45309', initials: 'HF', respCount: 3 },
+  { slug: 'ingunn',     name: 'Ingunn Hveem Stugu',         roleKey: 'beslutningFrivillighet',  color: '#15803d', initials: 'IS', respCount: 3 },
+  { slug: 'agnieszka',  name: 'Agnieszka Legutko',          roleKey: 'innholdFrivillighet',     color: '#0f766e', initials: 'AL', respCount: 3 },
+  { slug: 'gryLokalt',  name: 'Gry Rønjum',                 roleKey: 'beslutningLokalt',        color: '#1d4ed8', initials: 'GR', respCount: 3 },
 ];
 
-// Each stakeholder has exactly 3 responsibility slots (r1, r2, r3) defined
-// per locale under stakeholders.people.{slug}.{r1|r2|r3}.
-const RESPONSIBILITY_KEYS = ['r1', 'r2', 'r3'];
+// Each stakeholder carries `respCount` (1–3); responsibilities live per locale
+// under stakeholders.people.{slug}.{r1..rN}, mirroring the source document.
 
 const Settings = ({ environment, setEnvironment, executionMode, setExecutionMode, reloadSettings }) => {
   const { t } = useTranslation();
@@ -363,7 +314,7 @@ const Settings = ({ environment, setEnvironment, executionMode, setExecutionMode
                   {t('redCrossWebQaModule.stakeholders.responsibilities')}
                 </div>
                 <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: '#475569', lineHeight: 1.6 }}>
-                  {RESPONSIBILITY_KEYS.map((rk, i) => (
+                  {Array.from({ length: s.respCount || 3 }, (_, i) => `r${i + 1}`).map((rk, i) => (
                     <li key={i}>{t(`redCrossWebQaModule.stakeholders.people.${s.slug}.${rk}`)}</li>
                   ))}
                 </ul>

@@ -765,70 +765,126 @@
     },
     "stakeholders": {
       "header": "Interesados y roles — equipo Cruz Roja",
-      "subheader": "Única fuente de verdad sobre quién posee las decisiones en la migración de rodekors.no. Tomado del documento oficial «Roller og ansvar». Usado por soporte UAT, informes de sprint y formularios de firma.",
+      "subheader": "Única fuente de verdad sobre quién posee las decisiones en la migración de rodekors.no. Tomado del documento oficial «Rodekorsno rollebeskrivelser» (v1.0). Usado por soporte UAT, informes de sprint y formularios de firma.",
       "responsibilities": "Responsabilidades",
       "roles": {
-        "projectManagerProductOwner": "Jefa de Proyecto con responsabilidad de producto (Prosjektleder)",
-        "rkTechnicalRep": "Representante técnico de la Cruz Roja",
-        "techLeadItem": "Tech Lead — Item (proveedor)",
-        "iamStakeholder": "IAM — gestión de identidad y acceso",
-        "poInntektCrm": "Propietaria de Producto — CRM Ingresos (Inntekt)",
-        "poFrivillighetCrm": "Propietaria de Producto — CRM Voluntariado (Frivillighet)",
-        "tilgangsstyringFrivillighet": "Gestión de accesos — voluntariado",
-        "techleadAppPlatform": "Tech Lead — Plataforma de Aplicaciones",
-        "testleder": "Jefa de Pruebas (Testleder)",
-        "qaTester": "QA / Tester"
+        "prosjektleder": "Jefe de proyecto (Prosjektleder)",
+        "produkteier": "Product Owner (Produkteier)",
+        "designLead": "Design Lead",
+        "tjenestedesigner": "Diseñador de servicio (Tjenestedesigner)",
+        "innholdsdesigner": "Diseñador de contenido (Innholdsdesigner)",
+        "designsystemansvarlig": "Responsable del sistema de diseño",
+        "uxDesigner": "Diseñador UX",
+        "scrummaster": "Scrum Master",
+        "techLead": "Tech Lead",
+        "backendUtvikler": "Desarrollador backend",
+        "utvikler": "Desarrollador (Utvikler)",
+        "testleder": "Jefe de pruebas (Testleder)",
+        "tester": "Tester",
+        "integrasjonsarkitekt": "Arquitecto de integraciones",
+        "digitalForvaltning": "Gestión digital (Digital forvaltning)",
+        "innholdsansvarligHelhet": "Responsable de contenido — global",
+        "innholdInntekt": "Responsable de contenido y autoridad de decisión — Ingresos (Inntekt)",
+        "beslutningFrivillighet": "Autoridad de decisión — Voluntariado (Frivillighet)",
+        "innholdFrivillighet": "Responsable de contenido — Voluntariado (Frivillighet)",
+        "beslutningLokalt": "Autoridad de decisión — Local (Lokalt)"
       },
       "people": {
-        "gry": {
-          "r1": "Dirección del proyecto",
-          "r2": "Responsabilidad de producto",
-          "r3": "Aprobación de releases"
+        "oystein": {
+          "r1": "Avance, plan y cronograma general",
+          "r2": "Economía, presupuesto y gestión de riesgos",
+          "r3": "Asegurar capacidad y procesos de decisión"
         },
-        "terje": {
-          "r1": "Enlace técnico Cruz Roja",
-          "r2": "Aportaciones de arquitectura",
-          "r3": "Traspaso a operaciones"
+        "gry": {
+          "r1": "Poseer y priorizar el backlog de producto",
+          "r2": "Asegurar la coherencia y el valor del producto para Røde Kors",
+          "r3": "Velar por las necesidades de usuarios y negocio"
+        },
+        "jonas": {
+          "r1": "Avance y entregas del trabajo de diseño",
+          "r2": "Facilitar workshops de clarificación",
+          "r3": "Elaborar bocetos en Figma cuando haga falta"
+        },
+        "ella": {
+          "r1": "Impulsar el flujo de diseño de servicio con el proveedor",
+          "r2": "Preparar y dar seguimiento a workshops",
+          "r3": "Planificar y ejecutar pruebas con usuarios finales"
+        },
+        "bruno": {
+          "r1": "Estructura de contenido y lenguaje claro (tone of voice)",
+          "r2": "Plantillas de contenido, user journeys y SEO",
+          "r3": "Migración y control de calidad antes de publicar"
+        },
+        "riccardo": {
+          "r1": "Responsable de las entregas del sistema de diseño",
+          "r2": "Alinear diseño y perfil visual con la marca Røde Kors"
+        },
+        "nini": {
+          "r1": "Elaborar bocetos en Figma"
+        },
+        "tonje": {
+          "r1": "Liderazgo y colaboración del equipo",
+          "r2": "Avance diario y eliminación de bloqueos",
+          "r3": "Coaching Scrum (standup, review, planning, retro), DevOps"
         },
         "tom": {
-          "r1": "Liderazgo técnico Item",
-          "r2": "Guía de implementación",
-          "r3": "Revisión de código"
+          "r1": "Responsabilidad técnica global: arquitectura, decisiones y calidad",
+          "r2": "Define estándares de código, revisión, seguridad, rendimiento y accesibilidad",
+          "r3": "Entornos, despliegue y traspaso técnico a gestión"
         },
-        "jah": {
-          "r1": "Identidad y acceso",
-          "r2": "Inicio de sesión único (SSO)",
-          "r3": "Revisión del flujo de auth"
+        "ola": {
+          "r1": "Desarrolla y mantiene toda la funcionalidad no-frontend",
+          "r2": "Integraciones del lado CMS; usuarios, grupos y login vía OKTA",
+          "r3": "Pruebas unitarias; corrige defectos reportados por test / jefe de pruebas"
         },
-        "hilde": {
-          "r1": "Propiedad CRM Ingresos",
-          "r2": "Prioridades del flujo de donación",
-          "r3": "Handoff Fundy + Vipps"
-        },
-        "trineScheen": {
-          "r1": "Propiedad CRM Voluntariado",
-          "r2": "Flujo de onboarding voluntario",
-          "r3": "Editorial de Aktivitet"
-        },
-        "astri": {
-          "r1": "Control de acceso voluntario",
-          "r2": "Matriz de roles y permisos",
-          "r3": "Gobernanza de datos de voluntarios"
-        },
-        "thomas": {
-          "r1": "Arquitectura de plataforma",
-          "r2": "Integraciones",
-          "r3": "Operabilidad"
+        "alona": {
+          "r1": "Desarrolla bloques, tipos de página y componentes Next.js + Enonic XP desde Figma",
+          "r2": "Asegura móvil, accesibilidad (WCAG) y fidelidad de diseño; corrige defectos",
+          "r3": "Responsable de la sync del sistema de diseño (componentes, tokens, Storybook); IA en desarrollo y migración"
         },
         "trineBruu": {
-          "r1": "Coordinar actividades de pruebas",
-          "r2": "Estructurar pruebas técnicas",
-          "r3": "Reportar estado de pruebas"
+          "r1": "Propietaria de la estrategia y el plan de pruebas",
+          "r2": "Define criterios, datos y entornos de prueba con el tech lead",
+          "r3": "Coordina la ejecución; recomienda go/no-go para el lanzamiento"
         },
         "ignacio": {
-          "r1": "Ejecución de pruebas",
-          "r2": "Reporte de defectos",
-          "r3": "Pruebas de regresión"
+          "r1": "Realizar pruebas funcionales según el alcance contractual de Item",
+          "r2": "Asistir y asesorar al jefe de pruebas cuando haya capacidad"
+        },
+        "terje": {
+          "r1": "Asegurar buenas integraciones entre CMS, Dataverse e identidad",
+          "r2": "Velar por seguridad, privacidad, operación y gobernanza",
+          "r3": "Enlace entre el equipo de producto, TI e iniciativas técnicas de Røde Kors"
+        },
+        "peer": {
+          "r1": "Desarrollar la arquitectura de información y el modelo de contenido",
+          "r2": "Representar la perspectiva del editor; coordinar la red de editores",
+          "r3": "Planificar y ejecutar las pruebas de editor"
+        },
+        "katrine": {
+          "r1": "Asegurar que el contenido apoya las necesidades de usuario y los objetivos",
+          "r2": "Coordinar el trabajo de contenido entre áreas y audiencias",
+          "r3": "Asegurar coherencia entre contenido, diseño y user journeys"
+        },
+        "hildeMarie": {
+          "r1": "Representar las necesidades de donantes e ingresos; buenas journeys de donante",
+          "r2": "Aportar contenido, prioridades y objetivos de ingresos",
+          "r3": "Autoridad de decisión para diseño y contenido de ingresos"
+        },
+        "ingunn": {
+          "r1": "Representar las necesidades del voluntariado",
+          "r2": "Desarrollar journeys de reclutamiento y seguimiento de voluntarios",
+          "r3": "Autoridad de decisión para diseño y contenido de voluntariado"
+        },
+        "agnieszka": {
+          "r1": "Representar las necesidades del voluntariado",
+          "r2": "Apoyar journeys de reclutamiento y seguimiento de voluntarios",
+          "r3": "Priorizar y asegurar la calidad del contenido de voluntariado"
+        },
+        "gryLokalt": {
+          "r1": "Representar las necesidades de locales y distritos",
+          "r2": "Asegurar que contenido y funciones apoyan a lokalforeninger y oficinas de distrito",
+          "r3": "Autoridad de decisión para diseño y contenido del área Local"
         }
       }
     },
@@ -893,7 +949,7 @@
     },
     "uatSupport": {
       "header": "Soporte UAT — Asistencia para pruebas de aceptación",
-      "subheader": "Item no ejecuta UAT — lo hace Cruz Roja. Genera scripts, listas de verificación y formularios de firma para Hilde, Trine y Astri.",
+      "subheader": "Item no ejecuta UAT — lo hace Cruz Roja. Genera scripts, listas de verificación y formularios de firma para Hilde-Marie, Ingunn y Gry.",
       "scopes": "Alcances",
       "stakeholders": "Interesados",
       "scope_donation": "Donación",

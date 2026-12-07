@@ -765,70 +765,126 @@
     },
     "stakeholders": {
       "header": "Interessenter og roller — Røde Kors-team",
-      "subheader": "Eneste sannhetskilde for hvem som eier beslutninger på rodekors.no-omleggingen. Hentet fra det offisielle «Roller og ansvar»-dokumentet. Brukes av UAT-støtte, sprintrapporter og signeringsskjemaer.",
+      "subheader": "Eneste sannhetskilde for hvem som eier beslutninger på rodekors.no-omleggingen. Hentet fra det offisielle «Rodekorsno rollebeskrivelser»-dokumentet (v1.0). Brukes av UAT-støtte, sprintrapporter og signeringsskjemaer.",
       "responsibilities": "Ansvarsområder",
       "roles": {
-        "projectManagerProductOwner": "Prosjektleder med produktansvar",
-        "rkTechnicalRep": "Teknisk representant fra Røde Kors",
-        "techLeadItem": "Tech Lead — Item (leverandør)",
-        "iamStakeholder": "IAM — identitet og tilgang",
-        "poInntektCrm": "Produkteier Inntekt CRM",
-        "poFrivillighetCrm": "Produkteier Frivillighet CRM",
-        "tilgangsstyringFrivillighet": "Tilgangsstyring frivillighet",
-        "techleadAppPlatform": "Techlead Applikasjonsplattform",
+        "prosjektleder": "Prosjektleder",
+        "produkteier": "Produkteier",
+        "designLead": "Design lead",
+        "tjenestedesigner": "Tjenestedesigner",
+        "innholdsdesigner": "Innholdsdesigner",
+        "designsystemansvarlig": "Designsystemansvarlig",
+        "uxDesigner": "UX-designer",
+        "scrummaster": "Scrummaster",
+        "techLead": "Tech-lead",
+        "backendUtvikler": "Backend utvikler",
+        "utvikler": "Utvikler",
         "testleder": "Testleder",
-        "qaTester": "QA / Tester"
+        "tester": "Tester",
+        "integrasjonsarkitekt": "Integrasjonsarkitekt",
+        "digitalForvaltning": "Digital forvaltning",
+        "innholdsansvarligHelhet": "Innholdsansvarlig helhet",
+        "innholdInntekt": "Innholdsansvarlig og beslutningsmandathaver for Inntekt",
+        "beslutningFrivillighet": "Beslutningsmandathaver for Frivillighet",
+        "innholdFrivillighet": "Innholdsansvarlig for Frivillighet",
+        "beslutningLokalt": "Beslutningsmandathaver for Lokalt"
       },
       "people": {
-        "gry": {
-          "r1": "Prosjektledelse",
-          "r2": "Produktansvar",
-          "r3": "Frigivelsesgodkjenning"
+        "oystein": {
+          "r1": "Overordnet fremdrift og plan",
+          "r2": "Økonomi, budsjett og risikostyring",
+          "r3": "Sikre kapasitet og beslutningsprosesser"
         },
-        "terje": {
-          "r1": "RK teknisk kontaktperson",
-          "r2": "Arkitektur-innspill",
-          "r3": "Drift-overgang"
+        "gry": {
+          "r1": "Eie og prioritere produktbacklog",
+          "r2": "Sikre helhet og verdi i produktet",
+          "r3": "Ivareta brukernes og virksomhetens behov"
+        },
+        "jonas": {
+          "r1": "Fremdrift og leveranser i designarbeidet",
+          "r2": "Fasilitere avklaringsworkshops",
+          "r3": "Utarbeide skisser i Figma ved behov"
+        },
+        "ella": {
+          "r1": "Drive designarbeidsstrømmen sammen med leverandør",
+          "r2": "Forberede og følge opp avklaringsworkshops",
+          "r3": "Planlegge og gjennomføre sluttbrukertester"
+        },
+        "bruno": {
+          "r1": "Innholdsstruktur og klarspråk (tone of voice)",
+          "r2": "Innholdsmaler, brukerreise og SEO",
+          "r3": "Migrering og kvalitetssikring før publisering"
+        },
+        "riccardo": {
+          "r1": "Ansvar for designsystemleveranser",
+          "r2": "Design og visuell profil i tråd med Røde Kors-merkevaren"
+        },
+        "nini": {
+          "r1": "Utarbeide skisser i Figma"
+        },
+        "tonje": {
+          "r1": "Teamledelse og teamsamarbeid",
+          "r2": "Daglig fremdrift og fjerne hindringer",
+          "r3": "Coach i scrum (standup, review, planning, retro), devops"
         },
         "tom": {
-          "r1": "Item teknisk ledelse",
-          "r2": "Implementasjons-veiledning",
-          "r3": "Kode-gjennomgang"
+          "r1": "Overordnet teknisk ansvar: arkitektur, valg og kvalitet",
+          "r2": "Setter standarder for kode, review, sikkerhet, ytelse og tilgjengelighet",
+          "r3": "Miljøer, utrulling og teknisk overlevering til forvaltning"
         },
-        "jah": {
-          "r1": "Identitet og tilgang",
-          "r2": "Single sign-on",
-          "r3": "Auth-flyt-review"
+        "ola": {
+          "r1": "Utvikler og vedlikeholder all ikke-frontend funksjonalitet",
+          "r2": "Integrasjoner fra CMS-siden; brukeroppsett, grupper og login via OKTA",
+          "r3": "Enhetstester; retter feil meldt av tester/testleder"
         },
-        "hilde": {
-          "r1": "Inntekt CRM-eierskap",
-          "r2": "Donasjonsflyt-prioritering",
-          "r3": "Fundy + Vipps handoff"
-        },
-        "trineScheen": {
-          "r1": "Frivillighet CRM-eierskap",
-          "r2": "Frivillig-onboarding-flyt",
-          "r3": "Aktivitet-redaksjonell"
-        },
-        "astri": {
-          "r1": "Tilgangskontroll frivillig",
-          "r2": "Roller og rettigheter",
-          "r3": "Frivillig-data styring"
-        },
-        "thomas": {
-          "r1": "Plattformarkitektur",
-          "r2": "Integrasjoner",
-          "r3": "Driftbarhet"
+        "alona": {
+          "r1": "Utvikler Next.js + Enonic XP: innholdsblokker, sidetyper og komponenter fra Figma",
+          "r2": "Sikrer mobil, tilgjengelighet (WCAG) og design; retter feil",
+          "r3": "Ansvar for designsystem-synk (komponenter, tokens, Storybook); KI i utvikling og migrering"
         },
         "trineBruu": {
-          "r1": "Koordinere testaktiviteter",
-          "r2": "Strukturere teknisk testing",
-          "r3": "Rapportere teststatus"
+          "r1": "Eier teststrategi og testplan",
+          "r2": "Definerer testkriterier, testdata og -miljøer sammen med tech-lead",
+          "r3": "Koordinerer testgjennomføring; anbefaler go/no-go for lansering"
         },
         "ignacio": {
-          "r1": "Testutførelse",
-          "r2": "Avviksrapportering",
-          "r3": "Regresjonstesting"
+          "r1": "Utføre funksjonell testing iht. Items kontraktuelle forpliktelser",
+          "r2": "Bistå og rådgi testleder ved behov og kapasitet"
+        },
+        "terje": {
+          "r1": "Sikre gode integrasjoner mellom CMS, Dataverse og identitetsløsninger",
+          "r2": "Ivareta krav til sikkerhet, personvern, drift og forvaltning",
+          "r3": "Bindeledd mellom produktteam, IT-miljø og tekniske initiativer i Røde Kors"
+        },
+        "peer": {
+          "r1": "Utvikle informasjonsarkitektur og innholdsmodell",
+          "r2": "Representere redaktørperspektivet; koordinere redaktørnettverket",
+          "r3": "Planlegge og gjennomføre redaktørtesting"
+        },
+        "katrine": {
+          "r1": "Sikre at innhold støtter brukerbehov og organisasjonens mål",
+          "r2": "Koordinere innholdsarbeid på tvers av fagområder og målgrupper",
+          "r3": "Sikre sammenheng mellom innhold, design og brukerreiser"
+        },
+        "hildeMarie": {
+          "r1": "Representere giver- og inntektsområdets behov; gode giverreiser",
+          "r2": "Bidra med faglig innhold, prioriteringer og mål for inntekt",
+          "r3": "Beslutningsansvar for design og innhold for inntektsområdet"
+        },
+        "ingunn": {
+          "r1": "Representere frivillighetens behov",
+          "r2": "Utvikle brukerreiser for rekruttering og oppfølging av frivillige",
+          "r3": "Beslutningsansvar for design og innhold for frivillighetsområdet"
+        },
+        "agnieszka": {
+          "r1": "Representere frivillighetens behov",
+          "r2": "Bidra til brukerreiser for rekruttering og oppfølging av frivillige",
+          "r3": "Prioritere og kvalitetssikre innhold innenfor frivillighet"
+        },
+        "gryLokalt": {
+          "r1": "Representere behovene til lokalt og distrikt",
+          "r2": "Sikre at innhold og funksjonalitet støtter lokalforeninger og distriktskontor",
+          "r3": "Beslutningsansvar for design og innhold for området Lokalt"
         }
       }
     },
@@ -893,7 +949,7 @@
     },
     "uatSupport": {
       "header": "UAT-støtte — Akseptansetest-bistand",
-      "subheader": "Item kjører ikke UAT — det gjør Røde Kors. Genererer skript, sjekklister og signeringsskjema for Hilde, Trine og Astri.",
+      "subheader": "Item kjører ikke UAT — det gjør Røde Kors. Genererer skript, sjekklister og signeringsskjema for Hilde-Marie, Ingunn og Gry.",
       "scopes": "Omfang",
       "stakeholders": "Interessenter",
       "scope_donation": "Donasjon",
