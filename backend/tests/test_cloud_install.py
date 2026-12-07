@@ -65,6 +65,10 @@ async def test_modules_smoke_layer_produces_module_checks():
     assert res["failed"] == res["total_checks"] and res["ok"] is False
     names = {c["name"] for c in res["checks"]}
     assert "Andrés the Robot" in names and "Self-Simulating Reality" in names
+    # Modules shipped after the 2026-08 refresh must be in the smoke layer too
+    for expected in ("Enonic Red Cross", "EA Second Brain",
+                     "English Mastery AI", "Spanish Teacher AI", "Maestro Coreano IA"):
+        assert expected in names, f"modules smoke layer missing {expected}"
 
 
 @pytest.mark.asyncio

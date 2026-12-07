@@ -28,6 +28,7 @@ logger = logging.getLogger("cloud_install")
 # not just /health. Each shares the one backend. Keep to confirmed, always-200
 # endpoints (health probes, or a GET that returns 200 with no auth).
 MODULE_HEALTH_ENDPOINTS = [
+    # Core agents
     ("Andrés the Robot",          "/api/andres/health"),
     ("Self-Simulating Reality",   "/api/self-sim-reality/health"),
     ("Claim Analyzer",            "/api/claim-analyzer/health"),
@@ -35,6 +36,16 @@ MODULE_HEALTH_ENDPOINTS = [
     ("Robomind Clinic",           "/api/clinic/health"),
     ("Cybersecurity",             "/api/cyber/health"),
     ("AGI Progress Tracker",      "/api/agi/progress"),
+    # Shipped after the 2026-08 refresh (keep this list in step with app.py):
+    ("Enonic Red Cross",          "/api/enonic-red-cross/health"),
+    ("EA Second Brain",           "/api/ea-brain/health"),
+    # Language Agents group
+    ("English Mastery AI",        "/api/english/health"),
+    ("Norsk Mester AI",           "/api/norwegian/health"),
+    ("Spanish Teacher AI",        "/api/spanish/health"),
+    ("Japanese Sensei AI",        "/api/japanese/health"),
+    ("Maestro Chino IA",          "/api/chinese/health"),
+    ("Maestro Coreano IA",        "/api/korean/health"),
 ]
 
 
@@ -398,7 +409,7 @@ def generate_deploy_checklist(scope: str = "all") -> dict:
             {"id": "be-8", "label": "Verify /health returns 200", "category": "backend", "required": True},
             {"id": "be-9", "label": "Verify /ready returns 200", "category": "backend", "required": True},
             {"id": "be-10", "label": "SECURITY: set ALLOW_MOCK_AUTH=false and provide real Firebase credentials", "category": "backend", "required": True, "help_text": "If ALLOW_MOCK_AUTH is true (or Firebase creds are missing) the backend serves a mock user and every endpoint is open."},
-            {"id": "be-11", "label": "Verify the agent modules respond (run the 'Agents & Modules' smoke layer)", "category": "backend", "required": True, "help_text": "Confirms Andrés, Self-Simulating Reality, Claim Analyzer, Self-Correcting Loop, Robomind, Cybersecurity and AGI all registered and return their /health."},
+            {"id": "be-11", "label": "Verify the agent modules respond (run the 'Agents & Modules' smoke layer)", "category": "backend", "required": True, "help_text": "Confirms every registered agent module returns its /health after deploy — the core agents (Andrés, Self-Simulating Reality, Claim Analyzer, Self-Correcting Loop, Robomind, Cybersecurity, AGI), plus Enonic Red Cross, EA Second Brain and the Language Agents (English/Norwegian/Spanish/Japanese/Chinese/Korean). See MODULE_HEALTH_ENDPOINTS."},
         ])
 
     if scope in ("database", "all"):

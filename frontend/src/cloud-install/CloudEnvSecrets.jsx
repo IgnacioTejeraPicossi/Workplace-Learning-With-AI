@@ -82,6 +82,7 @@ const STATIC_ENV_GROUPS = [
       { name: 'BACKEND_HOST', type: 'public', example: '0.0.0.0', cloudNote: 'Required for Cloud Run' },
       { name: 'BACKEND_PORT', type: 'public', example: '8000', cloudNote: 'Must match Cloud Run port' },
       { name: 'ALLOWED_ORIGINS', type: 'public', example: 'https://your-app.vercel.app', cloudNote: 'Set to Vercel production URL' },
+      { name: 'ALLOW_MOCK_AUTH', type: 'public', example: 'false', cloudNote: 'SECURITY: MUST be false in production — if true, every endpoint is open behind a mock user' },
       { name: 'LM_STUDIO_URL', type: 'optional', example: 'http://localhost:1234', cloudNote: 'Optional - local LLM fallback' },
     ]
   },

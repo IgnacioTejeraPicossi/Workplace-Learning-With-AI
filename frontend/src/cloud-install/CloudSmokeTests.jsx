@@ -94,8 +94,10 @@ const LAYERS = [
       { id: 'mod-5', text: 'Robomind Clinic — /api/clinic/health returns 200', critical: true },
       { id: 'mod-6', text: 'Cybersecurity — /api/cyber/health returns 200', critical: false },
       { id: 'mod-7', text: 'AGI Progress Tracker — /api/agi/progress returns data', critical: false },
-      { id: 'mod-8', text: 'Language Agents load (Spanish/English/… tabs open)', critical: false },
-      { id: 'mod-9', text: 'ALLOW_MOCK_AUTH is false in production (real auth enforced)', critical: true },
+      { id: 'mod-8', text: 'Enonic Red Cross — /api/enonic-red-cross/health returns 200', critical: false },
+      { id: 'mod-9', text: 'EA Second Brain — /api/ea-brain/health returns 200', critical: false },
+      { id: 'mod-10', text: 'Language Agents — /api/{english,norwegian,spanish,japanese,chinese,korean}/health return 200', critical: false },
+      { id: 'mod-11', text: 'ALLOW_MOCK_AUTH is false in production (real auth enforced)', critical: true },
     ]
   },
 ];
