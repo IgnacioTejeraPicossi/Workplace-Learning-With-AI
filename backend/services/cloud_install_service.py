@@ -46,6 +46,16 @@ MODULE_HEALTH_ENDPOINTS = [
     ("Japanese Sensei AI",        "/api/japanese/health"),
     ("Maestro Chino IA",          "/api/chinese/health"),
     ("Maestro Coreano IA",        "/api/korean/health"),
+    # Vertical demo agents (AI Agent Bridge Platform). Note: some use the
+    # /agents/* prefix, not /api/* — match the router's own prefix exactly.
+    ("ATM V&V Test Copilot",      "/api/atm-copilot/health"),
+    ("Agent Security",            "/api/agent-security/health"),
+    ("Sales Assistant Agent",     "/agents/sales/health"),
+    ("Personal Attention Agent",  "/agents/attention/health"),
+    ("Telco Ops Decisioning",     "/agents/ops/health"),
+    ("Responsible AI Ops (GRC)",  "/agents/grc/health"),
+    ("Council of Diverse Lenses", "/agents/council/health"),
+    ("Operations Efficiency",     "/agents/opsx/health"),
 ]
 
 
@@ -409,7 +419,7 @@ def generate_deploy_checklist(scope: str = "all") -> dict:
             {"id": "be-8", "label": "Verify /health returns 200", "category": "backend", "required": True},
             {"id": "be-9", "label": "Verify /ready returns 200", "category": "backend", "required": True},
             {"id": "be-10", "label": "SECURITY: set ALLOW_MOCK_AUTH=false and provide real Firebase credentials", "category": "backend", "required": True, "help_text": "If ALLOW_MOCK_AUTH is true (or Firebase creds are missing) the backend serves a mock user and every endpoint is open."},
-            {"id": "be-11", "label": "Verify the agent modules respond (run the 'Agents & Modules' smoke layer)", "category": "backend", "required": True, "help_text": "Confirms every registered agent module returns its /health after deploy — the core agents (Andrés, Self-Simulating Reality, Claim Analyzer, Self-Correcting Loop, Robomind, Cybersecurity, AGI), plus Enonic Red Cross, EA Second Brain and the Language Agents (English/Norwegian/Spanish/Japanese/Chinese/Korean). See MODULE_HEALTH_ENDPOINTS."},
+            {"id": "be-11", "label": "Verify the agent modules respond (run the 'Agents & Modules' smoke layer)", "category": "backend", "required": True, "help_text": "Confirms every registered agent module returns its /health after deploy — the core agents (Andrés, Self-Simulating Reality, Claim Analyzer, Self-Correcting Loop, Robomind, Cybersecurity, AGI), plus Enonic Red Cross, EA Second Brain, the Language Agents (English/Norwegian/Spanish/Japanese/Chinese/Korean) and the vertical demo agents (ATM, Agent Security, Sales, Attention, Telco Ops, GRC, Council, OpsX). See MODULE_HEALTH_ENDPOINTS."},
         ])
 
     if scope in ("database", "all"):

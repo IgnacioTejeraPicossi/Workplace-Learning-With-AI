@@ -67,8 +67,12 @@ async def test_modules_smoke_layer_produces_module_checks():
     assert "Andrés the Robot" in names and "Self-Simulating Reality" in names
     # Modules shipped after the 2026-08 refresh must be in the smoke layer too
     for expected in ("Enonic Red Cross", "EA Second Brain",
-                     "English Mastery AI", "Spanish Teacher AI", "Maestro Coreano IA"):
+                     "English Mastery AI", "Spanish Teacher AI", "Maestro Coreano IA",
+                     "ATM V&V Test Copilot", "Sales Assistant Agent", "Operations Efficiency"):
         assert expected in names, f"modules smoke layer missing {expected}"
+    # The /agents/* verticals must keep their non-/api prefix
+    paths = {p for _, p in svc.MODULE_HEALTH_ENDPOINTS}
+    assert "/agents/sales/health" in paths and "/api/atm-copilot/health" in paths
 
 
 @pytest.mark.asyncio
