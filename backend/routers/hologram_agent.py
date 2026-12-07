@@ -81,7 +81,7 @@ WLWAI_MODULE_CATALOG = """
    - `ai-compliance-agent` — AI Compliance Agent (GDPR/EU AI Act/regulatory compliance checks + versioned Prompt Manager)
    - `ai-productivity-agent` — AI Productivity Agent (task automation, action plans + versioned Prompt Manager)
    - `agi-progress` — AGI Progress Hub (8 tabs: Homo Sapiens vs. AI in Testing workshop with ISTQB & prompt evolution, AGI Progress Tracker CHC breadth across 24 models through Oct 2026 including Gemini 4 Carbon/Argon, Claude Opus 5.5, GPT-6 Astra/6.1 Terra, Kimi K3.1 Pro, Possible Endings iceberg, Benefits of AGI, Voices on AGI [Amodei "We Must Pace the Frontier", Andreessen, Hoffman], Reflections from AI, Safety & Governance Signals [Amodei essay, CRUX shadow evals, Cornell ResearchArena, OAI-Hugging Face incident, US-China standoff], Live Signals)
-   - `red-cross-web-qa` — Red Cross Web QA Agent (24/7 QA copilot for rodekors.no Next.js + Enonic XP rebuild: 20 tabs / 23 suites including Test Plan, Playwright, Cypress, API/GraphQL/Postman, CMS QA, Forms QA + Fundy + Vipps, Content Migration, Accessibility [axe/Lighthouse/NVDA/WAVE], Performance, Designsystemet, Role Matrix, Stress Test [k6/Loadster + Resilience], Security & Privacy Phase H workbench + DPIA, Azure DevOps integration, Sprint Report + DoD, UAT Support, Risk Matrix, Runs, Settings runtime `env_local_url` / `env_test_url`=`https://next.lunix.cloud/testside` / `enonic_admin_url`=`https://rodekors-xp8dev.enonic.cloud/admin`)
+   - `red-cross-web-qa` — Red Cross Web QA Agent (24/7 QA copilot for rodekors.no Next.js + Enonic XP rebuild: 20 tabs / 23 suites including Test Plan, Playwright, Cypress, API/GraphQL/Postman, CMS QA, Forms QA + Fundy + Vipps, Content Migration, Accessibility [axe/Lighthouse/NVDA/WAVE], Performance, Designsystemet, Role Matrix, Stress Test [k6/Loadster + Resilience], Security & Privacy Phase H workbench + DPIA, Azure DevOps integration, Sprint Report + DoD, UAT Support, Risk Matrix, Runs, Settings runtime `env_local_url` / `env_test_url`=`https://next-qa.lunix.cloud` / `enonic_admin_url`=`https://rodekors-xp8qa.enonic.cloud/admin`)
    - `humanizing-ai` — Humanizing AI (human-centred AI reflection, ethics & wellbeing companion)
 
 7. Future Item Agents — Prototypes (`future-item-agents`)
@@ -139,6 +139,7 @@ _README_VIEWER_DOCS = [
     "docs/andres-robot-help.md",
     "docs/self-sim-reality-help.md",
     "docs/red-cross-qa-help.md",
+    "docs/enonic-red-cross-help.md",
     "docs/cybersecurity-help.md",
     "docs/api-config-help.md",
     "docs/ai-study-buddy.md",
