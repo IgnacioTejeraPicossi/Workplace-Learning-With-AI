@@ -920,6 +920,34 @@ async def test_web_research_states_and_prompt():
     assert "WEB ACCESS: available" in block and "https://u" in block
 
 
+@pytest.mark.asyncio
+async def test_build_query_distills_focused_query():
+    """A long, conversational message is reduced to a focused search query so
+    DuckDuckGo gets a real query, not the whole chat block."""
+    from backend.services.andres import web_research
+    # 1) an explicit directive hands a clean query straight through (EN + ES + NO)
+    assert await web_research.build_query("Busca en la web: IBM quantum roadmap 2026") == "IBM quantum roadmap 2026"
+    assert await web_research.build_query("search the web: bitcoin price today") == "bitcoin price today"
+    assert await web_research.build_query("søk på nett: kvantedatamaskin 2026") == "kvantedatamaskin 2026"
+    # 2) a short, single-line message is used as-is
+    assert await web_research.build_query("IBM quantum roadmap 2026") == "IBM quantum roadmap 2026"
+    # 3) a long/multiline block → LLM off (mock) → deterministic keyword fallback:
+    #    quoted lines dropped, conversational filler stripped, capped, single line
+    long_msg = (
+        "Buena Andres, estamos trabajando con este tema de acceso a la Web.\n"
+        "> una cita larga de nuestra conversacion anterior que no es una busqueda\n"
+        "IBM quantum roadmap 2026 bitcoin risk"
+    )
+    with patch("backend.llm.ask_ai_unified", new=AsyncMock(return_value="[MOCKED RESPONSE]")):
+        q_long = await web_research.build_query(long_msg)
+    assert q_long and len(q_long) <= 200 and "\n" not in q_long and ">" not in q_long
+    assert "IBM" in q_long and "quantum" in q_long   # the real query terms survived
+    # 4) when the LLM is available, its distilled query is used verbatim
+    with patch("backend.llm.ask_ai_unified", new=AsyncMock(return_value="bitcoin quantum risk 2026")):
+        q_llm = await web_research.build_query(long_msg)
+    assert q_llm == "bitcoin quantum risk 2026"
+
+
 def test_sandbox_process_isolation_hard_kill():
     """V5 hardening: a runaway skill is really KILLED by a separate process, and a
     skill can't mutate the caller's value (process isolation guarantees it)."""

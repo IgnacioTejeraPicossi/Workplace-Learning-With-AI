@@ -30,9 +30,14 @@ def _ddgs_text_sync(query: str, limit: int):
     """Blocking ddgs text search — run via asyncio.to_thread.
 
     Returns the raw ddgs result dicts ([{title, href, body}, ...]).
+
+    `backend="auto"` is REQUIRED: in ddgs 9.x the single default backend fails
+    intermittently with `DDGSException: No results found` (one search engine
+    throttling/blocking the request), while "auto" falls over across several
+    engines (yahoo/google/bing/brave/…) and returns from whichever responds.
     """
     with DDGS() as ddgs:
-        return list(ddgs.text(query, max_results=limit))
+        return list(ddgs.text(query, max_results=limit, backend="auto"))
 
 
 @router.post("/simple-search")

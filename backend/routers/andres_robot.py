@@ -344,9 +344,13 @@ async def chat(body: ChatRequest, http_request: Request, user=Depends(_verify_to
         # hard development pause, but even then we tell Andrés + surface a status, never
         # a silent no-op (the silent path made him wrongly deny having web at all).
         if not profile_doc.get("development_paused"):
+            # Distill a focused query from the (often long/conversational) message so
+            # DuckDuckGo gets a real search, not the whole chat block. Both the general
+            # web and the scholarly lookup use the same cleaned query.
+            search_query = await web_research.build_query(body.message)
             web, scholarly = await asyncio.gather(
-                web_research.research(body.message, limit=5),
-                scholarly_research.research(body.message, limit_per_source=2),
+                web_research.research(search_query, limit=5),
+                scholarly_research.research(search_query, limit_per_source=2),
             )
             messages.append({"role": "system", "content": web_research.prompt_block(web)})
             messages.append({"role": "system", "content": scholarly_research.prompt_block(scholarly)})

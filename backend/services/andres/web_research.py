@@ -19,9 +19,86 @@ failed, or he's reasoning from prior knowledge. Never raises.
   • failed      — the search itself errored
   • off         — the user did not turn web access on (handled by the caller)
 """
+import re
 from datetime import datetime
 
 SEARCH_PROVIDER = "duckduckgo"
+
+# An explicit search directive lets the user hand a clean query straight through,
+# e.g. "Busca en la web: IBM quantum roadmap 2026" or "search: bitcoin price".
+_DIRECTIVE_RE = re.compile(
+    r"^\s*(?:busca(?:r)?(?:\s+en\s+la\s+web)?|b[úu]squeda\s+web|search(?:\s+the\s+web)?"
+    r"|web\s+search|s[øo]k(?:\s+p[åa]\s+(?:nett|web))?)\s*[:\-]\s*(.+)$",
+    re.IGNORECASE | re.DOTALL,
+)
+
+# Short stopword set (EN/ES/NO) for the deterministic offline fallback only.
+_STOPWORDS = {
+    "the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "with", "is", "are",
+    "was", "were", "be", "about", "this", "that", "it", "we", "i", "you", "me", "my",
+    "el", "la", "los", "las", "un", "una", "unos", "unas", "y", "o", "de", "del", "en",
+    "con", "para", "por", "que", "es", "son", "esto", "este", "esta", "estamos", "con",
+    "tema", "sobre", "al", "se", "lo", "su", "sus", "le", "les", "como", "pero", "buena",
+    "og", "eller", "av", "til", "om", "det", "er", "en", "et", "som", "på", "med",
+}
+
+
+def _clean(text: str) -> str:
+    """Collapse whitespace and strip wrapping quotes/markdown from a query line."""
+    t = re.sub(r"\s+", " ", (text or "").strip())
+    return t.strip("\"'`*_ ").strip()
+
+
+def _heuristic_query(message: str) -> str:
+    """Deterministic offline distillation: drop quoted/pasted lines, keep the first
+    real sentence, strip stopwords. Used when no LLM is available (AI_FORCE_MOCK/no
+    key) so the search still gets keywords, not a whole conversation block."""
+    lines = [ln.strip() for ln in (message or "").splitlines()
+             if ln.strip() and not ln.strip().startswith((">", "#"))]
+    text = " ".join(lines) if lines else (message or "")
+    words = [w for w in re.findall(r"[\w\-]+", text) if w.lower() not in _STOPWORDS]
+    q = " ".join(words[:12]).strip()
+    return _clean(q or text)[:200]
+
+
+async def _llm_distill(message: str) -> str:
+    """Ask the LLM for a concise search query. Returns "" on failure/mock so the
+    caller falls back to the deterministic heuristic."""
+    try:
+        try:
+            from backend.llm import ask_ai_unified
+        except ImportError:
+            from llm import ask_ai_unified
+        out = await ask_ai_unified(
+            prompt=("Extract a concise web search query (3-10 keywords, one line, no "
+                    "quotes) that captures what the user wants to find out. Reply with "
+                    "ONLY the query.\n\nMessage:\n" + (message or "")[:2000] + "\n\nQuery:"),
+            task_type="web_search", complexity="low", max_tokens=40,
+        )
+    except Exception as e:  # pragma: no cover - defensive
+        print(f"⚠️ Andrés query-distill failed: {e}")
+        return ""
+    if not out or str(out).startswith("[MOCKED RESPONSE"):
+        return ""
+    return _clean(str(out).splitlines()[0])[:200]
+
+
+async def build_query(message: str) -> str:
+    """Turn a (possibly long, conversational) chat message into a focused web query.
+
+    Priority: (1) an explicit "busca en la web: …"/"search: …" directive wins; (2) a
+    short, single-line message is used as-is; (3) a long/multi-line message is
+    distilled by the LLM, with a deterministic keyword fallback. Never raises."""
+    raw = (message or "").strip()
+    if not raw:
+        return ""
+    m = _DIRECTIVE_RE.match(raw)
+    if m:
+        return _clean(m.group(1))[:200]
+    if len(raw) <= 120 and "\n" not in raw:
+        return raw[:200]
+    distilled = await _llm_distill(raw)
+    return distilled or _heuristic_query(raw)
 
 
 def off_state() -> dict:
@@ -63,6 +140,8 @@ async def research(query: str, limit: int = 5) -> dict:
         norm.append({"title": title, "url": url, "snippet": snippet})
 
     citations = [{"n": i + 1, "title": r["title"], "url": r["url"]} for i, r in enumerate(norm)]
+    print(f"🌐 Andrés web research: query={base['query'][:120]!r} "
+          f"raw={len(results)} parsed={len(norm)}")
     return {
         **base,
         "web_access": "available" if norm else "unavailable",
