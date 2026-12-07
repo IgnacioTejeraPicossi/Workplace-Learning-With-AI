@@ -122,7 +122,7 @@ WLWAI_MODULE_CATALOG = """
    - `future-app` — Hologram Portal / Future Lab (experimental 3D hologram & future concepts)
    - `idea-log` — Idea Log (captured user intents from Zero-UI CommandBar)
    - `feature-roadmap` — Feature Roadmap (status board & voting for upcoming features)
-   - `cloud-install` — Installing the App in the Cloud (Azure AKS / cloud deployment guide & pack)
+   - `cloud-install` — Installing the App in the Cloud (cloud deployment guide & pack; recommended stack: Vercel frontend + Google Cloud Run backend + MongoDB Atlas + Firebase Auth + Cloudflare DNS)
 """.strip()
 
 
