@@ -117,7 +117,7 @@
           "unavailable": "Buscó — sin resultados útiles",
           "failed": "La búsqueda web falló",
           "off": "Respondió con conocimiento previo",
-          "disabled": "La web está apagada en tus niveles de investigación"
+          "disabled": "La búsqueda web está en pausa ahora mismo"
         }
       },
       "image": {
@@ -167,7 +167,7 @@
           "unavailable": "Buscó — sin resultados de investigación",
           "failed": "Falló la consulta de investigación",
           "off": "Respondió con conocimiento previo",
-          "disabled": "La web está desactivada en tus niveles de investigación"
+          "disabled": "La investigación está en pausa ahora mismo"
         }
       }
     },
@@ -513,7 +513,7 @@
       },
       "web": {
         "name": "Web",
-        "desc": "Búsqueda externa en DuckDuckGo vía el toggle 🌐. Apagado por defecto — el nivel más cauto."
+        "desc": "Búsqueda externa en DuckDuckGo. El botón 🌐 por mensaje hace una búsqueda aunque este valor por defecto esté apagado — el nivel más cauto."
       },
       "mcp_bridge": {
         "name": "Sistema Nervioso MCP (solo lectura)",

@@ -77,6 +77,15 @@ def prompt_block(web: dict) -> str:
     """Build the [WEB SEARCH RESULTS] system layer from a research() payload."""
     status = web.get("web_access", "unavailable")
     results = web.get("results", [])
+    if status in ("disabled", "off"):
+        return (
+            f"[WEB ACCESS: {status}] (provider: {web.get('search_provider')})\n"
+            "The user turned on web (🌐) for this message, but no live search was run "
+            "because your development is currently paused. Tell them honestly that web "
+            "search IS available in this app and that you can use it once they resume "
+            "your development in Settings. Do NOT claim you have no web capability at "
+            "all, and do not invent sources.\n\n"
+        )
     if not results:
         detail = ("the search failed" if status == "failed"
                   else "no usable results came back")

@@ -338,7 +338,12 @@ async def chat(body: ChatRequest, http_request: Request, user=Depends(_verify_to
     web = web_research.off_state()
     scholarly = scholarly_research.off_state()
     if body.use_web:
-        if tiers["web"] and not profile_doc.get("development_paused"):
+        # The per-message 🌐 toggle is the user's explicit, sufficient consent to run
+        # ONE fresh read-only search this turn — it OVERRIDES the global 'web' research
+        # tier (which remains a default preference, not a hard gate). We still honor a
+        # hard development pause, but even then we tell Andrés + surface a status, never
+        # a silent no-op (the silent path made him wrongly deny having web at all).
+        if not profile_doc.get("development_paused"):
             web, scholarly = await asyncio.gather(
                 web_research.research(body.message, limit=5),
                 scholarly_research.research(body.message, limit_per_source=2),
@@ -348,6 +353,8 @@ async def chat(body: ChatRequest, http_request: Request, user=Depends(_verify_to
         else:
             web = web_research.disabled_state()
             scholarly = scholarly_research.disabled_state()
+            messages.append({"role": "system", "content": web_research.prompt_block(web)})
+            messages.append({"role": "system", "content": scholarly_research.prompt_block(scholarly)})
 
     # Research tier 2b (image / limited perception): a picture the user shows him
     # this turn. Reuses the documents-tier consent (it is user-provided content).

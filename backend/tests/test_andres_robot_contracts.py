@@ -180,9 +180,10 @@ async def test_chat_with_web(mock_llm, mock_idprofiles, mock_convos, mock_profil
 @patch("backend.services.andres.identity_service.andres_profiles")
 @patch("backend.llm.ask_ai_unified", new_callable=AsyncMock)
 @pytest.mark.asyncio
-async def test_chat_web_blocked_by_tier(mock_llm, mock_idprofiles, mock_convos, mock_profiles,
-                                        mock_mem, mock_mem_profiles, mock_proj, mock_search):
-    # web research tier OFF (the default) → 🌐 can't actually search
+async def test_chat_web_toggle_overrides_tier(mock_llm, mock_idprofiles, mock_convos, mock_profiles,
+                                              mock_mem, mock_mem_profiles, mock_proj, mock_search):
+    # web research tier OFF (the default), but the per-message 🌐 toggle is explicit,
+    # sufficient consent and OVERRIDES the tier → Andrés still runs one fresh search.
     prof = dict(_PROFILE)
     prof["research_tiers"] = {"internal": True, "documents": True, "web": False}
     mock_idprofiles.find_one = AsyncMock(return_value=prof)
@@ -195,13 +196,59 @@ async def test_chat_web_blocked_by_tier(mock_llm, mock_idprofiles, mock_convos, 
     mock_mem.update_one = mem.update_one
     mock_mem_profiles.update_one = AsyncMock(return_value=None)
     mock_proj.find = MagicMock(return_value=_AsyncIter([]))
-    mock_llm.return_value = "I can't search — web is off in your tiers."
+    mock_search.return_value = {
+        "results": [{"title": "Fresh headline", "url": "https://ex.com/n",
+                     "snippet": "Something happened today."}],
+        "fallback_url": None,
+    }
+    mock_llm.return_value = "According to [1], something happened."
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=BASE) as c:
+        r = await c.post("/api/andres/chat", json={"message": "latest news", "use_web": True})
+    assert r.status_code == 200
+    d = r.json()
+    assert d["web"]["used"] is True
+    assert d["web"]["web_access"] == "available"   # the 🌐 toggle overrode the off tier
+    mock_search.assert_awaited()
+    assert d["research_tiers"]["web"] is False      # the global tier stays a default preference
+
+
+@patch("backend.simple_web_search.simple_web_search", new_callable=AsyncMock)
+@patch("backend.services.andres.project_service.andres_projects")
+@patch("backend.services.andres.memory_service.andres_profiles")
+@patch("backend.services.andres.memory_service.andres_memories")
+@patch("backend.routers.andres_robot.andres_profiles")
+@patch("backend.routers.andres_robot.andres_conversations")
+@patch("backend.services.andres.identity_service.andres_profiles")
+@patch("backend.llm.ask_ai_unified", new_callable=AsyncMock)
+@pytest.mark.asyncio
+async def test_chat_web_paused_blocks_search(mock_llm, mock_idprofiles, mock_convos, mock_profiles,
+                                             mock_mem, mock_mem_profiles, mock_proj, mock_search):
+    # A hard development pause is the ONE thing that still blocks the 🌐 search — and it
+    # must be surfaced (status 'disabled' + a system note so Andrés explains it), never
+    # a silent no-op that makes him wrongly deny having any web capability.
+    prof = dict(_PROFILE)
+    prof["research_tiers"] = {"internal": True, "documents": True, "web": True}
+    prof["development_paused"] = True
+    mock_idprofiles.find_one = AsyncMock(return_value=prof)
+    mock_convos.insert_one = AsyncMock(return_value=None)
+    mock_profiles.update_one = AsyncMock(return_value=None)
+    mem = _mem_collection([])
+    mock_mem.find = mem.find
+    mock_mem.count_documents = mem.count_documents
+    mock_mem.insert_one = mem.insert_one
+    mock_mem.update_one = mem.update_one
+    mock_mem_profiles.update_one = AsyncMock(return_value=None)
+    mock_proj.find = MagicMock(return_value=_AsyncIter([]))
+    mock_llm.return_value = "My development is paused, so I can't search right now."
     async with AsyncClient(transport=ASGITransport(app=app), base_url=BASE) as c:
         r = await c.post("/api/andres/chat", json={"message": "latest news", "use_web": True})
     assert r.status_code == 200
     d = r.json()
     assert d["web"]["web_access"] == "disabled"
-    mock_search.assert_not_awaited()   # the policy really blocked the search
+    mock_search.assert_not_awaited()   # the pause really blocked the search
+    # the disabled status is surfaced to the model, not silently dropped
+    sent = mock_llm.call_args.kwargs["messages"]
+    assert any(m["role"] == "system" and "WEB ACCESS: disabled" in m["content"] for m in sent)
 
 
 # ── V6.2: limited visual perception (image input, with per-turn consent) ──────

@@ -117,7 +117,7 @@
           "unavailable": "Søkte — ingen brukbare treff",
           "failed": "Nettsøk mislyktes",
           "off": "Svarte fra tidligere kunnskap",
-          "disabled": "Nett er av i forskningsnivåene dine"
+          "disabled": "Nettsøk er satt på pause akkurat nå"
         }
       },
       "image": {
@@ -167,7 +167,7 @@
           "unavailable": "Søkte — ingen forskningstreff",
           "failed": "Forskningsoppslag feilet",
           "off": "Svarte fra tidligere kunnskap",
-          "disabled": "Web er av i forskningsnivåene dine"
+          "disabled": "Forskning er satt på pause akkurat nå"
         }
       }
     },
@@ -513,7 +513,7 @@
       },
       "web": {
         "name": "Nett",
-        "desc": "Eksternt DuckDuckGo-søk via 🌐-bryteren. Av som standard — det mest forsiktige nivået."
+        "desc": "Eksternt DuckDuckGo-søk. 🌐-knappen per melding kjører et søk selv om denne standarden er av — det mest forsiktige nivået."
       },
       "mcp_bridge": {
         "name": "MCP-nervesystem (skrivebeskyttet)",
