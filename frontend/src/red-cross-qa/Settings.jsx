@@ -104,8 +104,8 @@ const RESPONSIBILITY_KEYS = ['r1', 'r2', 'r3'];
 const Settings = ({ environment, setEnvironment, executionMode, setExecutionMode, reloadSettings }) => {
   const { t } = useTranslation();
   const [envLocalUrl, setEnvLocalUrl] = useState('http://localhost:3000');
-  const [envTestUrl, setEnvTestUrl] = useState('https://next.lunix.cloud/testside');
-  const [enonicAdminUrl, setEnonicAdminUrl] = useState('https://rodekors-xp8dev.enonic.cloud/admin');
+  const [envTestUrl, setEnvTestUrl] = useState('https://next-qa.lunix.cloud');
+  const [enonicAdminUrl, setEnonicAdminUrl] = useState('https://rodekors-xp8qa.enonic.cloud/admin');
   // Azure DevOps — aligned with backend DEFAULT_SETTINGS (RedCrossNorway / rkdotno)
   const [adoOrganization, setAdoOrganization] = useState('RedCrossNorway');
   const [adoProject, setAdoProject] = useState('rkdotno');
@@ -218,7 +218,7 @@ const Settings = ({ environment, setEnvironment, executionMode, setExecutionMode
               </Field>
               <Field label={t('redCrossWebQaModule.settings.enonicAdminUrl')}>
                 <input value={enonicAdminUrl} onChange={e => setEnonicAdminUrl(e.target.value)} style={input}
-                  placeholder="https://rodekors-xp8dev.enonic.cloud/admin" />
+                  placeholder="https://rodekors-xp8qa.enonic.cloud/admin" />
               </Field>
               <Field label={t('redCrossWebQaModule.settings.envDefault')}>
                 <select value={environment} onChange={e => setEnvironment && setEnvironment(e.target.value)} style={input}>

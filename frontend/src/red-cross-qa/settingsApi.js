@@ -12,8 +12,8 @@ export const RCQA_API = `${process.env.REACT_APP_API_BASE_URL || process.env.REA
 
 export const RCQA_DEFAULT_SETTINGS = {
   env_local_url: 'http://localhost:3000',
-  env_test_url: 'https://next.lunix.cloud/testside',
-  enonic_admin_url: 'https://rodekors-xp8dev.enonic.cloud/admin',
+  env_test_url: 'https://next-qa.lunix.cloud',
+  enonic_admin_url: 'https://rodekors-xp8qa.enonic.cloud/admin',
   env_default: 'test',
   execution_mode: 'generate',
   ado_organization: 'RedCrossNorway',

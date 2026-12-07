@@ -9,8 +9,8 @@ Den er **mock-first**: hver fane fungerer offline med realistiske eksempeldata, 
 ## Kom i gang
 1. Åpne **Innstillinger** én gang og bekreft (deretter **Lagre**):
    - **Lokal URL** → vanligvis `http://localhost:3000` (WLWAI selv), eller `http://localhost:3102` når den peker på **Web‑lab**-klonen for Redcross
-   - **Test-URL** → `https://next.lunix.cloud/testside`
-   - **Enonic XP admin-URL** → `https://rodekors-xp8dev.enonic.cloud/admin`
+   - **Test-URL** → `https://next-qa.lunix.cloud`
+   - **Enonic XP admin-URL** → `https://rodekors-xp8qa.enonic.cloud/admin`
 2. Velg et **Miljø** (øverst til høyre): `Local` eller `Test`. Header-chipen **🎯** viser det levende målet fra Innstillinger. Ved åpning bruker agenten også lagret `env_default` / `execution_mode`.
 3. Velg en **Kjøremodus**: **Generer skript og rapporter** eller **Kjør direkte**.
 4. Åpne fanen du trenger. URL-feltene (Performance / Accessibility / Designsystemet) synkes fra Innstillinger når du bytter miljø; andre faner sender samme `base_url` til backend når de genererer skript.
@@ -19,11 +19,11 @@ Den er **mock-first**: hver fane fungerer offline med realistiske eksempeldata, 
 ## Mål-URL-er (presets og Innstillinger)
 Standardverdier og ett-klikks chips:
 - ❤️‍🩹 **rodekors.no** — produksjon (kun eksplisitt preset).
-- 🧪 **https://next.lunix.cloud/testside** — publisert TestSide (NextJS + Enonic XP + GraphQL). Standard **Test**-BASE_URL.
+- 🧪 **https://next-qa.lunix.cloud** — publisert QA-front (NextJS + Enonic XP + GraphQL). Standard **Test**-BASE_URL.
 - 💻 **localhost:3000** — standard **Local**-BASE_URL (WLWAI-frontend).
 - 🧪💻 **localhost:3102** — planlagt **Web‑lab**-klone for Redcross.no (via Web‑lab → **Bruk som lokalt miljø**).
 
-**Enonic XP admin (Content Studio):** `https://rodekors-xp8dev.enonic.cloud/admin` — konfigureres under **Innstillinger → Enonic XP admin‑URL**. Dette er CMS-konsollen, **ikke** den offentlige Test BASE_URL brukt av Playwright / Lighthouse / axe / k6.
+**Enonic XP admin (Content Studio):** `https://rodekors-xp8qa.enonic.cloud/admin` — konfigureres under **Innstillinger → Enonic XP admin‑URL**. Dette er CMS-konsollen, **ikke** den offentlige Test BASE_URL brukt av Playwright / Lighthouse / axe / k6.
 
 ### Hvordan Innstillinger styrer alle faner (runtime)
 Innstillingene lastes når agenten åpnes og deles med alle faner (`settingsApi.js`):
@@ -94,8 +94,8 @@ Lim inn et arbeidselement eller hent en sprint, gjør funn om til arbeidselement
 
 ## Ofte stilte spørsmål
 - **Trenger jeg et live nettsted eller en API-nøkkel?** Nei — den er mock-first; alt fungerer offline med eksempeldata.
-- **Hvor ble `test.lunix.cloud` av?** Den flyttet til **`next.lunix.cloud`** (2026-09-28). Publisert Test-sti er nå **`/testside`**. Den gamle daterte eksempelrapporten beholder sitt opprinnelige navn.
-- **Hva med `test.rodekors.no`?** Erstattet som standard Test-URL av **`https://next.lunix.cloud/testside`**. Enonic-admin er **`https://rodekors-xp8dev.enonic.cloud/admin`**.
+- **Hvor ble `test.lunix.cloud` av?** Den flyttet til **`next.lunix.cloud`** (2026-09-28), og deretter til den dedikerte QA-verten **`next-qa.lunix.cloud`** (2026-12). De gamle daterte eksempelrapportene beholder sitt opprinnelige navn.
+- **Hva med `test.rodekors.no` og `next.lunix.cloud/testside`?** Begge erstattet som standard Test-URL av **`https://next-qa.lunix.cloud`** (lagrede innstillinger med de gamle URL-ene auto-migreres ved innlasting). Enonic-admin flyttet fra `xp8dev` til **`https://rodekors-xp8qa.enonic.cloud/admin`**.
 - **Jeg endret Innstillinger, men en fane viser fortsatt en gammel URL.** Klikk **Lagre** i Innstillinger, bytt Local ↔ Test én gang (eller last siden på nytt). Header-chipen 🎯 skal matche Innstillinger.
 - **Kan jeg fortsatt overstyre URL-en på Performance / Accessibility?** Ja — skriv eller velg en preset. Neste miljø-/Innstillinger-synk gjenoppretter BASE_URL fra Innstillinger.
 - **Hvordan peker jeg Local mot Web‑lab‑klonen?** Web‑lab → Redcross.no‑web → **Bruk som lokalt miljø for RC QA‑agent**. Setter `env_local_url` til `http://localhost:3102` og åpner denne agenten på Local. Endrer **ikke** TestSide.

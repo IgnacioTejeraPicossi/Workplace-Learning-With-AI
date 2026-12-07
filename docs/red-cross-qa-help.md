@@ -9,8 +9,8 @@ It is **mock-first**: every tab works offline with realistic sample data, so you
 ## Quick start
 1. Open **Settings** once and confirm (then **Save**):
    - **Local URL** → usually `http://localhost:3000` (WLWAI itself), or `http://localhost:3102` when pointed at the **Web Lab** Redcross clone
-   - **Test URL** → `https://next.lunix.cloud/testside`
-   - **Enonic XP admin URL** → `https://rodekors-xp8dev.enonic.cloud/admin`
+   - **Test URL** → `https://next-qa.lunix.cloud`
+   - **Enonic XP admin URL** → `https://rodekors-xp8qa.enonic.cloud/admin`
 2. Pick an **Environment** (top right): `Local` or `Test`. The header chip **🎯** shows the live target from Settings. On open, the agent also applies saved `env_default` / `execution_mode` from Settings.
 3. Pick an **Execution Mode**: **Generate scripts & reports** or **Execute directly**.
 4. Open the tab you need. URL fields (Performance / Accessibility / Designsystemet) sync from Settings when you change environment; other tabs send that same `base_url` to the backend when generating scripts.
@@ -19,11 +19,11 @@ It is **mock-first**: every tab works offline with realistic sample data, so you
 ## Target URLs (presets & Settings)
 Defaults and one-click chips:
 - ❤️‍🩹 **rodekors.no** — production (explicit preset only).
-- 🧪 **https://next.lunix.cloud/testside** — published TestSide (NextJS + Enonic XP + GraphQL). Default **Test** BASE_URL.
+- 🧪 **https://next-qa.lunix.cloud** — published QA front (NextJS + Enonic XP + GraphQL). Default **Test** BASE_URL.
 - 💻 **localhost:3000** — default **Local** BASE_URL (WLWAI frontend).
 - 🧪💻 **localhost:3102** — planned **Web Lab** Redcross.no clone (set via Web Lab → **Use as local env**).
 
-**Enonic XP admin (Content Studio):** `https://rodekors-xp8dev.enonic.cloud/admin` — configured under **Settings → Enonic XP admin URL**. This is the CMS console, **not** the public Test BASE_URL used by Playwright / Lighthouse / axe / k6.
+**Enonic XP admin (Content Studio):** `https://rodekors-xp8qa.enonic.cloud/admin` — configured under **Settings → Enonic XP admin URL**. This is the CMS console, **not** the public Test BASE_URL used by Playwright / Lighthouse / axe / k6.
 
 ### How Settings drive every tab (runtime)
 Settings are loaded once when the agent opens and shared with all tabs (`settingsApi.js`):
@@ -94,8 +94,8 @@ Paste a work item or fetch a sprint, turn findings into work items, preview the 
 
 ## Frequently asked
 - **Do I need a live site or an API key?** No — it is mock-first; everything works offline with sample data.
-- **Where did `test.lunix.cloud` go?** It moved to **`next.lunix.cloud`** (2026-09-28). The published Test path is now **`/testside`**. The old dated sample report keeps its original name.
-- **What about `test.rodekors.no`?** Replaced as the default Test URL by **`https://next.lunix.cloud/testside`**. Enonic admin is at **`https://rodekors-xp8dev.enonic.cloud/admin`**.
+- **Where did `test.lunix.cloud` go?** It moved to **`next.lunix.cloud`** (2026-09-28), then to the dedicated QA host **`next-qa.lunix.cloud`** (2026-12). The old dated sample reports keep their original names.
+- **What about `test.rodekors.no` and `next.lunix.cloud/testside`?** Both replaced as the default Test URL by **`https://next-qa.lunix.cloud`** (saved settings with the old URLs auto-migrate on load). Enonic admin moved from `xp8dev` to **`https://rodekors-xp8qa.enonic.cloud/admin`**.
 - **I changed Settings but a tab still shows an old URL.** Click **Save** in Settings, then switch Local ↔ Test once (or reload the page). The header 🎯 chip should match Settings.
 - **Can I still override the URL on Performance / Accessibility?** Yes — type or pick a preset. The next environment / Settings sync will restore the Settings BASE_URL.
 - **How do I point Local at the Web Lab clone?** Web Lab → Redcross.no web → **Use as local env for RC QA Agent**. That sets `env_local_url` to `http://localhost:3102` and opens this agent on Local. It does **not** change TestSide.

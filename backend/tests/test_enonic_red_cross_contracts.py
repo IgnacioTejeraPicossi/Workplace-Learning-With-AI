@@ -98,7 +98,7 @@ def test_health_and_accessors():
     assert h["kb_chunks"] == len(svc.knowledge())
     assert h["test_cases_seeded"] == len(svc.test_catalog())
     pc = svc.project_context()
-    assert pc["context"]["public_test_frontend"].startswith("https://next.lunix.cloud")
+    assert pc["context"]["public_test_frontend"].startswith("https://next-qa.lunix.cloud")
     assert pc["context"]["known_unknowns"]
 
 

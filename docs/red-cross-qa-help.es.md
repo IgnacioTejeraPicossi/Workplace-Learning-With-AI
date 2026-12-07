@@ -9,8 +9,8 @@ Es **mock-first**: cada pestaña funciona sin conexión con datos de ejemplo rea
 ## Inicio rápido
 1. Abre **Ajustes** una vez y confirma (luego **Guardar**):
    - **URL local** → normalmente `http://localhost:3000` (el propio WLWAI), o `http://localhost:3102` cuando apunta al clon **Web Lab** de Redcross
-   - **URL de test** → `https://next.lunix.cloud/testside`
-   - **URL admin Enonic XP** → `https://rodekors-xp8dev.enonic.cloud/admin`
+   - **URL de test** → `https://next-qa.lunix.cloud`
+   - **URL admin Enonic XP** → `https://rodekors-xp8qa.enonic.cloud/admin`
 2. Elige un **Entorno** (arriba a la derecha): `Local` o `Test`. El chip **🎯** de la cabecera muestra el destino vivo según Ajustes. Al abrir, el agente también aplica el `env_default` / `execution_mode` guardados.
 3. Elige un **Modo de ejecución**: **Generar scripts e informes** o **Ejecutar directamente**.
 4. Abre la pestaña que necesites. Los campos URL (Performance / Accessibility / Designsystemet) se sincronizan con Ajustes al cambiar de entorno; el resto de pestañas envían esa misma `base_url` al backend al generar scripts.
@@ -19,11 +19,11 @@ Es **mock-first**: cada pestaña funciona sin conexión con datos de ejemplo rea
 ## URLs objetivo (presets y Ajustes)
 Valores por defecto y chips de un clic:
 - ❤️‍🩹 **rodekors.no** — producción (solo como preset explícito).
-- 🧪 **https://next.lunix.cloud/testside** — TestSide publicado (NextJS + Enonic XP + GraphQL). BASE_URL por defecto de **Test**.
+- 🧪 **https://next-qa.lunix.cloud** — front QA publicado (NextJS + Enonic XP + GraphQL). BASE_URL por defecto de **Test**.
 - 💻 **localhost:3000** — BASE_URL **Local** por defecto (frontend WLWAI).
 - 🧪💻 **localhost:3102** — clon previsto **Web Lab** Redcross.no (vía Web Lab → **Usar como entorno local**).
 
-**Admin Enonic XP (Content Studio):** `https://rodekors-xp8dev.enonic.cloud/admin` — se configura en **Ajustes → URL admin Enonic XP**. Es la consola CMS, **no** la BASE_URL pública de Test usada por Playwright / Lighthouse / axe / k6.
+**Admin Enonic XP (Content Studio):** `https://rodekors-xp8qa.enonic.cloud/admin` — se configura en **Ajustes → URL admin Enonic XP**. Es la consola CMS, **no** la BASE_URL pública de Test usada por Playwright / Lighthouse / axe / k6.
 
 ### Cómo Ajustes impulsan todas las pestañas (runtime)
 Los ajustes se cargan al abrir el agente y se comparten con todas las pestañas (`settingsApi.js`):
@@ -94,8 +94,8 @@ Pega un work item o trae un sprint, convierte los hallazgos en work items, previ
 
 ## Preguntas frecuentes
 - **¿Necesito un sitio en vivo o una clave de API?** No — es mock-first; todo funciona sin conexión con datos de ejemplo.
-- **¿Adónde fue `test.lunix.cloud`?** Se movió a **`next.lunix.cloud`** (2026-09-28). La ruta de Test publicada es ahora **`/testside`**. El informe de ejemplo fechado conserva su nombre original.
-- **¿Y `test.rodekors.no`?** Sustituida como URL de Test por defecto por **`https://next.lunix.cloud/testside`**. El admin de Enonic es **`https://rodekors-xp8dev.enonic.cloud/admin`**.
+- **¿Adónde fue `test.lunix.cloud`?** Se movió a **`next.lunix.cloud`** (2026-09-28) y después al host QA dedicado **`next-qa.lunix.cloud`** (2026-12). Los informes de ejemplo fechados conservan su nombre original.
+- **¿Y `test.rodekors.no` y `next.lunix.cloud/testside`?** Ambas sustituidas como URL de Test por defecto por **`https://next-qa.lunix.cloud`** (las settings guardadas con las URLs viejas se auto-migran al cargar). El admin de Enonic pasó de `xp8dev` a **`https://rodekors-xp8qa.enonic.cloud/admin`**.
 - **Cambié Ajustes pero una pestaña sigue mostrando una URL antigua.** Pulsa **Guardar** en Ajustes y cambia una vez Local ↔ Test (o recarga la página). El chip 🎯 de la cabecera debe coincidir con Ajustes.
 - **¿Puedo seguir sobrescribiendo la URL en Performance / Accessibility?** Sí — escribe o elige un preset. La siguiente sincronización de entorno / Ajustes restaurará la BASE_URL de Ajustes.
 - **¿Cómo apunto Local al clon del Web Lab?** Web Lab → Redcross.no web → **Usar como entorno local para RC QA Agent**. Fija `env_local_url` a `http://localhost:3102` y abre este agente en Local. **No** cambia TestSide.

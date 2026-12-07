@@ -57,7 +57,7 @@ const NVDA_SCOPES = [
 const Accessibility = ({ environment, baseUrl }) => {
   const { t, i18n } = useTranslation();
   const [tool, setTool] = useState('axe');
-  const [url, setUrl] = useState(baseUrl || 'https://next.lunix.cloud/testside');
+  const [url, setUrl] = useState(baseUrl || 'https://next-qa.lunix.cloud');
   const [wcagVersion, setWcagVersion] = useState('2.2-AA');
   useEffect(() => {
     if (baseUrl) setUrl(baseUrl);

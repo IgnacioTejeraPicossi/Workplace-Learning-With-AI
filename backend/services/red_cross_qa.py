@@ -89,12 +89,13 @@ SUITE_NAMES = [
 
 DEFAULT_SETTINGS = {
     # Published site targets (NOT the Enonic admin console).
-    # Test = NextJS + Enonic preview published at /testside (2026-10).
+    # Test = NextJS + Enonic QA front, dedicated host next-qa.lunix.cloud
+    # (moved 2026-12 from next.lunix.cloud/testside; Enonic xp8dev → xp8qa).
     "env_local_url": "http://localhost:3000",
-    "env_test_url": "https://next.lunix.cloud/testside",
+    "env_test_url": "https://next-qa.lunix.cloud",
     # Enonic XP Content Studio (admin). Used by CMS preview tooling / docs —
     # do NOT use this as the public Test BASE_URL for Playwright/Lighthouse.
-    "enonic_admin_url": "https://rodekors-xp8dev.enonic.cloud/admin",
+    "enonic_admin_url": "https://rodekors-xp8qa.enonic.cloud/admin",
     "env_default": "test",
     "execution_mode": "generate",
     # Azure DevOps (Trine bruker ADO som offisielt testverktøy — Teststrategi 30.3).
@@ -134,7 +135,7 @@ def default_enonic_host(override_admin: Optional[str] = None) -> str:
     admin = (override_admin or DEFAULT_SETTINGS.get("enonic_admin_url") or "").rstrip("/")
     if admin.endswith("/admin"):
         return admin[: -len("/admin")] or admin
-    return admin or "https://rodekors-xp8dev.enonic.cloud"
+    return admin or "https://rodekors-xp8qa.enonic.cloud"
 
 
 async def resolve_base_url(environment: str = "test", override: Optional[str] = None) -> str:
@@ -6530,6 +6531,9 @@ _STALE_ENV_TEST_URLS = {
     "https://test.rodekors.no/",
     "https://next.lunix.cloud",
     "https://next.lunix.cloud/",
+    # 2026-12: Test front moved to the dedicated next-qa.lunix.cloud host.
+    "https://next.lunix.cloud/testside",
+    "https://next.lunix.cloud/testside/",
 }
 
 # Process-local fallback when Mongo is unreachable (CI offline, workshop demos).

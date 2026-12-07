@@ -32,7 +32,7 @@ const SEV_COLOR = { critical: '#b91c1c', high: '#dc2626', medium: '#f59e0b', low
 
 const Designsystemet = ({ environment, baseUrl }) => {
   const { t, i18n } = useTranslation();
-  const [url, setUrl] = useState(baseUrl || 'https://next.lunix.cloud/testside');
+  const [url, setUrl] = useState(baseUrl || 'https://next-qa.lunix.cloud');
   const [running, setRunning] = useState(false);
   const [report, setReport] = useState(null);
   useEffect(() => {

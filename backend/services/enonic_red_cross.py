@@ -78,8 +78,8 @@ OFFICIAL_DOCS = {
 # Project environment context (plan §12 — URLs are CONTEXT, not an API connection;
 # the MVP needs no password).
 PROJECT_CONTEXT = {
-    "content_studio_url": "https://rodekors-xp8dev.enonic.cloud/admin/com.enonic.app.contentstudio/main#/rodekors/browse",
-    "public_test_frontend": "https://next.lunix.cloud/",
+    "content_studio_url": "https://rodekors-xp8qa.enonic.cloud/admin/com.enonic.app.contentstudio/main#/rodekors/browse",
+    "public_test_frontend": "https://next-qa.lunix.cloud/",
     "azure_devops": {
         "organization": "RedCrossNorway",
         "project": "rkdotno",

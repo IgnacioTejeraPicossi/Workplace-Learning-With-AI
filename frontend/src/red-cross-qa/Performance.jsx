@@ -46,9 +46,10 @@ const ENONIC_CHECKS = [
 const PRIORITY_COLOR = { high: '#dc2626', medium: '#f59e0b', low: '#10b981' };
 
 // URL presets — quick targets for the rodekors.no rebuild stack.
-// `lunixHello` is the published TestSide on next.lunix.cloud (NextJS + Enonic XP
-// + GraphQL). Best smoke target for Enonic-specific perf (Guillotine waterfall /
-// N+1 / overfetch). Enonic admin console is separate (Settings → Enonic admin URL).
+// `lunixHello` is the published QA front on next-qa.lunix.cloud (NextJS + Enonic XP
+// + GraphQL; moved 2026-12 from next.lunix.cloud/testside). Best smoke target for
+// Enonic-specific perf (Guillotine waterfall / N+1 / overfetch). Enonic admin
+// console is separate (Settings → Enonic admin URL).
 const URL_PRESETS = [
   {
     key: 'rodekorsProd',
@@ -58,10 +59,10 @@ const URL_PRESETS = [
   },
   {
     key: 'lunixHello',
-    url: 'https://next.lunix.cloud/testside',
+    url: 'https://next-qa.lunix.cloud',
     icon: '🧪',
     color: '#7c3aed',
-    badge: 'Test · next.lunix.cloud/testside',
+    badge: 'Test · next-qa.lunix.cloud',
   },
   {
     key: 'localDev',
@@ -73,7 +74,7 @@ const URL_PRESETS = [
 
 const Performance = ({ environment, baseUrl }) => {
   const { t, i18n } = useTranslation();
-  const [url, setUrl] = useState(baseUrl || 'https://next.lunix.cloud/testside');
+  const [url, setUrl] = useState(baseUrl || 'https://next-qa.lunix.cloud');
   const [running, setRunning] = useState(false);
   const [report, setReport] = useState(null);
   const [enonicRunning, setEnonicRunning] = useState(false);
@@ -117,7 +118,7 @@ const Performance = ({ environment, baseUrl }) => {
 
   // Run both Lighthouse + Enonic-specific against the current URL (or an
   // optional override). Used by the URL-preset chips so a single click on
-  // "Tom · next.lunix.cloud" gives a complete picture of the NextJS + XP
+  // "Test · next-qa.lunix.cloud" gives a complete picture of the NextJS + XP
   // + Guillotine GraphQL stack.
   const handleRunBoth = async (override) => {
     const target = override || url;
@@ -145,7 +146,7 @@ const Performance = ({ environment, baseUrl }) => {
         <div style={panel}>
           <h3 style={panelTitle}>🌐 Target URL</h3>
 
-          {/* URL presets — one-click chips. Tom's lunix.cloud preview runs
+          {/* URL presets — one-click chips. The next-qa.lunix.cloud preview runs
               Lighthouse + Enonic-specific in one go (NextJS + XP + GraphQL). */}
           <div style={{ marginBottom: 14 }}>
             <div style={{
