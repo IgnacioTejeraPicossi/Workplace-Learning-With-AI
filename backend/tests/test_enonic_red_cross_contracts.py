@@ -83,8 +83,11 @@ def test_catalog_seed_and_filters():
     # imported outcomes: Sprint 5 has 7 recorded failures, Sprint 6 has 2
     assert len(svc.test_catalog(sprint="5", result="fail")) == 7
     assert len(svc.test_catalog(sprint="6", result="fail")) == 2
-    # Sprint 7 (complete) has many not-yet-run 'Active' cases → 'planned'
-    assert len(svc.test_catalog(sprint="7", result="planned")) >= 40
+    # Sprint 7 executed in Azure DevOps (plan 29269): the Sluttbruker suite (29272)
+    # outcomes are now recorded, so only the 7 error-page cases not yet in that suite
+    # remain 'planned'; the suite's 3 failures bring Sprint-7 fails to 5 total.
+    assert len(svc.test_catalog(sprint="7", result="planned")) == 7
+    assert len(svc.test_catalog(sprint="7", result="fail")) == 5
     # Sprint 8 (plan 29603) complete: Sluttbruker 69 + Redaktør 33, 2 failures (30433, 32328)
     assert len(svc.test_catalog(sprint="8", persona="Sluttbruker")) == 69
     assert len(svc.test_catalog(sprint="8", persona="Redaktør")) == 33
