@@ -1860,7 +1860,7 @@
     "id": "29301",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende åpner en lenke til et avsnitt som ikke finnes lenger, og havner øverst på siden",
     "note": "Ankerlenke-meny (SNARVEIER) component appears undeployed this session (only H2 id-slugs live)."
   },
@@ -1868,17 +1868,17 @@
     "id": "29310",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende går rett til et avsnitt fra ankerlenke-menyen",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29311",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende bruker ankerlenke-menyen med tastaturet",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29312",
@@ -1892,33 +1892,33 @@
     "id": "29313",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende på mobil ser lange titler i menyen brutt over flere linjer",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29314",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser lenkene i menyen uten understreking til pekeren står over dem",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29315",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser menyen skilt fra innholdet med en lys strek",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29316",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende går tilbake til forrige avsnitt med tilbakeknappen",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29367",
@@ -1932,113 +1932,113 @@
     "id": "29377",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser bare navnet på en lokalforeningsside uten valgt lokalforening",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29412",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser toppbanner og blokker på en forside",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29139",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser ti rader og blar til neste side",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29140",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende deler lenken til side to",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29141",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende åpner et sidetall utenfor rekkevidde",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29142",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser en listeside med bare ett treff",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29143",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende sorterer listen alfabetisk",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29144",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende uten JavaScript blar og sorterer i listen",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29145",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "fail",
     "title": "Besøkende på mobil ser antall resultater og sortering på samme linje",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Failed."
   },
   {
     "id": "29146",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende på mobil blar i listen",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29147",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende betjener pagineringen med tastatur",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29148",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Skjermleserbruker hører hvilken side hen står på",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29149",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser rader med og uten bilde i samme liste",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29150",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Listesiden passerer en automatisk tilgjengelighetssjekk",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29665",
@@ -2100,135 +2100,135 @@
     "id": "30037",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende fyller ut og sender inn et skjema med flere sider",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30038",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende får feilmelding når et påkrevd felt står tomt",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30039",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende går tilbake til forrige side uten å miste svarene",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30040",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser svarene sine på bekreftelsessiden før innsending",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30041",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser hvilke felt som er valgfrie",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30042",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser tittelen på siden i skjemaet de er på som overskrift",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30043",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende går mellom sidene i skjemaet med nettleserens tilbake- og fremknapp",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30044",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende får redaktørens feilmelding når svaret er for kort",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30045",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende får feilmelding når svaret ikke følger mønsteret",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30046",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende kan la et valgfritt felt med minimum lengde stå tomt",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30047",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende får feilmelding når for mange avkrysningsbokser er valgt",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30048",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende sendes tilbake til siden med feilen når skjemaet avvises ved innsending",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30076",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser fakta med bilde mellom blokkene på en side",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30077",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser fakta uten illustrasjon som tonet tekstboks",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30078",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende spiller av YouTube-video i fakta",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30079",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende spiller av Vimeo-video i fakta",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30080",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "fail",
     "title": "Besøkende ser video i egen kolonne ved siden av teksten i fakta på egen side",
     "note": "This session: the 2-column fakta layout renders stacked (not deployed) — likely to fail."
   },
@@ -2236,65 +2236,65 @@
     "id": "30081",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende hopper til fakta fra ankermenyen",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30082",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Skjermleserbruker hører alt-teksten til bildet i fakta",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30083",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Skjermleserbruker hører hvilken video avspillingsknappen i fakta spiller",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30084",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser forhåndsvisningsbildet redaktøren valgte for videoen i fakta",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30097",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser tre ikoner side om side på stor skjerm",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30098",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser ikon og beskrivelse midtstilt i hver kolonne",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30099",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser fire ikoner fordelt to og to på stor skjerm",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "30100",
     "sprint": "7",
     "persona": "Sluttbruker",
-    "result": "planned",
+    "result": "pass",
     "title": "Besøkende ser ikonene under hverandre på mobil",
-    "note": ""
+    "note": "Executed in Sprint 7 — recorded in Azure DevOps (plan 29269 / suite 29272) as Passed."
   },
   {
     "id": "29254",
