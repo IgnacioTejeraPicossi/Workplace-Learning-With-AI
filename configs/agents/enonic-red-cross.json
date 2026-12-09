@@ -1,0 +1,66 @@
+{
+  "id": "enonic-red-cross",
+  "name": "Enonic Red Cross Agent",
+  "version": "1.46.0",
+  "module": "qa",
+  "description": "Grounded knowledge-base + chat testing assistant for the Red Cross (rodekors) Enonic XP install. Answers are epistemically tagged and cited from a curated Enonic + Red Cross knowledge base and a seeded catalog of executed test cases (observations, not official test steps). Read-only grounded retrieval with per-question citation chunks; covers the DEV and QA environments and surfaces project context (URLs, versions, architecture, known-unknowns). V2 live ingestion deferred.",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/enonic-red-cross",
+    "tools": [
+      {
+        "name": "get_knowledge",
+        "description": "Curated Enonic XP + Red Cross knowledge base the agent is allowed to cite (read-only)."
+      },
+      {
+        "name": "search_test_catalog",
+        "description": "Search the seeded catalog of executed test cases by id / title / note. These are observations, not official test steps."
+      },
+      {
+        "name": "retrieve_grounding",
+        "description": "Return the grounding chunks the agent would cite for a question (read-only retrieval, no generation)."
+      },
+      {
+        "name": "get_case",
+        "description": "Return every catalog entry for one exact test-case id (a case id can span several sprint suites)."
+      },
+      {
+        "name": "get_project_context",
+        "description": "Environment URLs, versions, architecture and known-unknowns for the Red Cross Enonic install (DEV + QA)."
+      },
+      {
+        "name": "chat",
+        "description": "One grounded, epistemically-tagged, cited answer turn."
+      },
+      {
+        "name": "chat_stream",
+        "description": "Streamed grounded turn over SSE: meta -> tokens -> done."
+      }
+    ]
+  },
+  "capabilities": [
+    "kb.enonic",
+    "kb.red-cross",
+    "retrieval.grounded",
+    "citations.sourced",
+    "epistemic-tags",
+    "test-catalog.search",
+    "test-case.lookup",
+    "project-context",
+    "chat.grounded",
+    "chat.streaming",
+    "read-only"
+  ],
+  "policy": {
+    "grounded_only": true,
+    "read_only": true,
+    "epistemic_tagging": true,
+    "invents_nothing": true,
+    "catalog_nature": "observations, not official test steps",
+    "supported_environments": ["dev", "qa"]
+  },
+  "docs": {
+    "knowledge_base": "backend/data/enonic_red_cross/knowledge.json",
+    "test_catalog": "backend/data/enonic_red_cross/test_catalog.json"
+  }
+}

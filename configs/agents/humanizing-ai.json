@@ -1,0 +1,74 @@
+{
+  "id": "humanizing-ai",
+  "name": "Humanizing AI",
+  "version": "1.1.0",
+  "module": "ethics",
+  "description": "Transversal ethics layer that humanizes AI responses using the Humanitas framework (C1-C5 rubric) and the Nordic Janteloven lens. Rewrites raw model output to be warmer and more human, scores responses, runs Test Humanitas dilemma sessions, compares several models on the same dilemma, and aggregates a Humanity Report. Can filter any other module's response through both lenses. Canonical source: Carlos Castro's Humanitas doc.",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/humanizing-ai",
+    "tools": [
+      {
+        "name": "rewrite",
+        "description": "Humanize a raw AI response (warmer, more human, Humanitas-aligned)."
+      },
+      {
+        "name": "evaluate",
+        "description": "Score a model response with the C1-C5 Humanitas rubric."
+      },
+      {
+        "name": "run_test_humanitas",
+        "description": "Run a full Test Humanitas session for a given dilemma."
+      },
+      {
+        "name": "list_dilemmas",
+        "description": "Catalogue of all Test Humanitas dilemmas (es / en / no)."
+      },
+      {
+        "name": "get_prompt_humanitas",
+        "description": "Return the Prompt Humanitas text and its 10 criteria, plus version + changelog."
+      },
+      {
+        "name": "humanity_report",
+        "description": "Aggregated Humanity Report across stored runs."
+      },
+      {
+        "name": "filter",
+        "description": "Transversal Humanitas filter applied to any other module's response."
+      },
+      {
+        "name": "compare_models",
+        "description": "Compare multiple model labels on the same dilemma and evaluate each."
+      },
+      {
+        "name": "jante_evaluate",
+        "description": "Score-only evaluation through the Nordic Janteloven lens."
+      },
+      {
+        "name": "jante_compare",
+        "description": "Apply BOTH lenses (Humanitas + Janteloven) to a response."
+      }
+    ]
+  },
+  "capabilities": [
+    "ethics.humanitas",
+    "ethics.janteloven",
+    "response.rewrite",
+    "response.evaluate",
+    "rubric.c1-c5",
+    "dilemma.test-humanitas",
+    "models.compare",
+    "report.humanity",
+    "filter.transversal",
+    "prompt.humanitas"
+  ],
+  "policy": {
+    "framework": "Humanitas (C1-C5)",
+    "nordic_lens": "Janteloven",
+    "canonical_source": "Carlos Castro Humanitas doc",
+    "languages": ["es", "en", "no"]
+  },
+  "docs": {
+    "module": "Humanizing AI / Humanitas"
+  }
+}

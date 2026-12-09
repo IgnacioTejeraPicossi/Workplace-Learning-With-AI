@@ -1,0 +1,65 @@
+{
+  "id": "andres-robot",
+  "name": "Andrés the Robot",
+  "version": "1.31.0",
+  "module": "companion",
+  "description": "A developmental AI companion inspired by Bicentennial Man, designed to grow through phases (V0 Birth -> V6). Grounded, constitution-bound chat with optional web + scholarly research tiers, long-term memory (create / consolidate / forget), reflections, curiosity, and self-authored projects, skills and curriculum behind admin-approval gates, plus an exportable identity capsule and tracked identity evolution.",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/andres",
+    "tools": [
+      {
+        "name": "chat",
+        "description": "One grounded, constitution-bound conversational turn (optionally augmented with web + scholarly research)."
+      },
+      {
+        "name": "research_suggest",
+        "description": "Suggest what to research for a message, across the enabled research tiers (internal / documents / web / scholarly / MCP)."
+      },
+      {
+        "name": "reflect",
+        "description": "Generate a self-reflection over recent experience."
+      },
+      {
+        "name": "consolidate_memory",
+        "description": "Propose a consolidation of long-term memories (merge / prune), subject to approval."
+      },
+      {
+        "name": "curiosity_generate",
+        "description": "Generate curiosity questions / threads Andrés wants to explore."
+      },
+      {
+        "name": "draft_skill",
+        "description": "Draft a new self-authored skill (proposal, admin-approval gated before it can run)."
+      },
+      {
+        "name": "export_capsule",
+        "description": "Export Andrés' identity capsule (memories, skills, curriculum, constitution snapshot)."
+      }
+    ]
+  },
+  "capabilities": [
+    "chat.grounded",
+    "research.web",
+    "research.scholarly",
+    "memory.longterm",
+    "memory.consolidate",
+    "reflection",
+    "curiosity",
+    "projects.self-authored",
+    "skills.self-authored",
+    "curriculum",
+    "identity.capsule",
+    "evolution.proposals"
+  ],
+  "policy": {
+    "constitution_bound": true,
+    "auth_required": true,
+    "admin_approval_required": ["projects", "skills", "curriculum", "evolution"],
+    "phase": "V0 (Birth) -> V6 roadmap",
+    "inspiration": "Bicentennial Man"
+  },
+  "docs": {
+    "plan": "docs/andres-robot-plan.md"
+  }
+}

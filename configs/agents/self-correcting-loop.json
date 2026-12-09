@@ -1,0 +1,33 @@
+{
+  "id": "self-correcting-loop",
+  "name": "Self-Correcting AI Loop",
+  "version": "1.27.0",
+  "module": "scaffold",
+  "description": "Builder -> Judge -> Manager self-correcting scaffold that iteratively generates, critiques and repairs code until it passes deterministic ground-truth checks (ast.parse). Tailors a Builder/Judge/Manager scaffold to a specific task, with admin-approve escalation when the loop cannot converge on its own.",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/self-correcting-loop",
+    "tools": [
+      {
+        "name": "customize_scaffold",
+        "description": "Tailor a Builder/Judge/Manager scaffold to a specific task."
+      }
+    ]
+  },
+  "capabilities": [
+    "scaffold.customize",
+    "loop.builder-judge-manager",
+    "codegen.self-correct",
+    "ground-truth.ast-parse",
+    "escalation.admin-approve"
+  ],
+  "policy": {
+    "deterministic_ground_truth": "ast.parse",
+    "escalation": "admin-approve",
+    "roles": ["builder", "judge", "manager"]
+  },
+  "docs": {
+    "module": "Self-Correcting AI Loop",
+    "service": "backend/services/scaffold_loop.py"
+  }
+}
