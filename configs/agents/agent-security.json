@@ -1,0 +1,77 @@
+{
+  "id": "agent-security",
+  "name": "Agent Security",
+  "version": "1.0.0",
+  "module": "security",
+  "description": "Advanced security monitoring and threat detection for the platform's AI agents. Provides a security overview and per-agent status, on-demand security scans, threat detection, incident tracking and response, behavior analysis, model-integrity checks, data-protection audits, a real-time threat feed, and zero-trust status. Mock-first demonstration data, enriched to cover all Item Agents.",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/agent-security",
+    "tools": [
+      {
+        "name": "get_overview",
+        "description": "Security overview across all monitored agents (overall score, secure / at-risk counts)."
+      },
+      {
+        "name": "get_agent_status",
+        "description": "Security status for a single agent by name."
+      },
+      {
+        "name": "run_security_scan",
+        "description": "Initiate an on-demand security scan (runs in the background)."
+      },
+      {
+        "name": "detect_threats",
+        "description": "Run threat detection and classify by type and severity."
+      },
+      {
+        "name": "list_incidents",
+        "description": "List security incidents, optionally filtered by severity."
+      },
+      {
+        "name": "respond_to_incident",
+        "description": "Execute an incident-response action for a given incident id."
+      },
+      {
+        "name": "get_behavior_analysis",
+        "description": "Behavior analysis for a single agent (anomaly / drift signals)."
+      },
+      {
+        "name": "get_model_integrity",
+        "description": "Model-integrity check for a single agent."
+      },
+      {
+        "name": "get_data_protection_audit",
+        "description": "Data-protection (privacy / GDPR) audit for a single agent."
+      },
+      {
+        "name": "get_threat_feed",
+        "description": "Real-time threat feed across the platform's agents."
+      },
+      {
+        "name": "get_zero_trust_status",
+        "description": "Zero-trust posture status for the agent fleet."
+      }
+    ]
+  },
+  "capabilities": [
+    "security.overview",
+    "security.scan",
+    "threat.detection",
+    "threat.feed",
+    "incident.management",
+    "incident.response",
+    "agent.behavior-analysis",
+    "model.integrity-check",
+    "data-protection.audit",
+    "zero-trust.status"
+  ],
+  "policy": {
+    "scope": "monitors the platform's AI agents",
+    "mock_first": true,
+    "enriched_for": "all Item Agents"
+  },
+  "docs": {
+    "module": "Agent Security (AI Agent Bridge Platform)"
+  }
+}

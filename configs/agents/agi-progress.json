@@ -1,0 +1,41 @@
+{
+  "id": "agi-progress",
+  "name": "AGI Progress Hub",
+  "version": "1.0.0",
+  "module": "agi",
+  "description": "Owner-curated hub that tracks progress toward AGI: a living tracker (list / add progress items), AI-assisted enrichment of entries, and a Homo-vs-AI testing surface. Content is researched and grounded (never invented), paraphrased with credit, scores models neutrally, and keeps an honest counterpoint.",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/agi",
+    "tools": [
+      {
+        "name": "get_progress",
+        "description": "List the AGI progress tracker items."
+      },
+      {
+        "name": "add_progress",
+        "description": "Add an AGI progress tracker item."
+      }
+    ]
+  },
+  "capabilities": [
+    "agi.progress.track",
+    "agi.progress.list",
+    "agi.progress.add",
+    "agi.ai-enrich",
+    "homo-vs-ai.testing",
+    "models.score-neutral",
+    "content.owner-curated"
+  ],
+  "policy": {
+    "content_pattern": "owner brings content",
+    "grounded_only": true,
+    "invents_nothing": true,
+    "attribution": "paraphrase + credit",
+    "model_scoring": "neutral, with an honest counterpoint"
+  },
+  "docs": {
+    "module": "AGI Progress Hub",
+    "related_endpoints": ["/api/agi/ai-enrich", "/api/agi/homo-vs-ai"]
+  }
+}
