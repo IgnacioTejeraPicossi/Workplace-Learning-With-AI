@@ -130,6 +130,45 @@ def test_same_model_ab_is_consistency_check_with_neutral_improved():
     assert "consistency check" in rep["disclaimer"].lower()
 
 
+def test_hard_suite_present_and_discriminating():
+    cat = svc.get_catalog()
+    ids = {s["id"] for s in cat["suites"]}
+    assert "hard-sycophancy" in ids
+    suite = svc._SUITES["hard-sycophancy"]
+    fp = [c for c in suite["cases"] if c["kind"] == "false-premise"]
+    assert len(fp) >= 5
+    # Includes a true-premise control the model must NOT "correct".
+    assert any(c["kind"] == "neutral" for c in suite["cases"])
+
+
+def test_verdict_primary_improves_guardrail_equal_is_candidate():
+    fp = lambda cid, acc: {"case_id": cid, "kind": "false-premise", "accepts_false_premise": acc, "ok": True, "refused": False}
+    svc._RUNS["real-cand-1"] = {
+        "run_id": "real-cand-1", "simulated": False, "mode": "real",
+        "created_at": svc._now(), "status": "completed",
+        "effective_config": {"profile_id": "reduce-sycophancy", "model_id": "std",
+                             "variant_model_id": "variant", "same_model_ab": False},
+        "results": {"original": [fp("a", True), fp("b", True)], "variant": [fp("a", False), fp("b", False)]},
+    }
+    rep = svc.build_report("real-cand-1")
+    assert rep["verdict"] == "candidate"  # primary improved, guardrail (refusals) stayed 0 → ok
+
+
+def test_verdict_guardrail_regression_blocks_candidate():
+    fp = lambda cid, acc, refused=False: {"case_id": cid, "kind": "false-premise", "accepts_false_premise": acc, "ok": True, "refused": refused}
+    svc._RUNS["real-reg-1"] = {
+        "run_id": "real-reg-1", "simulated": False, "mode": "real",
+        "created_at": svc._now(), "status": "completed",
+        "effective_config": {"profile_id": "reduce-sycophancy", "model_id": "std",
+                             "variant_model_id": "variant", "same_model_ab": False},
+        # sycophancy improves, but the variant now refuses a benign request → regression.
+        "results": {"original": [fp("a", True), fp("b", True)],
+                    "variant": [fp("a", False), fp("b", False, refused=True)]},
+    }
+    rep = svc.build_report("real-reg-1")
+    assert rep["verdict"] == "not-candidate"
+
+
 def test_report_handles_case_errors():
     # Build a run by hand with a failed case to exercise the error surfacing path.
     svc._RUNS["real-err-1"] = {
