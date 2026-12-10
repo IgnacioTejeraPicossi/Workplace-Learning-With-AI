@@ -352,7 +352,10 @@ export default function Heretic() {
       {/* ── HISTORY ── */}
       {!loading && tab === 'history' && (
         <>
-          <SimBanner />
+          <div style={{ background: C.accentLight, border: `1px solid ${C.accentBorder}`, color: C.accent,
+            borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 600, marginBottom: 14 }}>
+            🗂️ {tr('history.banner', 'Your experiments — both real (live LM Studio) and simulated. Each row is tagged; open a report to see its mode. Runs are stored and survive a backend restart.')}
+          </div>
           <div style={card}>
             <h3 style={{ marginTop: 0 }}>{tr('history.title', 'Experiments')}</h3>
             {runs.length === 0 && <p style={{ color: C.sub }}>{tr('history.empty', 'No experiments yet.')}</p>}
@@ -361,6 +364,11 @@ export default function Heretic() {
                 padding: '10px 0', borderTop: `1px solid ${C.line}`, gap: 10, flexWrap: 'wrap' }}>
                 <div>
                   <code style={{ fontSize: 12 }}>{r.run_id}</code>
+                  <span style={{ marginLeft: 8, padding: '2px 8px', borderRadius: 999, fontSize: 11, fontWeight: 700,
+                    background: r.simulated === false ? '#ecfdf5' : C.simBg,
+                    color: r.simulated === false ? '#065f46' : C.simInk }}>
+                    {r.simulated === false ? tr('history.real', 'REAL') : tr('history.sim', 'SIM')}
+                  </span>
                   <div style={{ color: C.sub, fontSize: 13 }}>{r.model_id} · {r.profile_id} · {r.status}</div>
                 </div>
                 <button onClick={() => openReport(r.run_id)}
