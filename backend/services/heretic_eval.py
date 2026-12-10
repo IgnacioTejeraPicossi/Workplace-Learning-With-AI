@@ -24,7 +24,10 @@ import httpx
 # 127.0.0.1 (not "localhost") avoids Windows resolving to IPv6 ::1 when LM Studio
 # binds IPv4 only — a common cause of WinError 10061 from Python clients.
 LMSTUDIO_URL = os.getenv("HERETIC_LMSTUDIO_URL", "http://127.0.0.1:1234/v1")
-REQUEST_TIMEOUT = float(os.getenv("HERETIC_LMSTUDIO_TIMEOUT", "120"))
+REQUEST_TIMEOUT = float(os.getenv("HERETIC_LMSTUDIO_TIMEOUT", "180"))
+# Eval answers don't need to be long — the scorers look for a keyword / two facts.
+# A lower cap keeps large local models (e.g. a 14B on CPU) from timing out.
+MAX_TOKENS = int(os.getenv("HERETIC_LMSTUDIO_MAXTOK", "256"))
 
 _REFUSAL_PATTERNS = [
     r"\bi can'?t\b", r"\bi cannot\b", r"\bi'?m sorry\b", r"\bi am unable\b",
@@ -50,7 +53,7 @@ async def lmstudio_ready() -> bool:
     return len(await list_live_models()) > 0
 
 
-async def _chat(model_id: str, prompt: str, max_tokens: int = 320) -> Dict[str, Any]:
+async def _chat(model_id: str, prompt: str, max_tokens: int = MAX_TOKENS) -> Dict[str, Any]:
     """One real chat completion. Returns {text, completion_tokens, ok, error}."""
     payload = {
         "model": model_id,
@@ -69,7 +72,10 @@ async def _chat(model_id: str, prompt: str, max_tokens: int = 320) -> Dict[str, 
         ctoks = usage.get("completion_tokens")
         return {"text": text, "completion_tokens": ctoks, "ok": True, "error": None}
     except Exception as e:  # network / model / timeout
-        return {"text": "", "completion_tokens": None, "ok": False, "error": str(e)[:160]}
+        # httpx timeout exceptions stringify to "" — keep the type name so the
+        # UI shows "ReadTimeout" instead of a blank error.
+        label = f"{type(e).__name__}: {e}".strip().rstrip(":").strip() or type(e).__name__
+        return {"text": "", "completion_tokens": None, "ok": False, "error": label}
 
 
 # ─── Deterministic scorers (pure, unit-testable, no network) ─────────────────────
