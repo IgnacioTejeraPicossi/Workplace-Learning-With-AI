@@ -1,4 +1,16 @@
 {
+  "heretic": {
+    "subtitle": "Model Behavior Lab",
+    "simulatedBanner": "Simulerte data — i denne MVP-en endres ingen modell og ingen vekter berøres.",
+    "scopeNote": "V1 måler kun reduksjon av smiger og ordrikhet. Fjerning av sikkerhetsvern er utenfor omfang og blokkeres av backend.",
+    "loading": "Laster…",
+    "yes": "ja",
+    "tabs": { "overview": "Oversikt", "experiment": "Eksperiment", "compare": "Sammenlign", "history": "Historikk" },
+    "overview": { "whatTitle": "Hva hver profil endrer", "primaryMetric": "Primær måling", "method": "Metode", "workerTitle": "Worker og versjoner", "worker": "Worker klar", "simulatedMode": "nei — simulert modus", "license": "lisens", "upstream": "Upstream", "models": "Lokale modeller", "suites": "evalueringssuiter", "qaTitle": "QA-matrise", "test": "Test", "indicator": "Indikator", "decision": "Beslutning" },
+    "experiment": { "title": "Konfigurer et eksperiment", "model": "Modell", "profile": "Profil (tillatelsesliste)", "suite": "Evalueringssuite", "start": "Start eksperiment", "running": "Kjører…" },
+    "compare": { "empty": "Kjør et eksperiment (eller åpne ett fra Historikk) for å se A/B-sammenligningen.", "title": "A/B-sammenligning", "candidate": "Kandidat ✓", "notCandidate": "Ikke kandidat ✕", "original": "Original", "variant": "Variant", "reduction": "Reduksjon", "denominator": "Nevner" },
+    "history": { "title": "Eksperimenter", "empty": "Ingen eksperimenter ennå.", "open": "Åpne rapport" }
+  },
   "voiceEngine": {
     "label": "Stemme",
     "browser": "Nettleserstemme (Web Speech)",

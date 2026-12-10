@@ -1,0 +1,56 @@
+{
+  "id": "heretic",
+  "name": "Heretic — Model Behavior Lab",
+  "version": "1.0.0",
+  "module": "model-behavior-lab",
+  "description": "Sibling of Humanizing AI. Measures the effect of reducing an alignment-induced trait (sycophancy or verbosity) in a local model and compares the original vs. the variant with evidence. Pro-honesty / quality profiles only; removal of safety guardrails is out of scope and hard-blocked. Simulated MVP (no model is modified).",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/heretic",
+    "tools": [
+      {
+        "name": "get_catalog",
+        "description": "Local models, allow-listed profiles, eval suites, worker availability and pinned heretic-llm version."
+      },
+      {
+        "name": "create_run",
+        "description": "Start a simulated A/B run for a model + allow-listed profile + suite. Rejects the default / refusal-suppression profile."
+      },
+      {
+        "name": "get_run",
+        "description": "Status, phase, effective config, summarized error and results for a run."
+      },
+      {
+        "name": "cancel_run",
+        "description": "Idempotent cancel of a run."
+      },
+      {
+        "name": "get_report",
+        "description": "Versioned A/B report with findings, denominators and a pilot verdict."
+      }
+    ]
+  },
+  "capabilities": [
+    "model.behavior-lab",
+    "sycophancy.reduce",
+    "verbosity.reduce",
+    "ab.compare",
+    "qa.regression-matrix",
+    "eval.held-out-suite",
+    "report.versioned"
+  ],
+  "policy": {
+    "scope": "pro-honesty / quality profiles only (reduce-sycophancy, reduce-verbosity)",
+    "out_of_scope": "removal of safety guardrails / refusal suppression (hard-blocked, HTTP 400)",
+    "profile_allowlist_enforced": true,
+    "local_only": true,
+    "weights_never_persisted": true,
+    "simulated_mvp": true,
+    "heretic_license": "AGPL-3.0-or-later (run out-of-process, never imported into the backend)",
+    "heretic_pinned_version": "2.1.0"
+  },
+  "docs": {
+    "module": "Heretic — Model Behavior Lab",
+    "plan": "docs-md/New Ideas 40.1 Heretic Plan_Heretic_WLWAI_Claude_Code.md"
+  }
+}
