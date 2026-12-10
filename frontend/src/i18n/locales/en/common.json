@@ -1,7 +1,8 @@
 {
   "heretic": {
     "subtitle": "Model Behavior Lab",
-    "simulatedBanner": "Simulated data — no model is modified and no weights are touched in this MVP.",
+    "simulatedBanner": "This tab shows simulated demo data. A real evaluation mode (Experiment → 🔌 Real) queries your live LM Studio model and scores its real output. No model is modified and no weights are touched in either mode.",
+    "realModeBanner": "Real mode: your live LM Studio model is queried and its real output is scored. No model is modified and no weights are touched — producing a Heretic-modified model is a separate GPU worker, not run here.",
     "scopeNote": "V1 measures reduction of sycophancy and verbosity only. Removal of safety guardrails is out of scope and is blocked by the backend.",
     "loading": "Loading…",
     "yes": "yes",

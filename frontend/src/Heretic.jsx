@@ -125,7 +125,13 @@ export default function Heretic() {
   const SimBanner = () => (
     <div style={{ background: C.simBg, border: `1px solid ${C.simBorder}`, color: C.simInk,
       borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 600, marginBottom: 14 }}>
-      🧪 {tr('simulatedBanner', 'Simulated data — no model is modified and no weights are touched in this MVP.')}
+      🧪 {tr('simulatedBanner', 'This tab shows simulated demo data. A real evaluation mode (Experiment → 🔌 Real) queries your live LM Studio model and scores its real output. No model is modified and no weights are touched in either mode.')}
+    </div>
+  );
+  const RealBanner = () => (
+    <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#065f46',
+      borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 600, marginBottom: 14 }}>
+      🔌 {tr('realModeBanner', 'Real mode: your live LM Studio model is queried and its real output is scored. No model is modified and no weights are touched — producing a Heretic-modified model is a separate GPU worker, not run here.')}
     </div>
   );
   const ScopeNote = () => (
@@ -214,7 +220,7 @@ export default function Heretic() {
       {/* ── EXPERIMENT ── */}
       {!loading && tab === 'experiment' && catalog && (
         <>
-          <SimBanner /><ScopeNote />
+          {mode === 'real' ? <RealBanner /> : <SimBanner />}<ScopeNote />
           <div style={card}>
             <h3 style={{ marginTop: 0 }}>{tr('experiment.title', 'Configure an experiment')}</h3>
 

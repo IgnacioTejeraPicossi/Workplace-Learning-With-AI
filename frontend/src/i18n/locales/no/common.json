@@ -1,7 +1,8 @@
 {
   "heretic": {
     "subtitle": "Model Behavior Lab",
-    "simulatedBanner": "Simulerte data — i denne MVP-en endres ingen modell og ingen vekter berøres.",
+    "simulatedBanner": "Denne fanen viser simulerte demodata. En ekte evalueringsmodus (Experiment → 🔌 Real) spør din aktive LM Studio-modell og scorer den faktiske utdataen. Ingen modell endres og ingen vekter berøres i noen av modusene.",
+    "realModeBanner": "Ekte modus: din aktive LM Studio-modell spørres og den faktiske utdataen scores. Ingen modell endres og ingen vekter berøres — å produsere en Heretic-modifisert modell er en separat GPU-worker, som ikke kjøres her.",
     "scopeNote": "V1 måler kun reduksjon av smiger og ordrikhet. Fjerning av sikkerhetsvern er utenfor omfang og blokkeres av backend.",
     "loading": "Laster…",
     "yes": "ja",

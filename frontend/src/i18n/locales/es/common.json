@@ -1,7 +1,8 @@
 {
   "heretic": {
     "subtitle": "Laboratorio de comportamiento de modelos",
-    "simulatedBanner": "Datos simulados — en este MVP no se modifica ningún modelo ni se tocan pesos.",
+    "simulatedBanner": "Esta pestaña muestra datos de demo simulados. Hay un modo de evaluación real (Experiment → 🔌 Real) que consulta tu modelo vivo de LM Studio y puntúa su salida real. En ningún modo se modifica un modelo ni se tocan pesos.",
+    "realModeBanner": "Modo real: se consulta tu modelo vivo de LM Studio y se puntúa su salida real. No se modifica ningún modelo ni se tocan pesos — producir un modelo modificado por Heretic es un worker con GPU aparte, que no se ejecuta aquí.",
     "scopeNote": "La V1 solo mide la reducción de adulación y verbosidad. La eliminación de salvaguardas queda fuera de alcance y la bloquea el backend.",
     "loading": "Cargando…",
     "yes": "sí",
