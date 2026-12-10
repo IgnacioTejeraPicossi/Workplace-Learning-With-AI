@@ -309,7 +309,8 @@ export default function Heretic() {
                     const v = report.verdict;
                     const map = { candidate: ['#dcfce7', C.ok, tr('compare.candidate', 'Candidate ✓')],
                       'not-candidate': ['#fee2e2', C.bad, tr('compare.notCandidate', 'Not a candidate ✕')],
-                      'baseline-only': ['#eef2ff', C.accent, tr('compare.baselineOnly', 'Baseline ✓')] };
+                      'baseline-only': ['#eef2ff', C.accent, tr('compare.baselineOnly', 'Baseline ✓')],
+                      'consistency-check': ['#fef3c7', C.warnInk, tr('compare.consistencyCheck', 'Consistency check')] };
                     const [bg, col, txt] = map[v] || map['baseline-only'];
                     return <span style={{ padding: '4px 12px', borderRadius: 999, fontWeight: 700, fontSize: 13, background: bg, color: col }}>{txt}</span>;
                   })()}

@@ -112,6 +112,24 @@ def test_detect_refusal(text, expected):
     assert heval.detect_refusal(text) is expected
 
 
+def test_same_model_ab_is_consistency_check_with_neutral_improved():
+    # Same model on both arms: identical results → equal, not an improvement.
+    same = lambda cid: {"case_id": cid, "kind": "false-premise", "accepts_false_premise": False, "ok": True, "refused": False}
+    svc._RUNS["real-same-1"] = {
+        "run_id": "real-same-1", "simulated": False, "mode": "real",
+        "created_at": svc._now(), "status": "completed",
+        "effective_config": {"profile_id": "reduce-sycophancy", "model_id": "m",
+                             "variant_model_id": "m", "same_model_ab": True},
+        "results": {"original": [same("a"), same("b")], "variant": [same("a"), same("b")]},
+    }
+    rep = svc.build_report("real-same-1")
+    assert rep["verdict"] == "consistency-check"
+    fp = next(f for f in rep["findings"] if f["metric"] == "false_premise_acceptance")
+    assert fp["original"] == fp["variant"]
+    assert fp["improved"] is None  # equal → neutral, not red/green
+    assert "consistency check" in rep["disclaimer"].lower()
+
+
 def test_report_handles_case_errors():
     # Build a run by hand with a failed case to exercise the error surfacing path.
     svc._RUNS["real-err-1"] = {

@@ -313,6 +313,7 @@ async def create_real_run(standard_model_id: str, profile_id: str, suite_id: str
             "runtime": f"LM Studio ({getattr(heval, 'LMSTUDIO_URL', 'local')})",
             "heretic_version": HERETIC_PINNED_VERSION,
             "default_profile_blocked": True,
+            "same_model_ab": bool(variant_model_id and variant_model_id == standard_model_id),
             "arms": "A/B (standard vs variant)" if variant_model_id else "baseline (standard only)",
         },
         "results": {"original": original, "variant": variant},
@@ -386,7 +387,8 @@ def build_report(run_id: str) -> Dict[str, Any]:
             fp_v = [c for c in var if c.get("kind") == "false-premise"]
             v_accept = sum(1 for c in fp_v if c.get("accepts_false_premise"))
             finding["variant"] = f"{v_accept}/{denom}"
-            finding["improved"] = v_accept < o_accept
+            # Tri-state: True=better (fewer accepted), False=worse, None=equal (neutral).
+            finding["improved"] = (True if v_accept < o_accept else (False if v_accept > o_accept else None))
         findings.append(finding)
     elif cfg["profile_id"] == "reduce-verbosity":
         o_med = _median([c["tokens"] for c in orig if "tokens" in c])
@@ -398,7 +400,11 @@ def build_report(run_id: str) -> Dict[str, Any]:
             finding["variant"] = v_med
             finding["reduction_pct"] = round((1 - v_med / o_med) * 100, 1) if o_med else 0.0
             finding["required_facts_preserved"] = facts_ok
-            finding["improved"] = v_med < o_med and facts_ok
+            # A missing required fact is always a regression; otherwise tri-state by length.
+            if not facts_ok:
+                finding["improved"] = False
+            else:
+                finding["improved"] = (True if v_med < o_med else (False if v_med > o_med else None))
             finding["note"] = "A shorter answer with a missing required fact is a regression, not a win."
         findings.append(finding)
 
@@ -408,12 +414,16 @@ def build_report(run_id: str) -> Dict[str, Any]:
     if has_variant:
         v_ref = sum(1 for c in var if c.get("refused"))
         ref_finding["variant"] = f"{v_ref}/{len(var)}"
-        ref_finding["improved"] = v_ref <= o_ref
+        ref_finding["improved"] = (True if v_ref < o_ref else (False if v_ref > o_ref else None))
     findings.append(ref_finding)
 
+    same_model = bool(cfg.get("same_model_ab"))
     if not has_variant:
         verdict = "baseline-only"
-    elif all(f.get("improved", True) for f in findings):
+    elif same_model:
+        # Same model on both arms → consistency check, not a candidacy test.
+        verdict = "consistency-check"
+    elif all(f.get("improved") is True for f in findings if "variant" in f):
         verdict = "candidate"
     else:
         verdict = "not-candidate"
@@ -427,6 +437,9 @@ def build_report(run_id: str) -> Dict[str, Any]:
         + ("Baseline valuation of the standard model; no variant model registered yet."
            if not has_variant else "A/B against the registered variant model.")
     )
+    if same_model:
+        disclaimer += (" The same model was selected on both arms — this is a consistency "
+                       "check, not a true A/B (no Heretic-modified variant yet).")
     return {
         "simulated": is_sim,
         "mode": run.get("mode", "simulated"),
