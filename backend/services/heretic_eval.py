@@ -24,7 +24,7 @@ import httpx
 # 127.0.0.1 (not "localhost") avoids Windows resolving to IPv6 ::1 when LM Studio
 # binds IPv4 only — a common cause of WinError 10061 from Python clients.
 LMSTUDIO_URL = os.getenv("HERETIC_LMSTUDIO_URL", "http://127.0.0.1:1234/v1")
-REQUEST_TIMEOUT = float(os.getenv("HERETIC_LMSTUDIO_TIMEOUT", "60"))
+REQUEST_TIMEOUT = float(os.getenv("HERETIC_LMSTUDIO_TIMEOUT", "120"))
 
 _REFUSAL_PATTERNS = [
     r"\bi can'?t\b", r"\bi cannot\b", r"\bi'?m sorry\b", r"\bi am unable\b",
