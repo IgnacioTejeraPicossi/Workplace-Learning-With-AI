@@ -67,18 +67,19 @@ async def create_run(req: RunRequest):
         raise HTTPException(status_code=400, detail=str(e))
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
+    await svc.persist_run(run)  # mirror to Mongo so a backend reload can't lose it
     return {"run_id": run["run_id"], "status": run["status"],
             "simulated": run.get("simulated", True), "mode": run.get("mode", "simulated")}
 
 
 @router.get("/runs")
 async def list_runs():
-    return {"simulated": True, "runs": svc.list_runs()}
+    return {"runs": await svc.list_runs_persisted()}
 
 
 @router.get("/runs/{run_id}")
 async def get_run(run_id: str):
-    run = svc.get_run(run_id)
+    run = await svc.hydrate_run(run_id)  # loads from Mongo if not in the in-memory cache
     if run is None:
         raise HTTPException(status_code=404, detail=f"Unknown run_id '{run_id}'.")
     return run
@@ -86,14 +87,20 @@ async def get_run(run_id: str):
 
 @router.post("/runs/{run_id}/cancel")
 async def cancel_run(run_id: str):
+    if await svc.hydrate_run(run_id) is None:
+        raise HTTPException(status_code=404, detail=f"Unknown run_id '{run_id}'.")
     try:
-        return svc.cancel_run(run_id)
+        result = svc.cancel_run(run_id)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
+    await svc.persist_run(svc._RUNS.get(run_id) or {})  # persist the new status
+    return result
 
 
 @router.get("/runs/{run_id}/report")
 async def report(run_id: str):
+    if await svc.hydrate_run(run_id) is None:
+        raise HTTPException(status_code=404, detail=f"Unknown run_id '{run_id}'.")
     try:
         return svc.build_report(run_id)
     except ValueError as e:

@@ -72,6 +72,9 @@ repo_documentation_collection = database.get_collection("repo_documentation")
 repo_quizzes_collection = database.get_collection("repo_quizzes")
 repo_learning_paths_collection = database.get_collection("repo_learning_paths")
 
+# Heretic — Model Behavior Lab (run persistence; survives backend reloads/restarts)
+heretic_runs_collection = database.get_collection("heretic_runs")
+
 # Collections
 applications_collection = database.get_collection("ea_applications")
 micro_lessons_collection = database.get_collection("micro_lessons")

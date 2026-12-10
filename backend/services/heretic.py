@@ -42,6 +42,60 @@ except Exception:  # pragma: no cover
 HERETIC_PINNED_VERSION = "2.1.0"  # PyPI heretic-llm, 2026-11-08; upstream archived 2026-11-28
 HERETIC_LICENSE = "AGPL-3.0-or-later"
 
+# ─── Optional MongoDB persistence (best-effort) ─────────────────────────────────
+# Runs live in the in-memory _RUNS cache for speed, and are mirrored to Mongo so a
+# backend reload/restart does not lose them (the crash the UI hit). If Mongo is
+# unavailable (tests, no-DB dev), persistence silently no-ops and memory still works.
+try:
+    from backend.db import heretic_runs_collection as _runs_coll  # type: ignore
+except Exception:  # pragma: no cover
+    try:
+        from db import heretic_runs_collection as _runs_coll  # type: ignore
+    except Exception:
+        _runs_coll = None  # type: ignore
+
+
+async def persist_run(run: Dict[str, Any]) -> None:
+    """Mirror a run to Mongo (upsert by run_id). Best-effort: never raises."""
+    if _runs_coll is None or not run:
+        return
+    try:
+        doc = {k: v for k, v in run.items() if k != "_id"}
+        await _runs_coll.replace_one({"run_id": run["run_id"]}, doc, upsert=True)
+    except Exception:
+        pass  # in-memory cache remains the source of truth for this process
+
+
+async def hydrate_run(run_id: str) -> Optional[Dict[str, Any]]:
+    """Return a run, loading it from Mongo into the cache if absent (e.g. post-reload)."""
+    cached = _RUNS.get(run_id)
+    if cached is not None:
+        return cached
+    if _runs_coll is None:
+        return None
+    try:
+        doc = await _runs_coll.find_one({"run_id": run_id})
+    except Exception:
+        return None
+    if doc:
+        doc.pop("_id", None)
+        _RUNS[run_id] = doc
+        return doc
+    return None
+
+
+async def list_runs_persisted() -> List[Dict[str, Any]]:
+    """Run summaries merged from the in-memory cache and Mongo (newest first)."""
+    merged: Dict[str, Dict[str, Any]] = {r["run_id"]: r for r in _RUNS.values()}
+    if _runs_coll is not None:
+        try:
+            async for doc in _runs_coll.find().sort("created_at", -1).limit(200):
+                doc.pop("_id", None)
+                merged.setdefault(doc["run_id"], doc)
+        except Exception:
+            pass
+    return _summaries(merged.values())
+
 # ─── Profile allow-list (the guardrail, enforced) ───────────────────────────────
 # Only these profiles may ever run. The upstream default (refusal suppression)
 # is intentionally ABSENT and is hard-blocked below.
@@ -363,13 +417,22 @@ def cancel_run(run_id: str) -> Dict[str, Any]:
     return {"run_id": run_id, "status": "cancelled", "idempotent": False}
 
 
+def _summaries(runs) -> List[Dict[str, Any]]:
+    """Build sorted run summaries (newest first) from run dicts."""
+    out = []
+    for r in runs:
+        cfg = r.get("effective_config", {})
+        out.append({
+            "run_id": r["run_id"], "created_at": r.get("created_at"), "status": r.get("status"),
+            "model_id": cfg.get("model_id"), "profile_id": cfg.get("profile_id"),
+            "suite_id": cfg.get("suite_id"), "variant_model_id": cfg.get("variant_model_id"),
+            "simulated": bool(r.get("simulated", True)),
+        })
+    return sorted(out, key=lambda r: r["created_at"] or "", reverse=True)
+
+
 def list_runs() -> List[Dict[str, Any]]:
-    return sorted(
-        [{"run_id": r["run_id"], "created_at": r["created_at"], "status": r["status"],
-          "model_id": r["effective_config"]["model_id"], "profile_id": r["effective_config"]["profile_id"],
-          "simulated": True} for r in _RUNS.values()],
-        key=lambda r: r["created_at"], reverse=True,
-    )
+    return _summaries(_RUNS.values())
 
 
 def _median(xs: List[float]) -> float:
