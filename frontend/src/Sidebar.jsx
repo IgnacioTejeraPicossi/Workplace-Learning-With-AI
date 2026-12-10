@@ -50,6 +50,7 @@ const Icon = ({ name, size = 20 }) => {
     "doc": "📄",
     "redcross": "❤️‍🩹",
     "humanitas": "🌿",
+    "flask": "😈",
     "torii": "⛩️",
     "dragon": "🐉",
     "taegeuk": "🇰🇷",
@@ -136,6 +137,7 @@ const getNavItems = (t) => [
     { key: "agi-progress", label: t('sidebar.agiProgress'), icon: "bar-chart" },
     { key: "red-cross-web-qa", label: t('sidebar.redCrossWebQa'), icon: "redcross" },
     { key: "humanizing-ai", label: t('sidebar.humanizingAi'), icon: "humanitas" },
+    { key: "heretic", label: t('sidebar.heretic'), icon: "flask" },
     { key: "enonic-red-cross", label: t('sidebar.enonicRedCross'), icon: "redcross" }
   ]},
 

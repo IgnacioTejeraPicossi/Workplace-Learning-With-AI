@@ -60,6 +60,7 @@
     "atmVvTestCopilot": "ATM V&V Test Copilot",
     "redCrossWebQa": "Red Cross Web QA Agent",
     "humanizingAi": "Humanizing AI",
+    "heretic": "Heretic",
     "enonicRedCross": "Enonic Red Cross",
     "selfSimRealityAgent": "Self-Simulating Reality Agent",
     "japaneseSensei": "Japanese Sensei AI",
@@ -209,7 +210,8 @@
         "self-correcting-loop": "Builder → Judge → Manager self-correcting scaffold that iteratively generates, critiques and repairs code until it passes deterministic ground-truth checks (ast.parse), with admin-approve escalation when it cannot converge on its own.",
         "andres-robot": "Developmental AI companion inspired by Bicentennial Man, growing through phases (V0 Birth → V6). Constitution-bound grounded chat with optional web + scholarly research, long-term memory, reflection, curiosity, and self-authored projects/skills/curriculum behind admin-approval gates, plus an exportable identity capsule.",
         "agent-security": "Advanced security monitoring and threat detection for the platform's AI agents: security overview and per-agent status, on-demand scans, threat detection, incident tracking and response, behavior analysis, model-integrity checks, data-protection audits, a real-time threat feed, and zero-trust status.",
-        "agi-progress": "Owner-curated hub that tracks progress toward AGI: a living tracker (list / add items), AI-assisted enrichment, and a Homo-vs-AI testing surface. Researched and grounded (never invented), paraphrased with credit, with neutral model scoring and an honest counterpoint."
+        "agi-progress": "Owner-curated hub that tracks progress toward AGI: a living tracker (list / add items), AI-assisted enrichment, and a Homo-vs-AI testing surface. Researched and grounded (never invented), paraphrased with credit, with neutral model scoring and an honest counterpoint.",
+        "heretic": "Model Behavior Lab (sibling of Humanizing AI). Measures the effect of reducing an alignment-induced trait — sycophancy or verbosity — in a local model, and compares the original vs. the variant with evidence (did the target behavior change? is quality preserved? any regression?). Pro-honesty / quality profiles only; removal of safety guardrails is out of scope and blocked. Simulated MVP."
       },
       "heading": "Agent Catalog",
       "description": "Reusable agents with MCP endpoints and capabilities for the Internet of Agents",

@@ -60,6 +60,7 @@
     "atmVvTestCopilot": "ATM V&V Test Copilot",
     "redCrossWebQa": "Cruz Roja Web QA Agent",
     "humanizingAi": "Humanizando la IA",
+    "heretic": "Heretic",
     "enonicRedCross": "Enonic Red Cross",
     "selfSimRealityAgent": "Agente de Realidad Auto‑Simulada",
     "japaneseSensei": "Sensei Japonés IA",
@@ -2020,7 +2021,8 @@
         "self-correcting-loop": "Andamiaje autocorrectivo Builder → Judge → Manager que genera, critica y repara código de forma iterativa hasta pasar comprobaciones deterministas de verdad base (ast.parse), con escalado a aprobación de administrador cuando no logra converger por sí solo.",
         "andres-robot": "Compañero de IA en desarrollo inspirado en El hombre bicentenario, que crece por fases (V0 Nacimiento → V6). Chat fundamentado y sujeto a constitución con investigación web + académica opcional, memoria a largo plazo, reflexión, curiosidad y proyectos/habilidades/currículo autoredactados tras puertas de aprobación de administrador, más una cápsula de identidad exportable.",
         "agent-security": "Monitorización de seguridad avanzada y detección de amenazas para los agentes de IA de la plataforma: visión general y estado por agente, escaneos bajo demanda, detección de amenazas, seguimiento y respuesta a incidentes, análisis de comportamiento, comprobación de integridad del modelo, auditorías de protección de datos, un feed de amenazas en tiempo real y estado zero-trust.",
-        "agi-progress": "Hub curado por el propietario que sigue el progreso hacia la AGI: un rastreador vivo (listar / añadir ítems), enriquecimiento asistido por IA y una superficie de pruebas Homo-vs-IA. Contenido investigado y fundamentado (nunca inventado), parafraseado con crédito, con puntuación de modelos neutral y un contrapunto honesto."
+        "agi-progress": "Hub curado por el propietario que sigue el progreso hacia la AGI: un rastreador vivo (listar / añadir ítems), enriquecimiento asistido por IA y una superficie de pruebas Homo-vs-IA. Contenido investigado y fundamentado (nunca inventado), parafraseado con crédito, con puntuación de modelos neutral y un contrapunto honesto.",
+        "heretic": "Laboratorio de comportamiento de modelos (hermano de Humanizing AI). Mide el efecto de reducir un rasgo inducido por la alineación —adulación o verbosidad— en un modelo local, y compara el original con la variante con evidencia (¿cambió el comportamiento objetivo?, ¿se conserva la calidad?, ¿hay regresión?). Solo perfiles pro-honestidad / calidad; la eliminación de salvaguardas queda fuera de alcance y bloqueada. MVP simulado."
       },
       "heading": "Catálogo de agentes",
       "description": "Agentes reutilizables con endpoints MCP y capacidades para la Internet de Agentes",

@@ -327,6 +327,7 @@
     "atmVvTestCopilot": "ATM V&V Testpilot",
     "redCrossWebQa": "Røde Kors Web QA‑agent",
     "humanizingAi": "Menneskeliggjøring av KI",
+    "heretic": "Heretic",
     "enonicRedCross": "Enonic Red Cross",
     "selfSimRealityAgent": "Selv‑simulerende virkelighet‑agent",
     "japaneseSensei": "Japansk Sensei KI",
@@ -500,7 +501,8 @@
         "self-correcting-loop": "Selvkorrigerende Builder → Judge → Manager-stillas som iterativt genererer, kritiserer og reparerer kode til den består deterministiske grunnsannhetssjekker (ast.parse), med eskalering til admin-godkjenning når den ikke klarer å konvergere selv.",
         "andres-robot": "Utviklende AI-følgesvenn inspirert av Bicentennial Man, som vokser gjennom faser (V0 Fødsel → V6). Forankret, grunnlovsbundet chat med valgfri nett- + vitenskapelig research, langtidsminne, refleksjon, nysgjerrighet og selvforfattede prosjekter/ferdigheter/læreplan bak admin-godkjenningsporter, pluss en eksporterbar identitetskapsel.",
         "agent-security": "Avansert sikkerhetsovervåking og trusseldeteksjon for plattformens AI-agenter: sikkerhetsoversikt og status per agent, skanninger på forespørsel, trusseldeteksjon, hendelsessporing og -respons, atferdsanalyse, modellintegritetssjekk, personvernrevisjoner, en sanntids trusselstrøm og zero-trust-status.",
-        "agi-progress": "Eier-kuratert hub som følger fremgang mot AGI: en levende tracker (liste / legge til elementer), AI-assistert berikelse og en Homo-vs-AI-testflate. Innhold er research-basert og forankret (aldri oppdiktet), parafrasert med kreditering, med nøytral modellscoring og et ærlig motsvar."
+        "agi-progress": "Eier-kuratert hub som følger fremgang mot AGI: en levende tracker (liste / legge til elementer), AI-assistert berikelse og en Homo-vs-AI-testflate. Innhold er research-basert og forankret (aldri oppdiktet), parafrasert med kreditering, med nøytral modellscoring og et ærlig motsvar.",
+        "heretic": "Model Behavior Lab (søsken av Humanizing AI). Måler effekten av å redusere et justeringsindusert trekk – smiger eller ordrikhet – i en lokal modell, og sammenligner originalen mot varianten med bevis (endret målatferden seg? bevares kvaliteten? noen regresjon?). Kun pro-ærlighet / kvalitet-profiler; fjerning av sikkerhetsvern er utenfor omfang og blokkert. Simulert MVP."
       },
       "heading": "Agentkatalog",
       "description": "Gjenbrukbare agenter med MCP-endepunkter og evner for Internet of Agents",

@@ -224,6 +224,14 @@ try:
 except Exception as e:
     print(f"❌ Error including Humanizing AI router: {e}")
 
+# Heretic — Model Behavior Lab router (Item Agents — sibling of Humanizing AI)
+try:
+    from backend.routers.heretic import router as heretic_router
+    app.include_router(heretic_router, tags=["Heretic"])
+    print("✅ Heretic router included successfully")
+except Exception as e:
+    print(f"❌ Error including Heretic router: {e}")
+
 # Japanese Sensei AI router (Future Item Agents)
 try:
     from backend.routers.japanese_sensei import router as japanese_sensei_router
