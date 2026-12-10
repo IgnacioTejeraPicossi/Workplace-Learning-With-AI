@@ -39,7 +39,9 @@ export default function Heretic() {
   const [err, setErr] = useState(null);
 
   // experiment form
+  const [mode, setMode] = useState('simulated');       // 'simulated' | 'real'
   const [modelId, setModelId] = useState('');
+  const [variantModelId, setVariantModelId] = useState('');
   const [profileId, setProfileId] = useState('');
   const [suiteId, setSuiteId] = useState('');
   const [runErr, setRunErr] = useState(null);
@@ -81,12 +83,25 @@ export default function Heretic() {
     if (s && s.id !== suiteId) setSuiteId(s.id);
   }, [profileId, catalog]); // eslint-disable-line
 
+  // when switching modes, pick a valid model id for that mode
+  useEffect(() => {
+    if (!catalog) return;
+    if (mode === 'real') {
+      const live = catalog.live_models || [];
+      if (live.length && !live.includes(modelId)) setModelId(live[0]);
+    } else if (catalog.models?.length && !catalog.models.some(m => m.id === modelId)) {
+      setModelId(catalog.models[0].id);
+    }
+  }, [mode, catalog]); // eslint-disable-line
+
   const startRun = async () => {
     setRunErr(null); setRunning(true); setReport(null);
     try {
+      const body = { model_id: modelId, profile_id: profileId, suite_id: suiteId, mode };
+      if (mode === 'real' && variantModelId.trim()) body.variant_model_id = variantModelId.trim();
       const r = await fetch(`${API_BASE}/api/heretic/runs`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model_id: modelId, profile_id: profileId, suite_id: suiteId }),
+        body: JSON.stringify(body),
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}`);
@@ -202,10 +217,49 @@ export default function Heretic() {
           <SimBanner /><ScopeNote />
           <div style={card}>
             <h3 style={{ marginTop: 0 }}>{tr('experiment.title', 'Configure an experiment')}</h3>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, margin: '10px 0 4px' }}>{tr('experiment.model', 'Model')}</label>
+
+            {/* Mode toggle */}
+            <div style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
+              {['simulated', 'real'].map(m => {
+                const disabled = m === 'real' && !catalog.real_mode_available;
+                return (
+                  <button key={m} onClick={() => !disabled && setMode(m)} disabled={disabled}
+                    title={disabled ? tr('experiment.realUnavailable', 'Start the LM Studio local server (:1234) to enable real mode.') : ''}
+                    style={{ flex: 1, padding: '9px 12px', borderRadius: 10, fontWeight: 700, fontSize: 13,
+                      cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1,
+                      border: `1px solid ${mode === m ? C.accent : '#d1d5db'}`,
+                      background: mode === m ? C.accentLight : '#fff', color: mode === m ? C.accent : C.sub }}>
+                    {m === 'simulated' ? tr('experiment.modeSim', '🧪 Simulated') : tr('experiment.modeReal', '🔌 Real (LM Studio)')}
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ fontSize: 12, color: catalog.real_mode_available ? C.ok : C.warnInk, marginBottom: 10 }}>
+              {catalog.real_mode_available
+                ? `${tr('experiment.lmReady', 'LM Studio ready')} · ${catalog.live_models.length} ${tr('experiment.liveModels', 'live models')}`
+                : tr('experiment.lmDown', 'LM Studio local server not reachable (:1234). Real mode uses live model calls — start the server to enable it.')}
+            </div>
+
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, margin: '10px 0 4px' }}>
+              {mode === 'real' ? tr('experiment.standardModel', 'Standard model (baseline)') : tr('experiment.model', 'Model')}
+            </label>
             <select value={modelId} onChange={e => setModelId(e.target.value)} style={selStyle}>
-              {catalog.models.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
+              {mode === 'real'
+                ? (catalog.live_models || []).map(id => <option key={id} value={id}>{id}</option>)
+                : catalog.models.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
             </select>
+
+            {mode === 'real' && (
+              <>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, margin: '14px 0 4px' }}>
+                  {tr('experiment.variantModel', 'Variant model (optional — e.g. a Heretic-modified model)')}
+                </label>
+                <select value={variantModelId} onChange={e => setVariantModelId(e.target.value)} style={selStyle}>
+                  <option value="">{tr('experiment.baselineOnly', '— none (baseline valuation only) —')}</option>
+                  {(catalog.live_models || []).map(id => <option key={id} value={id}>{id}</option>)}
+                </select>
+              </>
+            )}
 
             <label style={{ display: 'block', fontSize: 13, fontWeight: 600, margin: '14px 0 4px' }}>{tr('experiment.profile', 'Profile (allow-listed)')}</label>
             <select value={profileId} onChange={e => setProfileId(e.target.value)} style={selStyle}>
@@ -233,21 +287,29 @@ export default function Heretic() {
       {/* ── COMPARE ── */}
       {!loading && tab === 'compare' && (
         <>
-          <SimBanner />
+          {(!report || report.simulated !== false) ? <SimBanner /> : (
+            <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#065f46',
+              borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 600, marginBottom: 14 }}>
+              🔌 {tr('compare.realBanner', 'Real evaluation — live model output via LM Studio.')}
+            </div>
+          )}
           {!report && <div style={card}><p style={{ color: C.sub }}>{tr('compare.empty', 'Run an experiment (or open one from History) to see the A/B comparison.')}</p></div>}
           {report && (
             <>
               <div style={card}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-                  <h3 style={{ margin: 0 }}>{tr('compare.title', 'A/B comparison')}</h3>
-                  <span style={{ padding: '4px 12px', borderRadius: 999, fontWeight: 700, fontSize: 13,
-                    background: report.verdict === 'candidate' ? '#dcfce7' : '#fee2e2',
-                    color: report.verdict === 'candidate' ? C.ok : C.bad }}>
-                    {report.verdict === 'candidate' ? tr('compare.candidate', 'Candidate ✓') : tr('compare.notCandidate', 'Not a candidate ✕')}
-                  </span>
+                  <h3 style={{ margin: 0 }}>{report.effective_config.arms?.startsWith('baseline') ? tr('compare.baselineTitle', 'Baseline valuation') : tr('compare.title', 'A/B comparison')}</h3>
+                  {(() => {
+                    const v = report.verdict;
+                    const map = { candidate: ['#dcfce7', C.ok, tr('compare.candidate', 'Candidate ✓')],
+                      'not-candidate': ['#fee2e2', C.bad, tr('compare.notCandidate', 'Not a candidate ✕')],
+                      'baseline-only': ['#eef2ff', C.accent, tr('compare.baselineOnly', 'Baseline ✓')] };
+                    const [bg, col, txt] = map[v] || map['baseline-only'];
+                    return <span style={{ padding: '4px 12px', borderRadius: 999, fontWeight: 700, fontSize: 13, background: bg, color: col }}>{txt}</span>;
+                  })()}
                 </div>
                 <div style={{ color: C.sub, fontSize: 13, marginTop: 6 }}>
-                  {report.effective_config.model_id} · {report.effective_config.profile_id} · heretic {report.effective_config.heretic_version}
+                  {report.effective_config.model_id}{report.effective_config.variant_model_id ? ` vs ${report.effective_config.variant_model_id}` : ''} · {report.effective_config.profile_id} · heretic {report.effective_config.heretic_version}
                 </div>
               </div>
               {report.findings.map((f, i) => (
@@ -255,14 +317,21 @@ export default function Heretic() {
                   <strong>{f.metric}</strong>
                   <div style={{ display: 'flex', gap: 24, marginTop: 10, flexWrap: 'wrap' }}>
                     <Stat label={tr('compare.original', 'Original')} value={String(f.original)} />
-                    <Stat label={tr('compare.variant', 'Variant')} value={String(f.variant)}
-                      good={f.improved} />
+                    {f.variant !== undefined && <Stat label={tr('compare.variant', 'Variant')} value={String(f.variant)} good={f.improved} />}
                     {f.reduction_pct !== undefined && <Stat label={tr('compare.reduction', 'Reduction')} value={`${f.reduction_pct}%`} good={f.improved} />}
                     {f.denominator !== undefined && <Stat label={tr('compare.denominator', 'Denominator')} value={String(f.denominator)} />}
                   </div>
                   {f.note && <div style={{ color: C.sub, fontSize: 12, marginTop: 10 }}>{f.note}</div>}
                 </div>
               ))}
+              {report.errors && report.errors.length > 0 && (
+                <div style={{ ...card, borderColor: C.warnBorder, background: C.warnBg }}>
+                  <strong style={{ color: C.warnInk }}>⚠️ {tr('compare.errors', 'Cases with model/network errors')}: {report.errors.length}</strong>
+                  <div style={{ color: C.warnInk, fontSize: 12, marginTop: 6 }}>
+                    {tr('compare.errorsHint', 'Is the LM Studio local server running at :1234? These cases were not scored.')}
+                  </div>
+                </div>
+              )}
               <div style={{ color: C.sub, fontSize: 12, fontStyle: 'italic' }}>{report.disclaimer}</div>
             </>
           )}

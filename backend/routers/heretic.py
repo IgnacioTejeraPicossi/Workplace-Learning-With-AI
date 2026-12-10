@@ -18,6 +18,8 @@ SAFETY: the refusal-suppression / default profile is hard-blocked (HTTP 400).
 Removal of safety guardrails is out of the operational scope of this agent.
 The browser only ever sends catalog identifiers — never file paths or raw config.
 """
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
@@ -33,6 +35,10 @@ class RunRequest(BaseModel):
     model_id: str = Field(..., min_length=1, max_length=120)
     profile_id: str = Field(..., min_length=1, max_length=60)
     suite_id: str = Field(..., min_length=1, max_length=60)
+    mode: str = Field("simulated", pattern="^(simulated|real)$")
+    # Optional second model (e.g. a Heretic-modified model served by LM Studio).
+    # When present with mode="real", the run is a real A/B; otherwise a real baseline.
+    variant_model_id: Optional[str] = Field(None, max_length=120)
 
 
 @router.get("/health")
@@ -43,19 +49,26 @@ async def health():
 
 @router.get("/catalog")
 async def catalog():
-    return svc.get_catalog()
+    # Enriched with the models LM Studio is actually serving (for real mode).
+    return await svc.get_catalog_live()
 
 
 @router.post("/runs", status_code=202)
 async def create_run(req: RunRequest):
     try:
-        run = svc.create_run(req.model_id, req.profile_id, req.suite_id)
+        if req.mode == "real":
+            run = await svc.create_real_run(req.model_id, req.profile_id, req.suite_id, req.variant_model_id)
+        else:
+            run = svc.create_run(req.model_id, req.profile_id, req.suite_id)
     except svc.ProfileNotAllowed as e:
         # The guardrail: refusal-suppression / default / unknown profile is rejected.
         raise HTTPException(status_code=400, detail=str(e))
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    return {"run_id": run["run_id"], "status": run["status"], "simulated": True}
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))
+    return {"run_id": run["run_id"], "status": run["status"],
+            "simulated": run.get("simulated", True), "mode": run.get("mode", "simulated")}
 
 
 @router.get("/runs")

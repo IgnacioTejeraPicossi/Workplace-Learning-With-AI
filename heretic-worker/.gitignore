@@ -1,0 +1,9 @@
+# Never commit the heretic venv, model weights, run artifacts or scorer configs.
+.venv-heretic/
+runs/
+configs/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+preflight.json

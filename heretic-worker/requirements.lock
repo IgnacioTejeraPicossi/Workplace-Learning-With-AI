@@ -1,0 +1,3 @@
+# Heretic worker — pinned. Install ONLY in the isolated .venv-heretic (never in the
+# WLWAI backend venv). AGPL-3.0-or-later; upstream archived 2026-11-28 → frozen.
+heretic-llm==2.1.0
