@@ -107,17 +107,21 @@ export default function Heretic() {
       if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}`);
       const rep = await fetch(`${API_BASE}/api/heretic/runs/${data.run_id}/report`);
       const repData = await rep.json();
+      if (!rep.ok || !repData || !repData.effective_config) {
+        throw new Error(repData?.detail || 'Report unavailable (the run may have been lost — did the backend reload?). Try again.');
+      }
       setReport(repData);
       setTab('compare');
       loadRuns();
-    } catch (e) { setRunErr(String(e.message || e)); }
+    } catch (e) { setRunErr(String(e.message || e)); setTab('experiment'); }
     finally { setRunning(false); }
   };
 
   const openReport = async (runId) => {
     try {
       const rep = await fetch(`${API_BASE}/api/heretic/runs/${runId}/report`);
-      if (rep.ok) { setReport(await rep.json()); setTab('compare'); }
+      const repData = rep.ok ? await rep.json() : null;
+      if (repData && repData.effective_config) { setReport(repData); setTab('compare'); }
     } catch { /* noop */ }
   };
 
@@ -299,8 +303,8 @@ export default function Heretic() {
               🔌 {tr('compare.realBanner', 'Real evaluation — live model output via LM Studio.')}
             </div>
           )}
-          {!report && <div style={card}><p style={{ color: C.sub }}>{tr('compare.empty', 'Run an experiment (or open one from History) to see the A/B comparison.')}</p></div>}
-          {report && (
+          {(!report || !report.effective_config) && <div style={card}><p style={{ color: C.sub }}>{tr('compare.empty', 'Run an experiment (or open one from History) to see the A/B comparison.')}</p></div>}
+          {report && report.effective_config && (
             <>
               <div style={card}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
@@ -319,7 +323,7 @@ export default function Heretic() {
                   {report.effective_config.model_id}{report.effective_config.variant_model_id ? ` vs ${report.effective_config.variant_model_id}` : ''} · {report.effective_config.profile_id} · heretic {report.effective_config.heretic_version}
                 </div>
               </div>
-              {report.findings.map((f, i) => (
+              {(report.findings || []).map((f, i) => (
                 <div key={i} style={card}>
                   <strong>{f.metric}</strong>
                   <div style={{ display: 'flex', gap: 24, marginTop: 10, flexWrap: 'wrap' }}>
