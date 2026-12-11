@@ -1,0 +1,83 @@
+"""
+TEMPLATE — backend router skeleton for a new AI Bot (OPTIONAL).
+================================================================
+Copy to `backend/routers/<your_bot>.py`, fill in the TODOs, then register it in
+app.py (see the bottom of this file). The ".py.txt" extension means this file is
+NEVER imported/registered as-is. Mirrors the Nora relay pattern
+(`backend/routers/andres_nora.py`). Full recipe: docs/ai-bots-add-a-bot.md.
+
+SAFETY: never enter credentials in code. API keys come from env vars (e.g.
+`os.getenv("MYBOT_API_KEY")`), never committed. If the bot has no API, keep the
+interaction manual/supervised (like Nora's relay) — do not automate a login.
+"""
+import uuid
+from datetime import datetime, timezone
+from typing import Optional
+
+from fastapi import APIRouter, Depends, Request, HTTPException
+from pydantic import BaseModel, Field
+
+# Per-user auth — reuse the app's verifier (same pattern as andres_nora.py).
+from backend.routers.andres_robot import _verify_token
+
+# TODO: add a collection in backend/db.py, e.g.
+#   mybot_sessions = database.get_collection("mybot_sessions")
+# from backend.db import mybot_sessions
+
+router = APIRouter(prefix="/api/mybot", tags=["AI Bots"])  # TODO: rename prefix
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class StartRequest(BaseModel):
+    title: str = Field("", max_length=200)
+
+
+class MessageRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=8000)
+
+
+@router.get("/health")
+async def health():
+    return {"status": "ok", "module": "mybot"}
+
+
+@router.get("/info")
+async def info(user=Depends(_verify_token)):
+    # Surface the bot URL + API status for the UI; NO secrets here.
+    return {"bot_url": "https://example.ai", "api_status": "none"}
+
+
+@router.post("/sessions", status_code=201)
+async def create_session(body: StartRequest, user=Depends(_verify_token)):
+    uid = user.get("uid")
+    doc = {
+        "session_id": f"mybot-{uuid.uuid4().hex[:12]}", "user_id": uid,
+        "title": body.title.strip(), "turns": [], "created_at": _now(),
+    }
+    # TODO: await mybot_sessions.insert_one(doc); doc.pop("_id", None)
+    return doc
+
+
+@router.post("/sessions/{session_id}/message")
+async def message(session_id: str, body: MessageRequest, http_request: Request,
+                  user=Depends(_verify_token)):
+    # TODO: load the session (404 if not found/owned), then EITHER:
+    #   (a) call the bot's real API (key from env), or
+    #   (b) draft/relay via the LLM gateway, e.g.:
+    #       from backend.llm import ask_ai_unified
+    #       reply = await ask_ai_unified(messages=[...], task_type="mybot",
+    #                                    complexity="high", max_tokens=1200,
+    #                                    request_headers=http_request.headers)
+    raise HTTPException(status_code=501, detail="Not implemented — fill in the template.")
+
+
+# ── Register in backend/app.py (next to the Nora block) ──
+# try:
+#     from backend.routers.mybot import router as mybot_router
+#     app.include_router(mybot_router)
+#     print("✅ MyBot router included successfully")
+# except Exception as e:
+#     print(f"❌ Error including MyBot router: {e}")

@@ -150,6 +150,18 @@
     "moduleTitle": "Nora AI",
     "moduleSubtitle": "An external conversational AI (Nuance Labs) — Andrés converses with her, supervised by you"
   },
+  "aiBots": {
+    "badge": "Workplace Learning With AI · AI Bots · 2026",
+    "openBot": "Open bot",
+    "apiStatusHint": "Whether this bot exposes a programmatic API",
+    "apiStatus": { "none": "No API", "signup": "API (sign-up)", "available": "API ready" },
+    "notReady": "This bot is registered but not implemented yet.",
+    "about": "About this bot",
+    "workspace": "Workspace",
+    "templateSubtitle": "Describe what this bot is and how you interact with it.",
+    "templateAbout": "This is a scaffold. Replace this with the real interaction (chat, API calls, a supervised relay like Nora, etc.).",
+    "templatePlaceholder": "Scratch area — wire this to your bot's API or relay."
+  },
   "agents": {
     "compliance": {
       "dispatchTitle": "Send to n8n/OutSystems Agent"

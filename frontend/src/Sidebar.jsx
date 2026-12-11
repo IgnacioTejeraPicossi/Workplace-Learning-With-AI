@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useTheme } from "./ThemeContext";
 import { useTranslation } from 'react-i18next';
+import { AI_BOTS } from "./ai-bots/botsRegistry";
 
 // Simple icon component using Unicode symbols
 const Icon = ({ name, size = 20 }) => {
@@ -162,9 +163,10 @@ const getNavItems = (t) => [
   // connects to, converses with, and builds tests/apps against their APIs. First
   // bot = Nora AI (Nuance Labs), spun out of the Andrés the Robot "Nora" tab.
   // Placed right below Andrés the Robot per the project owner's request.
-  { key: "ai-bots", label: t('sidebar.aiBots'), icon: "bots", group: "learning", isExpandable: true, subItems: [
-    { key: "nora-ai", label: t('sidebar.noraAi'), icon: "handshake" }
-  ]},
+  // Sub-items are DATA-DRIVEN from the AI Bots registry — add a bot there and it
+  // appears here automatically (see frontend/src/ai-bots/botsRegistry.js).
+  { key: "ai-bots", label: t('sidebar.aiBots'), icon: "bots", group: "learning", isExpandable: true,
+    subItems: AI_BOTS.map((b) => ({ key: b.key, label: t(b.labelKey), icon: b.icon })) },
 
   // Language Agents (2026-07): dedicated group for CJK+ language learning
   // agents, spun out of Future Item Agents when the trio (Japanese Sensei,

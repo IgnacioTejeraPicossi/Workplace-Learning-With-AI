@@ -421,6 +421,18 @@
     "moduleTitle": "Nora AI",
     "moduleSubtitle": "En ekstern samtale-AI (Nuance Labs) — Andrés snakker med henne, overvåket av deg"
   },
+  "aiBots": {
+    "badge": "Workplace Learning With AI · AI Bots · 2026",
+    "openBot": "Åpne bot",
+    "apiStatusHint": "Om denne boten tilbyr et programmatisk API",
+    "apiStatus": { "none": "Uten API", "signup": "API (registrering)", "available": "API klart" },
+    "notReady": "Denne boten er registrert, men ennå ikke implementert.",
+    "about": "Om denne boten",
+    "workspace": "Arbeidsområde",
+    "templateSubtitle": "Beskriv hva denne boten er og hvordan du samhandler med den.",
+    "templateAbout": "Dette er et skjelett. Erstatt det med den ekte samhandlingen (chat, API-kall, et overvåket relé som Nora osv.).",
+    "templatePlaceholder": "Kladdeområde — koble det til botens API eller relé."
+  },
   "agents": {
     "compliance": {
       "title": "AI‑etterlevelsesagent",

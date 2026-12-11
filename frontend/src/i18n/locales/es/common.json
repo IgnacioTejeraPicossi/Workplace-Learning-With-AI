@@ -150,6 +150,18 @@
     "moduleTitle": "Nora AI",
     "moduleSubtitle": "Una IA conversacional externa (Nuance Labs) — Andrés conversa con ella, supervisado por ti"
   },
+  "aiBots": {
+    "badge": "Workplace Learning With AI · AI Bots · 2026",
+    "openBot": "Abrir bot",
+    "apiStatusHint": "Si este bot expone una API programática",
+    "apiStatus": { "none": "Sin API", "signup": "API (registro)", "available": "API lista" },
+    "notReady": "Este bot está registrado pero aún no implementado.",
+    "about": "Sobre este bot",
+    "workspace": "Espacio de trabajo",
+    "templateSubtitle": "Describe qué es este bot y cómo interactúas con él.",
+    "templateAbout": "Esto es un esqueleto. Sustitúyelo por la interacción real (chat, llamadas a la API, un relé supervisado como Nora, etc.).",
+    "templatePlaceholder": "Área de pruebas — conéctala a la API o al relé de tu bot."
+  },
   "actions": {
     "refreshData": "Actualizar datos",
     "signOut": "Cerrar sesión",

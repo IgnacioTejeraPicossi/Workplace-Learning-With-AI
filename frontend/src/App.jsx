@@ -73,7 +73,8 @@ import SpanishTeacher from "./components/SpanishTeacher/SpanishTeacher";
 import SelfSimRealityAgent from "./SelfSimRealityAgent";
 import SelfCorrectingLoop from "./SelfCorrectingLoop";
 import AndresRobot from "./AndresRobot";
-import NoraBot from "./NoraBot";
+import AiBotsRouter from "./ai-bots/AiBotsRouter";
+import { BOT_KEYS } from "./ai-bots/botsRegistry";
 // Web Lab module (1.16.0) — separate from RC QA Agent; hosts local website clones
 import ItemNoWeb from "./web-lab/ItemNoWeb";
 import RedcrossNoWeb from "./web-lab/RedcrossNoWeb";
@@ -586,7 +587,7 @@ function AppContent() {
             {!activeModule && section === "self-sim-reality-agent" && <SelfSimRealityAgent />}
             {!activeModule && section === "self-correcting-loop" && <SelfCorrectingLoop />}
             {!activeModule && section === "andres-robot" && <AndresRobot />}
-            {!activeModule && section === "nora-ai" && <NoraBot />}
+            {!activeModule && BOT_KEYS.includes(section) && <AiBotsRouter botKey={section} />}
             {!activeModule && section === "japanese-sensei" && <JapaneseSensei />}
             {!activeModule && section === "chinese-teacher" && <ChineseTeacher />}
             {!activeModule && section === "korean-teacher" && <KoreanTeacher />}
