@@ -9,9 +9,19 @@ three agreements in full. Not legal advice — a working summary for the project
 content**. Rationale: the terms are acceptable for a throwaway sandbox but **not** for
 real user data (see "Training licence" below).
 
+> **Scope update (2026-12-11):** the owner decided to **enable the camera** in the Live
+> avatar demo so Nora can also *see* them — to preserve the full four-way exchange that is
+> the point of the experiment. This is an **informed** choice: the UI shows a camera toggle
+> (default on) with an explicit warning that the face is sent to Nuance and, per §6.2(b),
+> may be used to train their models. So the "no personal biometric data" guardrail below is
+> **knowingly relaxed for the owner's own face in this experiment** (still their own, never
+> third parties', and still no other real user data). The camera remains toggleable off
+> (voice-only) at any time.
+
 Guardrails we commit to:
-- **No real user data, and no personal biometric data** (your own or others' real
-  face/voice) that you care about — the training licence is perpetual and irrevocable.
+- **No real user data; biometric data limited to the owner's own face/voice, by their
+  informed choice** (camera toggle + warning) — the training licence is perpetual and
+  irrevocable, so never others' faces/voices and never anyone who hasn't opted in.
 - **No sensitive data** (government IDs, medical, financial) per the AUP.
 - **API key only via the `NORA_API_KEY` environment variable — never committed to git**,
   never pasted into chat.

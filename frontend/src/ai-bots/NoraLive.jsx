@@ -35,6 +35,7 @@ export default function NoraLive() {
   const [error, setError] = useState("");
   const [endedReason, setEndedReason] = useState("");
   const [toolStatus, setToolStatus] = useState(""); // e.g. "🔎 searching the web…"
+  const [cameraOn, setCameraOn] = useState(true); // owner wants the full 4-way exchange
 
   const videoRef = useRef(null);
   const audioRef = useRef(null);
@@ -55,8 +56,8 @@ export default function NoraLive() {
   const buildSettings = () => ({
     personality: { system_prompt: prompt.trim() || DEFAULT_PROMPT },
     interface_setup: {
-      // Privacy: don't use/record the user's camera — voice-only input.
-      video: { input: { camera: false } },
+      // Camera is the user's choice (default on): when off, Nora never uses/records it.
+      video: { input: { camera: cameraOn } },
       // Let the persona end the call and stay quiet when the user is thinking.
       runtime_tools: { end_call: true, stay_quiet: true },
       // Give Nora a tool: live web search (runs through WLWAI's /api/web-search-ai).
@@ -98,10 +99,9 @@ export default function NoraLive() {
         throw new Error("SDK did not expose createNuanceConversation");
       }
       const conversation = createNuanceConversation({
-        // Privacy: never open the user's local camera at all. Combined with
-        // interface_setup.video.input.camera=false (persona never uses it), the
-        // camera is never asked for, never turned on, never sent/recorded.
-        mediaDevices: { cameraEnabled: false },
+        // User's choice: when cameraOn is false the SDK never opens the local
+        // camera (no prompt, light stays off); when true, Nora sees the user.
+        mediaDevices: { cameraEnabled: cameraOn },
         token: async () => {
           const r = await getNoraSessionToken(buildSettings());
           if (!r || !r.token) throw new Error("No session token from server");
@@ -196,7 +196,7 @@ export default function NoraLive() {
       <div style={{ ...card, borderLeft: `4px solid ${colors.primary}` }}>
         <strong style={{ color: colors.text }}>🎭 {tr("title", "Live avatar (beta)")}</strong>
         <p style={{ fontSize: 12.5, color: colors.textSecondary, margin: "6px 0 0", lineHeight: 1.55 }}>
-          ⚠️ {tr("testBanner", "Demo with TEST content only — no real user data. The camera is OFF (voice only); your face is never sent or recorded.")}
+          ⚠️ {tr("testBanner", "Demo with TEST content only — no real user data (camera is your choice below).")}
           {" "}{tr("creditWarn", "Each conversation spends credits while it runs (plan: ~10 credits, 1 at a time) — keep demos short and hang up when done.")}
         </p>
       </div>
@@ -213,6 +213,19 @@ export default function NoraLive() {
           disabled={live}
           style={{ padding: "10px 12px", borderRadius: 8, border: `1px solid ${colors.border}`, background: colors.background, color: colors.text, fontSize: 13, resize: "vertical" }}
         />
+        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: colors.text, cursor: live ? "default" : "pointer" }}>
+          <input type="checkbox" checked={cameraOn} disabled={live} onChange={(e) => setCameraOn(e.target.checked)} />
+          📷 {tr("cameraLabel", "Let Nora see me (turn on my camera)")}
+        </label>
+        {cameraOn ? (
+          <span style={{ fontSize: 11.5, color: "#b45309", lineHeight: 1.5 }}>
+            ⚠️ {tr("cameraWarn", "Your face is sent to Nuance and, per their terms, may be used to train their models. Enable only if you accept that.")}
+          </span>
+        ) : (
+          <span style={{ fontSize: 11.5, color: colors.textSecondary, lineHeight: 1.5 }}>
+            {tr("cameraOffNote", "Camera off: your face is never opened, sent or recorded (voice only).")}
+          </span>
+        )}
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           {status !== "live" && status !== "connecting" ? (
             <button onClick={start} disabled={configured === null}
@@ -232,7 +245,7 @@ export default function NoraLive() {
           </span>
         </div>
         <span style={{ fontSize: 11.5, color: colors.textSecondary }}>
-          {tr("micNote", "Your browser will ask for microphone access. Nora is English-only.")}
+          {tr("micNote", "Your browser will ask for microphone (and camera, if enabled) access. Nora is English-only.")}
         </span>
         <span style={{ fontSize: 11.5, color: colors.textSecondary }}>
           🔎 {tr("toolsNote", "Nora can search the live web when you ask about current events or facts.")}
