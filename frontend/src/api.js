@@ -237,6 +237,10 @@ export async function getNoraLiveConfig() {
 export async function getNoraSessionToken(settings = {}) {
   return apiCall("/api/nora/session-token", "POST", { settings });
 }
+// Nora Live tool: fresh web search (reuses the shared /api/web-search-ai).
+export async function noraWebSearch(query, limit = 5) {
+  return apiCall("/api/web-search-ai", "POST", { topic: query, limit });
+}
 export async function getAndresTimeline(days = 14) {
   return apiCall(`/api/andres/development/timeline?days=${days}`, "GET");
 }

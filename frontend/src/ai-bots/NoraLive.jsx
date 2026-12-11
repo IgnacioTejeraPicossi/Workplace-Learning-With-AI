@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../ThemeContext";
-import { getNoraLiveConfig, getNoraSessionToken } from "../api";
+import { getNoraLiveConfig, getNoraSessionToken, noraWebSearch } from "../api";
 
 /**
  * NoraLive — real-time avatar (Nuance Live) demo mode for the Nora bot.
@@ -34,6 +34,7 @@ export default function NoraLive() {
   const [transcript, setTranscript] = useState("");
   const [error, setError] = useState("");
   const [endedReason, setEndedReason] = useState("");
+  const [toolStatus, setToolStatus] = useState(""); // e.g. "🔎 searching the web…"
 
   const videoRef = useRef(null);
   const audioRef = useRef(null);
@@ -58,11 +59,34 @@ export default function NoraLive() {
       video: { input: { camera: false } },
       // Let the persona end the call and stay quiet when the user is thinking.
       runtime_tools: { end_call: true, stay_quiet: true },
+      // Give Nora a tool: live web search (runs through WLWAI's /api/web-search-ai).
+      delegation: {
+        type: "responses",
+        responses: {
+          instructions:
+            "When the user asks about current events, news, recent facts, prices, or anything that needs fresh information from the internet, call web_search with a concise query. Say you're looking it up, then answer in one or two short sentences based on what comes back.",
+          tools: [
+            {
+              type: "function",
+              name: "web_search",
+              description:
+                "Searches the live web and returns a short, cited answer. Use for news, current events, recent facts, prices, or anything you are unsure about.",
+              parameters: {
+                type: "object",
+                properties: {
+                  query: { type: "string", description: "A concise web search query." },
+                },
+                required: ["query"],
+              },
+            },
+          ],
+        },
+      },
     },
   });
 
   const start = async () => {
-    setError(""); setTranscript(""); setEndedReason(""); setStatus("connecting");
+    setError(""); setTranscript(""); setEndedReason(""); setToolStatus(""); setStatus("connecting");
     try {
       // Load the SDK at runtime from the CDN. Hiding the import inside a Function
       // keeps webpack/CRA from trying to bundle or resolve the URL at build time;
@@ -112,6 +136,31 @@ export default function NoraLive() {
       conversation.onInterfaceEvent((event) => {
         if (event.type === "session.output_transcript.delta") {
           setTranscript((prev) => prev + String(event.delta || ""));
+        }
+      });
+
+      // Tools: run Nora's tool calls (web search → WLWAI's /api/web-search-ai).
+      conversation.onToolCall(async (call) => {
+        try {
+          if (call.name === "web_search") {
+            const q = String((call.arguments && call.arguments.query) || "").trim();
+            setToolStatus(`🔎 ${tr("searching", "Searching the web")}: "${q}"…`);
+            const data = await noraWebSearch(q, 5);
+            setToolStatus("");
+            await conversation.sendToolResult(call.callId, {
+              answer: data.answer,
+              sources: (data.citations || []).slice(0, 5),
+            });
+            return;
+          }
+          await conversation.sendToolResult(call.callId, {
+            error: { message: `Unknown tool ${call.name}` },
+          });
+        } catch (e) {
+          setToolStatus("");
+          await conversation.sendToolResult(call.callId, {
+            error: { message: `${call.name} failed` },
+          });
         }
       });
 
@@ -185,6 +234,9 @@ export default function NoraLive() {
         <span style={{ fontSize: 11.5, color: colors.textSecondary }}>
           {tr("micNote", "Your browser will ask for microphone access. Nora is English-only.")}
         </span>
+        <span style={{ fontSize: 11.5, color: colors.textSecondary }}>
+          🔎 {tr("toolsNote", "Nora can search the live web when you ask about current events or facts.")}
+        </span>
       </div>
 
       {/* Avatar video + voice */}
@@ -192,6 +244,9 @@ export default function NoraLive() {
         <video ref={videoRef} autoPlay playsInline muted
           style={{ width: "100%", maxWidth: 480, borderRadius: 12, background: "#000", aspectRatio: "4 / 5" }} />
         <audio ref={audioRef} autoPlay />
+        {toolStatus && (
+          <div style={{ fontSize: 12.5, color: colors.primary, fontWeight: 600 }}>{toolStatus}</div>
+        )}
         {transcript && (
           <div style={{ width: "100%", maxWidth: 560, background: colors.background, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "10px 12px", fontSize: 13, color: colors.text, whiteSpace: "pre-wrap", lineHeight: 1.5 }}>
             <strong style={{ fontSize: 12, color: colors.textSecondary }}>{tr("transcript", "Transcript")}</strong>

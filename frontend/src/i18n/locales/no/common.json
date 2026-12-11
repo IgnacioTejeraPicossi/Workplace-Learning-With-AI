@@ -432,6 +432,8 @@
       "statusLive": "Live",
       "statusEnded": "Samtale avsluttet",
       "micNote": "Nettleseren vil be om mikrofontilgang. Nora er kun på engelsk.",
+      "toolsNote": "Nora kan søke på nettet i sanntid når du spør om aktuelle hendelser eller fakta.",
+      "searching": "Søker på nettet",
       "transcript": "Transkripsjon",
       "error": "Feil",
       "notConfiguredTitle": "Live-modus ikke konfigurert",

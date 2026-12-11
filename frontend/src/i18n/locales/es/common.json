@@ -161,6 +161,8 @@
       "statusLive": "En vivo",
       "statusEnded": "Conversación terminada",
       "micNote": "El navegador pedirá acceso al micrófono. Nora es solo en inglés.",
+      "toolsNote": "Nora puede buscar en la web en vivo cuando le preguntes por actualidad o datos.",
+      "searching": "Buscando en la web",
       "transcript": "Transcripción",
       "error": "Error",
       "notConfiguredTitle": "Modo Live no configurado",
