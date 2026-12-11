@@ -18,13 +18,16 @@ SCOPE / SAFETY (see docs/nora-api-due-diligence.md):
     so the app still boots and tests run offline.
 """
 import os
-from typing import Any, Dict
+import uuid
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from backend.routers.andres_robot import _verify_token
+from backend.db import nora_live_sessions
 
 router = APIRouter(prefix="/api/nora", tags=["AI Bots"])
 
@@ -93,13 +96,82 @@ async def session_token(body: SessionTokenRequest, user=Depends(_verify_token)):
     except httpx.HTTPError as e:
         raise HTTPException(status_code=502, detail=f"Could not reach Nuance: {e}")
     if resp.status_code >= 400:
-        # Surface status but not the key; 401 => key wrong/revoked.
-        raise HTTPException(status_code=502,
-                            detail=f"Nuance answered {resp.status_code}")
+        # Surface Nuance's status + error code (never the key) so the UI can tell
+        # the user what went wrong (out of credits, concurrency, etc.).
+        code = ""
+        try:
+            body = resp.json() or {}
+            code = body.get("code") or (body.get("error") or {}).get("code") or ""
+        except Exception:
+            code = ""
+        # Pass through the statuses the UI distinguishes; collapse the rest to 502.
+        passthrough = resp.status_code if resp.status_code in (401, 402, 403, 409, 429) else 502
+        raise HTTPException(status_code=passthrough,
+                            detail=f"nuance:{resp.status_code}:{code}")
     token = (resp.json() or {}).get("token")
     if not token:
         raise HTTPException(status_code=502, detail="Nuance returned no token")
     return {"token": token}
+
+
+# ─────────────────────────── Practice log (transcripts) ──────────────────────
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class TranscriptIn(BaseModel):
+    prompt: str = ""
+    transcript: str = ""
+    tools_used: List[str] = Field(default_factory=list)
+    camera: bool = False
+    started_at: Optional[str] = None
+    ended_at: Optional[str] = None
+    reason: str = ""
+
+
+@router.post("/transcripts")
+async def save_transcript(body: TranscriptIn, user=Depends(_verify_token)):
+    """Save one Live-avatar conversation to the user's practice log (no credits)."""
+    uid = str((user or {}).get("uid") or "wlwai-user")
+    text = (body.transcript or "").strip()
+    if not text:
+        raise HTTPException(status_code=422, detail="Empty transcript")
+    doc = {
+        "id": f"nlive-{uuid.uuid4().hex[:12]}",
+        "user_id": uid,
+        "prompt": (body.prompt or "")[:4000],
+        "transcript": text[:40000],
+        "tools_used": [str(t)[:40] for t in (body.tools_used or [])][:20],
+        "camera": bool(body.camera),
+        "started_at": body.started_at,
+        "ended_at": body.ended_at or _now_iso(),
+        "reason": (body.reason or "")[:120],
+        "created_at": _now_iso(),
+    }
+    await nora_live_sessions.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@router.get("/transcripts")
+async def list_transcripts(user=Depends(_verify_token)):
+    """The user's saved Live conversations, newest first (practice log)."""
+    uid = str((user or {}).get("uid") or "wlwai-user")
+    out = []
+    cursor = nora_live_sessions.find({"user_id": uid}).sort("created_at", -1).limit(50)
+    async for doc in cursor:
+        doc.pop("_id", None)
+        out.append(doc)
+    return {"sessions": out}
+
+
+@router.delete("/transcripts/{tid}")
+async def delete_transcript(tid: str, user=Depends(_verify_token)):
+    uid = str((user or {}).get("uid") or "wlwai-user")
+    res = await nora_live_sessions.delete_one({"id": tid, "user_id": uid})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Not found")
+    return {"ok": True}
 
 
 @router.get("/usage")

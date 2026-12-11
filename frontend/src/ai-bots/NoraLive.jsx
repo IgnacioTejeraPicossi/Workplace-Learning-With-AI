@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../ThemeContext";
-import { getNoraLiveConfig, getNoraSessionToken, noraWebSearch } from "../api";
+import {
+  getNoraLiveConfig, getNoraSessionToken, noraWebSearch, getNoraUsage,
+  saveNoraTranscript, listNoraTranscripts, deleteNoraTranscript,
+} from "../api";
 
 /**
  * NoraLive — real-time avatar (Nuance Live) demo mode for the Nora bot.
@@ -36,15 +39,52 @@ export default function NoraLive() {
   const [endedReason, setEndedReason] = useState("");
   const [toolStatus, setToolStatus] = useState(""); // e.g. "🔎 searching the web…"
   const [cameraOn, setCameraOn] = useState(true); // owner wants the full 4-way exchange
+  const [usage, setUsage] = useState(null); // credits/limits from /api/nora/usage
+  const [maxMinutes, setMaxMinutes] = useState(3); // auto-end cap (protects credits)
+  const [sessions, setSessions] = useState([]); // practice log (saved transcripts)
+  const [openLog, setOpenLog] = useState(null); // expanded log entry id
 
   const videoRef = useRef(null);
   const audioRef = useRef(null);
   const convRef = useRef(null);
+  const transcriptRef = useRef("");   // latest transcript (avoids stale closure on save)
+  const startedAtRef = useRef(null);  // ISO time the call started
+  const toolsUsedRef = useRef([]);    // tool names used this call
+  const savedRef = useRef(false);     // guard: save each conversation once
+
+  const refreshUsage = () => {
+    getNoraUsage().then((u) => setUsage(u)).catch(() => { /* non-fatal */ });
+  };
+  const refreshLog = () => {
+    listNoraTranscripts().then((r) => setSessions((r && r.sessions) || [])).catch(() => {});
+  };
+
+  // Save the just-finished conversation to the practice log (once, if non-empty).
+  const saveSession = (reason) => {
+    if (savedRef.current) return;
+    const text = (transcriptRef.current || "").trim();
+    if (!text) return;
+    savedRef.current = true;
+    saveNoraTranscript({
+      prompt: prompt.trim(),
+      transcript: text,
+      tools_used: toolsUsedRef.current,
+      camera: cameraOn,
+      started_at: startedAtRef.current,
+      ended_at: new Date().toISOString(),
+      reason: String(reason || ""),
+    }).then(refreshLog).catch(() => {});
+  };
 
   useEffect(() => {
     let alive = true;
     getNoraLiveConfig()
-      .then((c) => { if (alive) setConfigured(!!(c && c.configured)); })
+      .then((c) => {
+        if (!alive) return;
+        const ok = !!(c && c.configured);
+        setConfigured(ok);
+        if (ok) { refreshUsage(); refreshLog(); } // only when a key is set
+      })
       .catch(() => { if (alive) setConfigured(false); });
     return () => {
       alive = false;
@@ -52,6 +92,61 @@ export default function NoraLive() {
       try { convRef.current?.disconnect?.(); } catch { /* noop */ }
     };
   }, []);
+
+  // Human time (local) for when today's credits renew (Nuance gives ISO UTC).
+  const renewsLabel = () => {
+    const iso = usage && usage.credits && usage.credits.renews_at;
+    if (!iso) return "";
+    try {
+      return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } catch { return ""; }
+  };
+
+  // Turn an SDK/backend error into a short, human message (credits, mic, etc.).
+  const friendlyError = (e) => {
+    const name = (e && e.name) || "";
+    const code = (e && e.code) || "";
+    const msg = String((e && e.message) || e || "");
+    const hay = (msg + " " + code + " " + name).toLowerCase();
+    const has = (s) => hay.includes(s);
+    if (has("credits_spent") || has(":429:") || (has("429") && has("credit"))) {
+      const r = renewsLabel();
+      return tr("errCredits", "You've used up today's credits.") +
+        (r ? ` ${tr("errRenewsAt", "They renew at")} ${r} (00:00 UTC).` : "");
+    }
+    if (name === "ActiveSessionError" || has("concurrency") || has(":409:")) {
+      return tr("errConcurrency", "Another conversation is still active. End it (or wait a few seconds) and try again.");
+    }
+    if (has("start_limit")) return tr("errStartLimit", "Too many starts this hour. Wait a little and try again.");
+    if (has("capacity")) return tr("errCapacity", "Nuance is busy right now. Try again in a moment.");
+    if (name === "MediaAccessError" || has("notallowed") || has("microphone") || has("camera") || has("getusermedia") || has("permission")) {
+      return tr("errMedia", "Couldn't access your microphone or camera. Check the browser's site permissions and try again.");
+    }
+    if (name === "WebRTCUnavailableError" || has("webrtc")) return tr("errWebrtc", "This browser has WebRTC turned off. Enable it or use another browser.");
+    if (name === "JoinTimeoutError" || has("jointimeout") || has("timeout")) return tr("errJoin", "Couldn't connect — a VPN or privacy extension may be blocking the call. Try turning it off.");
+    if (name === "PolicyCurfewError" || has("curfew")) return tr("errCurfew", "New conversations are paused for now due to policy. Try again later.");
+    if (name === "LegalRequiredError" || has("legal")) return tr("errLegal", "The Nuance account hasn't accepted the required agreements.");
+    if (name === "MaintenanceError" || has("maintenance")) return tr("errMaintenance", "Nuance is under maintenance. Try again later.");
+    if (has("503") || has("not configured") || has("nora_api_key")) {
+      return tr("notConfigured", "The server has no NORA_API_KEY.");
+    }
+    return `${tr("errGeneric", "Something went wrong")}: ${msg}`;
+  };
+
+  const outOfCredits = !!(usage && usage.available_credits === 0);
+
+  const fmtDate = (iso) => {
+    try { return new Date(iso).toLocaleString([], { dateStyle: "short", timeStyle: "short" }); }
+    catch { return iso || ""; }
+  };
+  const fmtDuration = (a, b) => {
+    if (!a || !b) return "";
+    try {
+      const s = Math.max(0, Math.round((new Date(b) - new Date(a)) / 1000));
+      const m = Math.floor(s / 60);
+      return m ? `${m}m ${s % 60}s` : `${s}s`;
+    } catch { return ""; }
+  };
 
   const buildSettings = () => ({
     personality: { system_prompt: prompt.trim() || DEFAULT_PROMPT },
@@ -88,6 +183,8 @@ export default function NoraLive() {
 
   const start = async () => {
     setError(""); setTranscript(""); setEndedReason(""); setToolStatus(""); setStatus("connecting");
+    transcriptRef.current = ""; toolsUsedRef.current = []; savedRef.current = false;
+    startedAtRef.current = new Date().toISOString();
     try {
       // Load the SDK at runtime from the CDN. Hiding the import inside a Function
       // keeps webpack/CRA from trying to bundle or resolve the URL at build time;
@@ -102,6 +199,8 @@ export default function NoraLive() {
         // User's choice: when cameraOn is false the SDK never opens the local
         // camera (no prompt, light stays off); when true, Nora sees the user.
         mediaDevices: { cameraEnabled: cameraOn },
+        // Auto-end cap so a forgotten call can't drain the day's credits.
+        maxSessionSeconds: Math.max(60, maxMinutes * 60),
         token: async () => {
           const r = await getNoraSessionToken(buildSettings());
           if (!r || !r.token) throw new Error("No session token from server");
@@ -130,12 +229,16 @@ export default function NoraLive() {
         if (event.type === "session-ended") {
           setStatus("ended");
           setEndedReason(String(event.reason || ""));
+          saveSession(event.reason); // keep it in the practice log
+          refreshUsage(); // credits were just spent — update the panel
         }
       });
 
       conversation.onInterfaceEvent((event) => {
         if (event.type === "session.output_transcript.delta") {
-          setTranscript((prev) => prev + String(event.delta || ""));
+          const d = String(event.delta || "");
+          transcriptRef.current += d;
+          setTranscript((prev) => prev + d);
         }
       });
 
@@ -144,6 +247,7 @@ export default function NoraLive() {
         try {
           if (call.name === "web_search") {
             const q = String((call.arguments && call.arguments.query) || "").trim();
+            if (!toolsUsedRef.current.includes("web_search")) toolsUsedRef.current.push("web_search");
             setToolStatus(`🔎 ${tr("searching", "Searching the web")}: "${q}"…`);
             const data = await noraWebSearch(q, 5);
             setToolStatus("");
@@ -166,14 +270,23 @@ export default function NoraLive() {
 
       await conversation.connect();
     } catch (e) {
-      setError(String(e && e.message ? e.message : e));
+      setError(friendlyError(e));
       setStatus("idle");
+      refreshUsage(); // e.g. a credits error — refresh what's left
     }
   };
 
   const hangUp = async () => {
     try { await convRef.current?.disconnect?.(); } catch { /* noop */ }
     setStatus("ended");
+    saveSession("hangup");
+    refreshUsage();
+  };
+
+  const removeSession = (id) => {
+    deleteNoraTranscript(id)
+      .then(() => setSessions((s) => s.filter((x) => x.id !== id)))
+      .catch(() => {});
   };
 
   const card = { background: colors.cardBackground, border: `1px solid ${colors.border}`, borderRadius: 12, padding: 16 };
@@ -199,6 +312,24 @@ export default function NoraLive() {
           ⚠️ {tr("testBanner", "Demo with TEST content only — no real user data (camera is your choice below).")}
           {" "}{tr("creditWarn", "Each conversation spends credits while it runs (plan: ~10 credits, 1 at a time) — keep demos short and hang up when done.")}
         </p>
+        {usage && usage.credits && (
+          <div style={{ marginTop: 10, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", fontSize: 12.5 }}>
+            <span style={{ fontWeight: 700, color: outOfCredits ? "#dc2626" : colors.text }}>
+              💳 {tr("creditsLabel", "Credits")}: {usage.credits.remaining}/{usage.limits ? usage.limits.daily_credits : "?"}
+            </span>
+            {renewsLabel() && (
+              <span style={{ color: colors.textSecondary }}>· {tr("renewsLabel", "renews")} {renewsLabel()}</span>
+            )}
+            {usage.credit_balance > 0 && (
+              <span style={{ color: colors.textSecondary }}>· {tr("balanceLabel", "bought")}: {usage.credit_balance}</span>
+            )}
+            {usage.limits && usage.active_sessions != null && (
+              <span style={{ color: colors.textSecondary }}>· {tr("activeLabel", "active")}: {usage.active_sessions}/{usage.limits.concurrent_sessions}</span>
+            )}
+            <button onClick={refreshUsage} title={tr("refresh", "Refresh")}
+              style={{ background: "transparent", border: `1px solid ${colors.border}`, borderRadius: 6, color: colors.textSecondary, cursor: "pointer", fontSize: 11, padding: "2px 7px" }}>↻</button>
+          </div>
+        )}
       </div>
 
       {/* Persona prompt (editable test content) */}
@@ -226,10 +357,18 @@ export default function NoraLive() {
             {tr("cameraOffNote", "Camera off: your face is never opened, sent or recorded (voice only).")}
           </span>
         )}
+        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: colors.text, flexWrap: "wrap" }}>
+          ⏱️ {tr("maxLabel", "Auto-end after")}
+          <select value={maxMinutes} disabled={live} onChange={(e) => setMaxMinutes(Number(e.target.value))}
+            style={{ padding: "5px 8px", borderRadius: 6, border: `1px solid ${colors.border}`, background: colors.background, color: colors.text }}>
+            {[1, 2, 3, 5].map((m) => <option key={m} value={m}>{m} min</option>)}
+          </select>
+          <span style={{ fontSize: 11.5, color: colors.textSecondary }}>{tr("maxNote", "(protects your credits)")}</span>
+        </label>
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           {status !== "live" && status !== "connecting" ? (
-            <button onClick={start} disabled={configured === null}
-              style={{ background: colors.primary, color: "#fff", border: 0, borderRadius: 8, padding: "9px 18px", fontWeight: 700, cursor: "pointer" }}>
+            <button onClick={start} disabled={configured === null || outOfCredits}
+              style={{ background: outOfCredits ? colors.border : colors.primary, color: "#fff", border: 0, borderRadius: 8, padding: "9px 18px", fontWeight: 700, cursor: outOfCredits ? "not-allowed" : "pointer" }}>
               ▶ {tr("start", "Start conversation")}
             </button>
           ) : (
@@ -243,6 +382,11 @@ export default function NoraLive() {
             {status === "live" && ("🟢 " + tr("statusLive", "Live"))}
             {status === "ended" && ("⏹ " + tr("statusEnded", "Conversation ended") + (endedReason ? ` (${endedReason})` : ""))}
           </span>
+          {outOfCredits && (
+            <span style={{ fontSize: 12, color: "#dc2626", fontWeight: 600 }}>
+              {tr("outOfCredits", "No credits left today.")}{renewsLabel() ? ` ${tr("errRenewsAt", "They renew at")} ${renewsLabel()}.` : ""}
+            </span>
+          )}
         </div>
         <span style={{ fontSize: 11.5, color: colors.textSecondary }}>
           {tr("micNote", "Your browser will ask for microphone (and camera, if enabled) access. Nora is English-only.")}
@@ -270,7 +414,41 @@ export default function NoraLive() {
 
       {error && (
         <div style={{ ...card, borderLeft: "4px solid #dc2626", color: colors.text, fontSize: 13 }}>
-          ⚠️ {tr("error", "Error")}: {error}
+          ⚠️ {error}
+        </div>
+      )}
+
+      {/* Practice log — saved transcripts (no credits to review) */}
+      {sessions.length > 0 && (
+        <div style={{ ...card, display: "grid", gap: 10 }}>
+          <strong style={{ color: colors.text, fontSize: 14 }}>
+            📝 {tr("logTitle", "Practice log")}{" "}
+            <span style={{ fontWeight: 400, fontSize: 12, color: colors.textSecondary }}>({sessions.length})</span>
+          </strong>
+          <div style={{ display: "grid", gap: 8, maxHeight: 360, overflowY: "auto" }}>
+            {sessions.map((s) => {
+              const isOpen = openLog === s.id;
+              const dur = fmtDuration(s.started_at, s.ended_at);
+              return (
+                <div key={s.id} style={{ border: `1px solid ${colors.border}`, borderRadius: 8, padding: "8px 10px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <button onClick={() => setOpenLog(isOpen ? null : s.id)}
+                      style={{ background: "transparent", border: 0, color: colors.text, cursor: "pointer", fontWeight: 600, fontSize: 13, flex: 1, textAlign: "left" }}>
+                      {isOpen ? "▾" : "▸"} {fmtDate(s.created_at)}{dur ? ` · ${dur}` : ""}
+                      {s.camera ? " · 📷" : ""}{(s.tools_used || []).includes("web_search") ? " · 🔎" : ""}
+                    </button>
+                    <button onClick={() => removeSession(s.id)} title={tr("delete", "Delete")}
+                      style={{ background: "transparent", border: `1px solid ${colors.border}`, borderRadius: 6, color: colors.textSecondary, cursor: "pointer", fontSize: 11, padding: "2px 7px" }}>🗑</button>
+                  </div>
+                  {isOpen && (
+                    <div style={{ marginTop: 8, whiteSpace: "pre-wrap", fontSize: 12.5, color: colors.text, lineHeight: 1.5, background: colors.background, borderRadius: 6, padding: "8px 10px" }}>
+                      {s.transcript}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>

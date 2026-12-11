@@ -241,6 +241,20 @@ export async function getNoraSessionToken(settings = {}) {
 export async function noraWebSearch(query, limit = 5) {
   return apiCall("/api/web-search-ai", "POST", { topic: query, limit });
 }
+// Nora Live: current credits/limits (proxies Nuance GET /usage; no key leaked).
+export async function getNoraUsage() {
+  return apiCall("/api/nora/usage", "GET");
+}
+// Nora Live practice log (saved transcripts; no credits).
+export async function saveNoraTranscript(payload) {
+  return apiCall("/api/nora/transcripts", "POST", payload);
+}
+export async function listNoraTranscripts() {
+  return apiCall("/api/nora/transcripts", "GET");
+}
+export async function deleteNoraTranscript(id) {
+  return apiCall(`/api/nora/transcripts/${id}`, "DELETE");
+}
 export async function getAndresTimeline(days = 14) {
   return apiCall(`/api/andres/development/timeline?days=${days}`, "GET");
 }

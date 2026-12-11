@@ -64,6 +64,8 @@ andres_curriculum_modules = database.get_collection("andres_curriculum_modules")
 andres_memory_consolidations = database.get_collection("andres_memory_consolidations")
 # Supervised inter-AI dialogues (Andrés ↔ Nora, relayed & approved by the user)
 andres_nora_dialogues = database.get_collection("andres_nora_dialogues")
+# Nora Live (Nuance avatar) practice log — saved transcripts per user
+nora_live_sessions = database.get_collection("nora_live_sessions")
 
 # Document Analysis Collections
 document_analyses_collection = database.get_collection("document_analyses")

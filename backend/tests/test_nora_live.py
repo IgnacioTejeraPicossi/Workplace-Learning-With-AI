@@ -74,3 +74,67 @@ async def test_session_token_mints_with_key(monkeypatch):
     # Server-side end_user_id wins over anything the client sent.
     assert captured["json"]["end_user_id"] == "real-uid"
     assert captured["json"]["prompt"] == "demo"
+
+
+class _FakeCursor:
+    def __init__(self, docs):
+        self._docs = list(docs)
+    def sort(self, *a, **k):
+        return self
+    def limit(self, *a, **k):
+        return self
+    def __aiter__(self):
+        self._i = iter(self._docs)
+        return self
+    async def __anext__(self):
+        try:
+            return next(self._i)
+        except StopIteration:
+            raise StopAsyncIteration
+
+
+class _FakeColl:
+    def __init__(self):
+        self.docs = []
+    async def insert_one(self, doc):
+        self.docs.append(doc)
+        return type("R", (), {"inserted_id": "x"})()
+    def find(self, q):
+        return _FakeCursor([d for d in self.docs if d.get("user_id") == q.get("user_id")])
+    async def delete_one(self, q):
+        before = len(self.docs)
+        self.docs = [d for d in self.docs
+                     if not (d.get("id") == q.get("id") and d.get("user_id") == q.get("user_id"))]
+        return type("R", (), {"deleted_count": before - len(self.docs)})()
+
+
+@pytest.mark.asyncio
+async def test_practice_log_save_list_delete(monkeypatch):
+    mod = _load()
+    fake = _FakeColl()
+    monkeypatch.setattr(mod, "nora_live_sessions", fake)
+
+    # Empty transcript → 422.
+    with pytest.raises(Exception) as ei:
+        await mod.save_transcript(mod.TranscriptIn(transcript="   "), user={"uid": "u1"})
+    assert getattr(ei.value, "status_code", None) == 422
+
+    # Save one for u1.
+    out = await mod.save_transcript(
+        mod.TranscriptIn(transcript="Hello Nora", tools_used=["web_search"], camera=True),
+        user={"uid": "u1"},
+    )
+    assert out["id"].startswith("nlive-") and out["user_id"] == "u1" and "_id" not in out
+
+    # u1 sees it; u2 does not (per-user isolation).
+    r1 = await mod.list_transcripts(user={"uid": "u1"})
+    assert len(r1["sessions"]) == 1 and r1["sessions"][0]["transcript"] == "Hello Nora"
+    r2 = await mod.list_transcripts(user={"uid": "u2"})
+    assert r2["sessions"] == []
+
+    # Delete wrong id → 404; right id → ok.
+    with pytest.raises(Exception) as ei2:
+        await mod.delete_transcript("nope", user={"uid": "u1"})
+    assert getattr(ei2.value, "status_code", None) == 404
+    ok = await mod.delete_transcript(out["id"], user={"uid": "u1"})
+    assert ok["ok"] is True
