@@ -74,6 +74,10 @@ export default function NoraLive() {
         throw new Error("SDK did not expose createNuanceConversation");
       }
       const conversation = createNuanceConversation({
+        // Privacy: never open the user's local camera at all. Combined with
+        // interface_setup.video.input.camera=false (persona never uses it), the
+        // camera is never asked for, never turned on, never sent/recorded.
+        mediaDevices: { cameraEnabled: false },
         token: async () => {
           const r = await getNoraSessionToken(buildSettings());
           if (!r || !r.token) throw new Error("No session token from server");
