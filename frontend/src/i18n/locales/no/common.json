@@ -419,7 +419,21 @@
   "noraBot": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",
     "moduleTitle": "Nora AI",
-    "moduleSubtitle": "En ekstern samtale-AI (Nuance Labs) — Andrés snakker med henne, overvåket av deg"
+    "moduleSubtitle": "En ekstern samtale-AI (Nuance Labs) — Andrés snakker med henne, overvåket av deg",
+    "about": {
+      "toggle": "Om Nora AI og Nuance Labs",
+      "show": "Vis",
+      "hide": "Skjul",
+      "intro": "Bakgrunn hentet fra offentlig dekning (ifølge rapporter; varierende pålitelighet) — kun informativt, ikke en påstand fra denne appen. Nora er ifølge rapporter kun på engelsk, kun for voksne og nettleserbasert.",
+      "sections": {
+        "company": "Selskapet",
+        "technology": "Teknologi — Nuplex 1.0",
+        "personas": "Emma og Nora",
+        "reception": "Mottakelse",
+        "disclaimer": "Merk",
+        "sources": "Kilder"
+      }
+    }
   },
   "aiBots": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",

@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import NoraDialogue from "../andres-robot/NoraDialogue";
 import BotShell from "./BotShell";
+import NoraAbout from "./NoraAbout";
 import { getBot } from "./botsRegistry";
 
 /**
@@ -20,7 +21,10 @@ export default function NoraBot() {
       title={t("noraBot.moduleTitle", "Nora AI")}
       subtitle={t("noraBot.moduleSubtitle", "An external conversational AI (Nuance Labs) — Andrés converses with her, supervised by you")}
     >
-      <NoraDialogue />
+      <div style={{ display: "grid", gap: 16 }}>
+        <NoraAbout />
+        <NoraDialogue />
+      </div>
     </BotShell>
   );
 }

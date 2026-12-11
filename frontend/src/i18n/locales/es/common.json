@@ -148,7 +148,21 @@
   "noraBot": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",
     "moduleTitle": "Nora AI",
-    "moduleSubtitle": "Una IA conversacional externa (Nuance Labs) — Andrés conversa con ella, supervisado por ti"
+    "moduleSubtitle": "Una IA conversacional externa (Nuance Labs) — Andrés conversa con ella, supervisado por ti",
+    "about": {
+      "toggle": "Sobre Nora AI y Nuance Labs",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "intro": "Contexto recopilado de cobertura pública (según se informa; fiabilidad variable) — solo informativo, no una afirmación de esta app. Según se informa, Nora es solo en inglés, solo para adultos y desde el navegador.",
+      "sections": {
+        "company": "La empresa",
+        "technology": "Tecnología — Nuplex 1.0",
+        "personas": "Emma y Nora",
+        "reception": "Repercusión",
+        "disclaimer": "Aviso",
+        "sources": "Fuentes"
+      }
+    }
   },
   "aiBots": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",
