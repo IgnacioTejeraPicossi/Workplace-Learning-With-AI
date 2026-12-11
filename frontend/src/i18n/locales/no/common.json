@@ -2497,6 +2497,7 @@
         "pt1": "Dens eneste offentlige måltall er en selskapskjørt benchmark for samtale-svartiming: ~89 % overlapp med menneskelig timing mot ~35 % for nest beste system (1 785 spørsmål) — ikke uavhengig verifisert.",
         "pt2": "Ingen benchmark for resonnement / intelligence-index / AGI-bredde er publisert for den; Nuance Labs påpeker selv at full-duplex audiovisuelle benchmarks ennå ikke måler reell opplevelse godt.",
         "pt3": "Å plassere den med en AGI-% ville bety å finne opp kognitiv-bredde-skårer den ikke har — noe denne sporeren aldri gjør.",
+        "pt4": "Dens underliggende base-LLM er ikke oppgitt: spurt direkte i samtale sier Nora at den ikke vet hvilken modell den bruker (Nuance Labs abstraherer den) — så det er uansett ingenting å skåre her. (Førstehåndstest, des. 2026.)",
         "counterpoint": "Ærlig motvekt: sanntidsnærvær (ansikt + stemme, ~500 ms latens) er et ekte fremskritt, men det er forskjellig fra resonnement-/kunnskapsbredden denne skalaen sporer."
       },
       "source": "Kilde:",

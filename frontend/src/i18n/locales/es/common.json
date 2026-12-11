@@ -2853,6 +2853,7 @@
         "pt1": "Su único dato público es un benchmark propio de timing conversacional: ~89% de solapamiento con el timing humano vs ~35% del siguiente sistema (1.785 preguntas) — sin verificación independiente.",
         "pt2": "No se ha publicado ningún benchmark de razonamiento / intelligence-index / amplitud-AGI para él; la propia Nuance Labs señala que los benchmarks audiovisuales full-duplex todavía no miden bien la experiencia real.",
         "pt3": "Colocarlo con un % de AGI implicaría inventar puntuaciones de amplitud cognitiva que no tiene — algo que este tracker nunca hace.",
+        "pt4": "Su LLM base no está divulgado: preguntada directamente en conversación, Nora dice que no sabe qué modelo usa (Nuance Labs lo abstrae) — así que, de todos modos, no hay nada que puntuar. (Prueba de primera mano, dic-2026.)",
         "counterpoint": "Contrapunto honesto: la presencia en tiempo real (cara + voz, ~500 ms de latencia) es un avance real, pero es distinta de la amplitud de razonamiento/conocimiento que mide esta escala."
       },
       "source": "Artículo fuente:",
