@@ -20,8 +20,8 @@
       "safety": "Sikkerhet"
     },
     "nora": {
-      "title": "Andrés ↔ Nora — overvåket dialog",
-      "intro": "Nora (Nuance Labs) er en sanntids tale-/video-AI uten åpent API, så Andrés snakker med henne GJENNOM deg: han skriver utkast til hver melding, du godkjenner/redigerer og formidler den til Nora, og limer inn svaret hennes her. Hver tur overvåkes av deg og beholdes som en del av Andrés' erfaring.",
+      "title": "Du ↔ Nora — veiledet relé",
+      "intro": "Nora (Nuance Labs) er en sanntids tale-/video-AI. I denne relé-modusen snakker du med den ekte Nora i nettleseren: en innebygd assistent skriver hver melding som du godkjenner, redigerer og videresender, og så limer du inn svaret hennes. Hver tur overvåkes av deg; appen sender aldri noe til Nora på egen hånd. (For en direkte samtale i appen, bruk Live-avatar-fanen.)",
       "openNora": "Åpne Nora (nuancelabs.ai)",
       "newTitle": "Start en ny dialog",
       "modeRelay": "Relé (ekte Nora, via deg)",
@@ -29,7 +29,7 @@
       "titlePlaceholder": "Tittel (valgfritt)",
       "create": "Opprett",
       "simNote": "Simulert modus: en tydelig merket stedfortreder (den lokale modellen spiller Nora) svarer automatisk — for å prøve løkken uten den ekte reléen.",
-      "relayNote": "Relé-modus: du bringer Andrés' melding til den ekte Nora og limer inn svaret hennes. Appen sender ingenting til Nora.",
+      "relayNote": "Relé-modus: du bærer meldingen til den ekte Nora og limer inn svaret hennes. Den innebygde assistenten skriver den for deg. Appen sender ingenting til Nora.",
       "untitled": "Dialog uten tittel",
       "simTag": "SIMULERT",
       "relayTag": "RELÉ",

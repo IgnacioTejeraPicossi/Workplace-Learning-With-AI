@@ -20,8 +20,8 @@
       "safety": "Safety"
     },
     "nora": {
-      "title": "Andrés ↔ Nora — supervised dialogue",
-      "intro": "Nora (Nuance Labs) is a real-time voice/video AI without an open API, so Andrés talks to her THROUGH you: he drafts each message, you approve/edit and relay it to Nora, then paste her reply back. Every turn is supervised by you and kept as part of Andrés' experience.",
+      "title": "You ↔ Nora — guided relay",
+      "intro": "Nora (Nuance Labs) is a real-time voice/video AI. In this relay mode you talk to the real Nora in your browser: an on-board assistant drafts each message for you to approve, edit and relay, then you paste her reply back. Every turn is supervised by you; the app never sends anything to Nora on its own. (For a direct in-app conversation, use the Live avatar tab.)",
       "openNora": "Open Nora (nuancelabs.ai)",
       "newTitle": "Start a new dialogue",
       "modeRelay": "Relay (real Nora, via you)",
@@ -29,7 +29,7 @@
       "titlePlaceholder": "Title (optional)",
       "create": "Create",
       "simNote": "Simulated mode: a clearly-labelled stand-in (local model role-playing Nora) replies automatically — for trying the loop without the real relay.",
-      "relayNote": "Relay mode: you carry Andrés' message to the real Nora and paste her reply back. Nothing is sent to Nora by the app.",
+      "relayNote": "Relay mode: you carry the message to the real Nora and paste her reply back. The on-board assistant drafts it for you. Nothing is sent to Nora by the app.",
       "untitled": "Untitled dialogue",
       "simTag": "SIMULATED",
       "relayTag": "RELAY",

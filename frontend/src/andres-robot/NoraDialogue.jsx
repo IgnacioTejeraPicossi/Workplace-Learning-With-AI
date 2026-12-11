@@ -118,9 +118,9 @@ export default function NoraDialogue({ onProfileChange }) {
     <div style={{ display: "grid", gap: 14 }}>
       {/* Honest banner */}
       <div style={{ ...card, borderLeft: `4px solid ${colors.primary}` }}>
-        <strong style={{ color: colors.text }}>🤝 {tr("title", "Andrés ↔ Nora — supervised dialogue")}</strong>
+        <strong style={{ color: colors.text }}>🤝 {tr("title", "You ↔ Nora — guided relay")}</strong>
         <p style={{ fontSize: 13, color: colors.textSecondary, margin: "6px 0 0", lineHeight: 1.55 }}>
-          {tr("intro", "Nora (Nuance Labs) is a real-time voice/video AI without an open API, so Andrés talks to her THROUGH you: he drafts each message, you approve/edit and relay it to Nora, then paste her reply back. Every turn is supervised by you and kept as part of Andrés' experience.")}
+          {tr("intro", "Nora (Nuance Labs) is a real-time voice/video AI. In this relay mode you talk to the real Nora in your browser: an on-board assistant drafts each message for you to approve, edit and relay, then you paste her reply back. Every turn is supervised by you; the app never sends anything to Nora on its own. (For a direct in-app conversation, use the Live avatar tab.)")}
         </p>
         {info && info.nora_url && (
           <a href={info.nora_url} target="_blank" rel="noopener noreferrer"
@@ -154,7 +154,7 @@ export default function NoraDialogue({ onProfileChange }) {
         <div style={{ fontSize: 12, color: colors.textSecondary, fontStyle: "italic" }}>
           {newMode === "simulated"
             ? tr("simNote", "Simulated mode: a clearly-labelled stand-in (local model role-playing Nora) replies automatically — for trying the loop without the real relay.")
-            : tr("relayNote", "Relay mode: you carry Andrés' message to the real Nora and paste her reply back. Nothing is sent to Nora by the app.")}
+            : tr("relayNote", "Relay mode: you carry the message to the real Nora and paste her reply back. The on-board assistant drafts it for you. Nothing is sent to Nora by the app.")}
         </div>
       </div>
 

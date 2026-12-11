@@ -20,8 +20,8 @@
       "safety": "Seguridad"
     },
     "nora": {
-      "title": "Andrés ↔ Nora — diálogo supervisado",
-      "intro": "Nora (Nuance Labs) es una IA de voz/vídeo en tiempo real sin API abierta, así que Andrés habla con ella A TRAVÉS de ti: él redacta cada mensaje, tú lo apruebas/editas y se lo trasladas a Nora, y pegas su respuesta aquí. Cada turno lo supervisas tú y queda como parte de la experiencia de Andrés.",
+      "title": "Tú ↔ Nora — relé guiado",
+      "intro": "Nora (Nuance Labs) es una IA de voz/vídeo en tiempo real. En este modo relé hablas con la Nora real en tu navegador: un asistente integrado redacta cada mensaje para que lo apruebes, edites y transmitas, y luego pegas su respuesta. Cada turno lo supervisas tú; la app nunca envía nada a Nora por su cuenta. (Para una conversación directa en la app, usa la pestaña Avatar en vivo.)",
       "openNora": "Abrir Nora (nuancelabs.ai)",
       "newTitle": "Iniciar un nuevo diálogo",
       "modeRelay": "Relé (Nora real, a través de ti)",
@@ -29,7 +29,7 @@
       "titlePlaceholder": "Título (opcional)",
       "create": "Crear",
       "simNote": "Modo simulado: un sustituto claramente etiquetado (el modelo local haciendo de Nora) responde automáticamente — para probar el bucle sin el relé real.",
-      "relayNote": "Modo relé: tú llevas el mensaje de Andrés a la Nora real y pegas su respuesta. La app no envía nada a Nora.",
+      "relayNote": "Modo relé: tú llevas el mensaje a la Nora real y pegas su respuesta. El asistente integrado lo redacta por ti. La app no envía nada a Nora.",
       "untitled": "Diálogo sin título",
       "simTag": "SIMULADA",
       "relayTag": "RELÉ",

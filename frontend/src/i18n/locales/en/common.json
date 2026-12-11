@@ -148,7 +148,7 @@
   "noraBot": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",
     "moduleTitle": "Nora AI",
-    "moduleSubtitle": "An external conversational AI (Nuance Labs) — Andrés converses with her, supervised by you",
+    "moduleSubtitle": "A real-time avatar AI (Nuance Labs) — talk to her live, or relay messages with an on-board draft assistant",
     "modes": { "relay": "Supervised relay", "live": "Live avatar (beta)" },
     "live": {
       "title": "Live avatar (beta)",

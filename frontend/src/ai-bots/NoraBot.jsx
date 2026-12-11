@@ -38,7 +38,7 @@ export default function NoraBot() {
     <BotShell
       bot={getBot("nora-ai")}
       title={t("noraBot.moduleTitle", "Nora AI")}
-      subtitle={t("noraBot.moduleSubtitle", "An external conversational AI (Nuance Labs) — Andrés converses with her, supervised by you")}
+      subtitle={t("noraBot.moduleSubtitle", "A real-time avatar AI (Nuance Labs) — talk to her live, or relay messages with an on-board draft assistant")}
     >
       <div style={{ display: "grid", gap: 16 }}>
         <NoraAbout />
