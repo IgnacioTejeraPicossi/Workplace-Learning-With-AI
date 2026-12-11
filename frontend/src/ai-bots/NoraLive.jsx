@@ -48,6 +48,7 @@ export default function NoraLive() {
   const [openLog, setOpenLog] = useState(null); // expanded log entry id
   const [personaId, setPersonaId] = useState("sam"); // character (face/voice)
   const [expressiveness, setExpressiveness] = useState(1); // 0 calm … 2 expressive
+  const [noraCard, setNoraCard] = useState(null); // {title, body} Nora pushed onto the screen via show_card
 
   const videoRef = useRef(null);
   const audioRef = useRef(null);
@@ -169,7 +170,7 @@ export default function NoraLive() {
         type: "responses",
         responses: {
           instructions:
-            "You have two tools. Call web_search when the user asks about current events, news, recent facts, prices, or anything needing fresh information from the internet. Call agi_tracker when the user asks about AGI progress or which AI model is closest to AGI. Say you're looking it up, then answer in one or two short sentences based on what comes back.",
+            "You have three tools. Call web_search when the user asks about current events, news, recent facts, prices, or anything needing fresh information from the internet. Call agi_tracker when the user asks about AGI progress or which AI model is closest to AGI. Call show_card to put a short title + text on the user's screen — a summary, a definition, a small list, or a key takeaway — whenever it helps them follow along; keep talking naturally while you do. For the first two, say you're looking it up, then answer in one or two short sentences based on what comes back.",
           tools: [
             {
               type: "function",
@@ -191,6 +192,20 @@ export default function NoraLive() {
                 "Looks up this platform's AGI Progress Tracker: the AI models ranked by a 0-100 cognitive-breadth score. Use when the user asks about AGI progress or which model is closest to AGI.",
               parameters: { type: "object", properties: {} },
             },
+            {
+              type: "function",
+              name: "show_card",
+              description:
+                "Displays a highlighted card on the user's screen with a short title and body. Use it to put a key point, summary, definition, or small list in front of the user while you keep talking.",
+              parameters: {
+                type: "object",
+                properties: {
+                  title: { type: "string", description: "A short card title (a few words)." },
+                  body: { type: "string", description: "A short body: 1-3 sentences or a few bullet lines." },
+                },
+                required: ["title", "body"],
+              },
+            },
           ],
         },
       },
@@ -198,7 +213,7 @@ export default function NoraLive() {
   });
 
   const start = async () => {
-    setError(""); setTranscript(""); setEndedReason(""); setToolStatus(""); setStatus("connecting");
+    setError(""); setTranscript(""); setEndedReason(""); setToolStatus(""); setNoraCard(null); setStatus("connecting");
     transcriptRef.current = ""; toolsUsedRef.current = []; savedRef.current = false;
     startedAtRef.current = new Date().toISOString();
     try {
@@ -287,6 +302,14 @@ export default function NoraLive() {
               scale: "0-100 cognitive breadth (CHC domains); higher = closer to AGI",
               top_models: ranked,
             });
+            return;
+          }
+          if (call.name === "show_card") {
+            const title = String((call.arguments && call.arguments.title) || "").slice(0, 120).trim();
+            const body = String((call.arguments && call.arguments.body) || "").slice(0, 600).trim();
+            if (!toolsUsedRef.current.includes("show_card")) toolsUsedRef.current.push("show_card");
+            setNoraCard(title || body ? { title, body } : null);
+            await conversation.sendToolResult(call.callId, { shown: true });
             return;
           }
           await conversation.sendToolResult(call.callId, {
@@ -450,6 +473,17 @@ export default function NoraLive() {
         <audio ref={audioRef} autoPlay />
         {toolStatus && (
           <div style={{ fontSize: 12.5, color: colors.primary, fontWeight: 600 }}>{toolStatus}</div>
+        )}
+        {noraCard && (
+          <div style={{ width: "100%", maxWidth: 560, background: colors.background, border: `2px solid ${colors.primary}`, borderRadius: 10, padding: "12px 14px", position: "relative" }}>
+            <button onClick={() => setNoraCard(null)} aria-label={tr("cardClose", "Dismiss")} title={tr("cardClose", "Dismiss")}
+              style={{ position: "absolute", top: 6, right: 8, background: "transparent", border: "none", color: colors.textSecondary, fontSize: 16, cursor: "pointer", lineHeight: 1 }}>×</button>
+            <div style={{ fontSize: 10.5, letterSpacing: 0.4, textTransform: "uppercase", color: colors.primary, fontWeight: 700, marginBottom: 4 }}>
+              📌 {tr("cardTag", "Nora put this on screen")}
+            </div>
+            {noraCard.title && <div style={{ fontSize: 15, fontWeight: 700, color: colors.text, marginBottom: noraCard.body ? 4 : 0 }}>{noraCard.title}</div>}
+            {noraCard.body && <div style={{ fontSize: 13, color: colors.text, whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{noraCard.body}</div>}
+          </div>
         )}
         {transcript && (
           <div style={{ width: "100%", maxWidth: 560, background: colors.background, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "10px 12px", fontSize: 13, color: colors.text, whiteSpace: "pre-wrap", lineHeight: 1.5 }}>
