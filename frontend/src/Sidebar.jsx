@@ -51,6 +51,8 @@ const Icon = ({ name, size = 20 }) => {
     "redcross": "❤️‍🩹",
     "humanitas": "🌿",
     "flask": "😈",
+    "handshake": "🤝",
+    "bots": "🧩",
     "torii": "⛩️",
     "dragon": "🐉",
     "taegeuk": "🇰🇷",
@@ -154,6 +156,14 @@ const getNavItems = (t) => [
     { key: "self-sim-reality-agent", label: t('sidebar.selfSimRealityAgent'), icon: "brain" },
     { key: "self-correcting-loop", label: t('sidebar.selfCorrectingLoop'), icon: "refresh-cw" },
     { key: "andres-robot", label: t('sidebar.andresRobot'), icon: "robot" }
+  ]},
+
+  // AI Bots (2026-12): a dedicated hub for standalone external AI bots the owner
+  // connects to, converses with, and builds tests/apps against their APIs. First
+  // bot = Nora AI (Nuance Labs), spun out of the Andrés the Robot "Nora" tab.
+  // Placed right below Andrés the Robot per the project owner's request.
+  { key: "ai-bots", label: t('sidebar.aiBots'), icon: "bots", group: "learning", isExpandable: true, subItems: [
+    { key: "nora-ai", label: t('sidebar.noraAi'), icon: "handshake" }
   ]},
 
   // Language Agents (2026-07): dedicated group for CJK+ language learning

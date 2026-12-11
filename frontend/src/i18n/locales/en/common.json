@@ -141,7 +141,14 @@
       "featureRoadmap": "Feature Roadmap"
     },
     "selfCorrectingLoop": "Self-Correcting AI Loop",
-    "andresRobot": "Andrés the Robot"
+    "andresRobot": "Andrés the Robot",
+    "aiBots": "AI Bots",
+    "noraAi": "Nora AI"
+  },
+  "noraBot": {
+    "badge": "Workplace Learning With AI · AI Bots · 2026",
+    "moduleTitle": "Nora AI",
+    "moduleSubtitle": "An external conversational AI (Nuance Labs) — Andrés converses with her, supervised by you"
   },
   "agents": {
     "compliance": {

@@ -412,7 +412,14 @@
       "featureRoadmap": "Funksjonskart"
     },
     "selfCorrectingLoop": "Selvkorrigerende KI-løkke",
-    "andresRobot": "Andrés the Robot"
+    "andresRobot": "Andrés the Robot",
+    "aiBots": "AI Bots",
+    "noraAi": "Nora AI"
+  },
+  "noraBot": {
+    "badge": "Workplace Learning With AI · AI Bots · 2026",
+    "moduleTitle": "Nora AI",
+    "moduleSubtitle": "En ekstern samtale-AI (Nuance Labs) — Andrés snakker med henne, overvåket av deg"
   },
   "agents": {
     "compliance": {

@@ -20,7 +20,6 @@ import Skills from "./andres-robot/Skills";
 import HumanLab from "./andres-robot/HumanLab";
 import KnowledgeSources from "./andres-robot/KnowledgeSources";
 import Progress from "./andres-robot/Progress";
-import NoraDialogue from "./andres-robot/NoraDialogue";
 
 /**
  * Safety net around the WebGL/3D avatar: a WebGL or three/postprocessing failure
@@ -142,7 +141,6 @@ const linkBtn = (colors) => ({
 const TABS = [
   { id: "home", icon: "🏠" },
   { id: "conversation", icon: "💬" },
-  { id: "nora", icon: "🤝" },
   { id: "memory", icon: "🌱" },
   { id: "personality", icon: "🧭" },
   { id: "creative", icon: "🎨" },
@@ -1361,7 +1359,6 @@ export default function AndresRobot() {
   const renderTab = () => {
     if (activeTab === "home") return renderHome();
     if (activeTab === "conversation") return renderConversation();
-    if (activeTab === "nora") return <NoraDialogue onProfileChange={loadProfile} />;
     if (activeTab === "memory") return renderMemory();
     if (activeTab === "personality") return <Personality profile={profile} />;
     if (activeTab === "creative") return <Creative onProfileChange={loadProfile} />;
