@@ -2490,6 +2490,14 @@
       "pt1": "Ti like vektede kognitive domener (10 % hver): K, RW, M, R, WM, MS, MR, V, A, S.",
       "pt2": "Tallene er tilnærminger syntetisert fra offentlige sammendrag og CHC‑mapping.",
       "pt3": "Dette er en retningsindikator, ikke en sertifisering av «oppnådd AGI».",
+      "otherAxis": {
+        "title": "Annen akse — hvorfor sanntidsavatarer som Nora ikke er på denne skalaen",
+        "intro": "Denne sporeren vurderer generelle modeller på kognitiv bredde (CHC) ut fra offentlige benchmarks. Nora / Nuplex 1.0 (Nuance Labs) er en audiovisuell samtaleavatar i sanntid — en annen akse — så den plasseres med hensikt ikke på AGI-%-skalaen.",
+        "pt1": "Dens eneste offentlige måltall er en selskapskjørt benchmark for samtale-svartiming: ~89 % overlapp med menneskelig timing mot ~35 % for nest beste system (1 785 spørsmål) — ikke uavhengig verifisert.",
+        "pt2": "Ingen benchmark for resonnement / intelligence-index / AGI-bredde er publisert for den; Nuance Labs påpeker selv at full-duplex audiovisuelle benchmarks ennå ikke måler reell opplevelse godt.",
+        "pt3": "Å plassere den med en AGI-% ville bety å finne opp kognitiv-bredde-skårer den ikke har — noe denne sporeren aldri gjør.",
+        "counterpoint": "Ærlig motvekt: sanntidsnærvær (ansikt + stemme, ~500 ms latens) er et ekte fremskritt, men det er forskjellig fra resonnement-/kunnskapsbredden denne skalaen sporer."
+      },
       "source": "Kilde:",
       "estimated": "Estimert AGI‑nivå",
       "addModel": "Legg til modell (Admin)",

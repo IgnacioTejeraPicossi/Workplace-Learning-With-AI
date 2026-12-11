@@ -112,6 +112,32 @@ export default function AgiTracker() {
         </div>
       </div>
 
+      {/* Different-axis caveat — why real-time AV avatars (e.g. Nora/Nuplex) are not
+          placed on this cognitive-breadth AGI scale. Grounded, no invented score. */}
+      <div style={{ background: 'white', border: '1px solid #e5e7eb', borderLeft: '4px solid #f59e0b', borderRadius: 12, padding: 16 }}>
+        <div style={{ fontWeight: 600, marginBottom: 8 }}>
+          🎭 {t('help.agiProgress.otherAxis.title', { defaultValue: 'Different axis — why real-time avatars like Nora aren’t on this scale' })}
+        </div>
+        <p style={{ margin: '0 0 8px', color: '#374151', fontSize: 13.5, lineHeight: 1.6 }}>
+          {t('help.agiProgress.otherAxis.intro', { defaultValue: 'This tracker scores general-purpose models on cognitive breadth (CHC) from public benchmarks. Nora / Nuplex 1.0 (Nuance Labs) is a real-time audio-visual conversational avatar — a different axis — so it is intentionally not placed on the AGI % scale.' })}
+        </p>
+        <ul style={{ margin: 0, paddingLeft: 18, color: '#374151', lineHeight: 1.6, fontSize: 13.5 }}>
+          <li>{t('help.agiProgress.otherAxis.pt1', { defaultValue: 'Its only public metric is a company-run conversational reply-timing benchmark: ~89% human-timing overlap vs ~35% for the next system (1,785 questions) — not independently verified.' })}</li>
+          <li>{t('help.agiProgress.otherAxis.pt2', { defaultValue: 'No reasoning / intelligence-index / AGI-breadth benchmark has been published for it; Nuance Labs itself notes full-duplex audiovisual benchmarks don’t yet measure real experience well.' })}</li>
+          <li>{t('help.agiProgress.otherAxis.pt3', { defaultValue: 'Placing it with an AGI % would mean inventing cognitive-breadth scores it doesn’t have — which this tracker never does.' })}</li>
+        </ul>
+        <p style={{ margin: '8px 0 0', color: '#334155', fontSize: 13, lineHeight: 1.6, fontStyle: 'italic' }}>
+          {t('help.agiProgress.otherAxis.counterpoint', { defaultValue: 'Honest counterpoint: real-time presence (face + voice, ~500 ms latency) is a genuine advance, but it is distinct from the reasoning/knowledge breadth this scale tracks.' })}
+        </p>
+        <div style={{ marginTop: 8, fontSize: 12, color: '#64748b' }}>
+          {t('help.agiProgress.source', { defaultValue: 'Source paper:' }).replace(':', '')}:{' '}
+          <a href="https://theresanaiforthat.com/model/nuplex-1-0/" target="_blank" rel="noreferrer">Nuplex 1.0</a>{' · '}
+          <a href="https://emmaai.dev/nuance-labs" target="_blank" rel="noreferrer">Nuance Labs</a>{' · '}
+          <a href="https://www.orcarouter.ai/blog/nuplex-1-0-emma-full-duplex-video-persona" target="_blank" rel="noreferrer">Nuplex full-duplex</a>{' · '}
+          <a href="https://www.nuancelabs.ai/" target="_blank" rel="noreferrer">nuancelabs.ai</a>
+        </div>
+      </div>
+
       {/* AI enrichment — web + LLM suggestions */}
       <AiSuggestions
         fetchSuggestions={() => enrichTracker(items || [])}

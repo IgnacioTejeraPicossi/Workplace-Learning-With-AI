@@ -2846,6 +2846,14 @@
       "pt1": "Diez dominios cognitivos con igual peso (10% cada uno): K, RW, M, R, WM, MS, MR, V, A, S.",
       "pt2": "Los números son aproximaciones sintetizadas a partir de resúmenes públicos y mapeos a las capacidades CHC.",
       "pt3": "Esto es un indicador de dirección, no una certificación de 'AGI lograda'.",
+      "otherAxis": {
+        "title": "Otro eje — por qué avatares en tiempo real como Nora no están en esta escala",
+        "intro": "Este tracker puntúa modelos de propósito general por amplitud cognitiva (CHC) a partir de benchmarks públicos. Nora / Nuplex 1.0 (Nuance Labs) es un avatar conversacional audiovisual en tiempo real — otro eje — así que, de forma intencionada, no se coloca en la escala de % de AGI.",
+        "pt1": "Su único dato público es un benchmark propio de timing conversacional: ~89% de solapamiento con el timing humano vs ~35% del siguiente sistema (1.785 preguntas) — sin verificación independiente.",
+        "pt2": "No se ha publicado ningún benchmark de razonamiento / intelligence-index / amplitud-AGI para él; la propia Nuance Labs señala que los benchmarks audiovisuales full-duplex todavía no miden bien la experiencia real.",
+        "pt3": "Colocarlo con un % de AGI implicaría inventar puntuaciones de amplitud cognitiva que no tiene — algo que este tracker nunca hace.",
+        "counterpoint": "Contrapunto honesto: la presencia en tiempo real (cara + voz, ~500 ms de latencia) es un avance real, pero es distinta de la amplitud de razonamiento/conocimiento que mide esta escala."
+      },
       "source": "Artículo fuente:",
       "estimated": "Nivel AGI estimado",
       "addModel": "Añadir modelo (Admin)",

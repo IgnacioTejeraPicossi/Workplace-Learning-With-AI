@@ -2330,6 +2330,14 @@
       "pt1": "Ten equally weighted cognitive domains (10% each): K, RW, M, R, WM, MS, MR, V, A, S.",
       "pt2": "Numbers are approximations synthesized from public summaries and mappings to CHC abilities.",
       "pt3": "This is a directional indicator, not a certification of “AGI achieved”.",
+      "otherAxis": {
+        "title": "Different axis — why real-time avatars like Nora aren’t on this scale",
+        "intro": "This tracker scores general-purpose models on cognitive breadth (CHC) from public benchmarks. Nora / Nuplex 1.0 (Nuance Labs) is a real-time audio-visual conversational avatar — a different axis — so it is intentionally not placed on the AGI % scale.",
+        "pt1": "Its only public metric is a company-run conversational reply-timing benchmark: ~89% human-timing overlap vs ~35% for the next system (1,785 questions) — not independently verified.",
+        "pt2": "No reasoning / intelligence-index / AGI-breadth benchmark has been published for it; Nuance Labs itself notes full-duplex audiovisual benchmarks don’t yet measure real experience well.",
+        "pt3": "Placing it with an AGI % would mean inventing cognitive-breadth scores it doesn’t have — which this tracker never does.",
+        "counterpoint": "Honest counterpoint: real-time presence (face + voice, ~500 ms latency) is a genuine advance, but it is distinct from the reasoning/knowledge breadth this scale tracks."
+      },
       "source": "Source paper:",
       "estimated": "Estimated AGI Level",
       "addModel": "Add Model (Admin)",
