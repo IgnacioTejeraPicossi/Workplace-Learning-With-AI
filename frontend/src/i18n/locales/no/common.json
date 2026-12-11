@@ -420,6 +420,23 @@
     "badge": "Workplace Learning With AI · AI Bots · 2026",
     "moduleTitle": "Nora AI",
     "moduleSubtitle": "En ekstern samtale-AI (Nuance Labs) — Andrés snakker med henne, overvåket av deg",
+    "modes": { "relay": "Overvåket relé", "live": "Live-avatar (beta)" },
+    "live": {
+      "title": "Live-avatar (beta)",
+      "testBanner": "Demo med KUN testinnhold — ingen ekte brukerdata. Kameraet er AV (kun stemme); ansiktet ditt sendes eller tas aldri opp.",
+      "creditWarn": "Hver samtale bruker kreditter mens den kjører (plan: ~10 kreditter, 1 om gangen) — hold demoer korte og legg på når du er ferdig.",
+      "promptLabel": "Persona-instruksjoner (engelsk — testinnhold)",
+      "start": "Start samtale",
+      "hangUp": "Legg på",
+      "connecting": "Kobler til… personaen kan bruke ~30s på å dukke opp.",
+      "statusLive": "Live",
+      "statusEnded": "Samtale avsluttet",
+      "micNote": "Nettleseren vil be om mikrofontilgang. Nora er kun på engelsk.",
+      "transcript": "Transkripsjon",
+      "error": "Feil",
+      "notConfiguredTitle": "Live-modus ikke konfigurert",
+      "notConfigured": "Serveren har ingen NORA_API_KEY. Lag en nøkkel på platform.nuancelabs.ai → API keys, legg den i backend-.env som NORA_API_KEY (aldri i git), og start backend på nytt."
+    },
     "about": {
       "toggle": "Om Nora AI og Nuance Labs",
       "show": "Vis",

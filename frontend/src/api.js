@@ -229,6 +229,14 @@ export async function rememberNoraDialogue(id, text, type = "relational") {
 export async function closeNoraDialogue(id) {
   return apiCall(`/api/andres/nora/dialogues/${id}/close`, "POST", {});
 }
+// Nora Live (Nuance Live avatar API) — the server mints the short-lived session
+// token with the secret key; the browser never sees NORA_API_KEY.
+export async function getNoraLiveConfig() {
+  return apiCall("/api/nora/config", "GET");
+}
+export async function getNoraSessionToken(settings = {}) {
+  return apiCall("/api/nora/session-token", "POST", { settings });
+}
 export async function getAndresTimeline(days = 14) {
   return apiCall(`/api/andres/development/timeline?days=${days}`, "GET");
 }

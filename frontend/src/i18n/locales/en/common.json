@@ -149,6 +149,23 @@
     "badge": "Workplace Learning With AI · AI Bots · 2026",
     "moduleTitle": "Nora AI",
     "moduleSubtitle": "An external conversational AI (Nuance Labs) — Andrés converses with her, supervised by you",
+    "modes": { "relay": "Supervised relay", "live": "Live avatar (beta)" },
+    "live": {
+      "title": "Live avatar (beta)",
+      "testBanner": "Demo with TEST content only — no real user data. The camera is OFF (voice only); your face is never sent or recorded.",
+      "creditWarn": "Each conversation spends credits while it runs (plan: ~10 credits, 1 at a time) — keep demos short and hang up when done.",
+      "promptLabel": "Persona instructions (English — test content)",
+      "start": "Start conversation",
+      "hangUp": "Hang up",
+      "connecting": "Connecting… the persona can take ~30s to appear.",
+      "statusLive": "Live",
+      "statusEnded": "Conversation ended",
+      "micNote": "Your browser will ask for microphone access. Nora is English-only.",
+      "transcript": "Transcript",
+      "error": "Error",
+      "notConfiguredTitle": "Live mode not configured",
+      "notConfigured": "The server has no NORA_API_KEY. Create a key at platform.nuancelabs.ai → API keys, add it to the backend .env as NORA_API_KEY (never commit it), and restart the backend."
+    },
     "about": {
       "toggle": "About Nora AI & Nuance Labs",
       "show": "Show",

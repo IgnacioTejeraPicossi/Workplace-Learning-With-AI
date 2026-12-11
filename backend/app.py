@@ -208,6 +208,14 @@ try:
 except Exception as e:
     print(f"❌ Error including Andrés↔Nora router: {e}")
 
+# Nora Live — server-side token minting for the Nuance Live avatar API (AI Bots)
+try:
+    from backend.routers.nora_live import router as nora_live_router
+    app.include_router(nora_live_router)
+    print("✅ Nora Live router included successfully")
+except Exception as e:
+    print(f"❌ Error including Nora Live router: {e}")
+
 # ATM V&V Test Copilot router
 try:
     from backend.routers.atm_copilot import router as atm_copilot_router
