@@ -38,6 +38,14 @@ const SECTIONS = [
     ],
   },
   {
+    key: "model",
+    items: [
+      "Which base LLM does it run on? Nuance Labs has not publicly disclosed it — only the Nuplex audiovisual layer is described.",
+      "Asked directly in conversation (Opus? GPT? Grok? Fable?), Nora says it doesn't know which model it uses — it describes itself as \"the whole thing talking,\" with the model abstracted away by Nuance Labs. (First-hand test, Dec 2026.)",
+      "So the underlying model cannot be placed on our AGI tracker — there is nothing disclosed to score. Developers are pointed to a sign-up-gated developer platform to build with it.",
+    ],
+  },
+  {
     key: "reception",
     items: [
       "Nora went viral on TikTok — reactions ranged from fascination to unease.",

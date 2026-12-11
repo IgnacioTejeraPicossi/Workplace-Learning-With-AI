@@ -429,6 +429,7 @@
         "company": "Selskapet",
         "technology": "Teknologi — Nuplex 1.0",
         "personas": "Emma og Nora",
+        "model": "Hvilken LLM driver den?",
         "reception": "Mottakelse",
         "disclaimer": "Merk",
         "sources": "Kilder"
