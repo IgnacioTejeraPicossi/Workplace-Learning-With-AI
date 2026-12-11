@@ -3,8 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useTheme } from "../ThemeContext";
 import {
   getNoraLiveConfig, getNoraSessionToken, noraWebSearch, getNoraUsage,
-  saveNoraTranscript, listNoraTranscripts, deleteNoraTranscript,
+  saveNoraTranscript, listNoraTranscripts, deleteNoraTranscript, getAgiProgress,
 } from "../api";
+
+// Characters Nuance offers (docs.nuancelabs.ai/configure/personas). sam = default.
+const PERSONAS = ["sam", "sonia", "mira"];
 
 /**
  * NoraLive — real-time avatar (Nuance Live) demo mode for the Nora bot.
@@ -43,6 +46,8 @@ export default function NoraLive() {
   const [maxMinutes, setMaxMinutes] = useState(3); // auto-end cap (protects credits)
   const [sessions, setSessions] = useState([]); // practice log (saved transcripts)
   const [openLog, setOpenLog] = useState(null); // expanded log entry id
+  const [personaId, setPersonaId] = useState("sam"); // character (face/voice)
+  const [expressiveness, setExpressiveness] = useState(1); // 0 calm … 2 expressive
 
   const videoRef = useRef(null);
   const audioRef = useRef(null);
@@ -149,18 +154,22 @@ export default function NoraLive() {
   };
 
   const buildSettings = () => ({
-    personality: { system_prompt: prompt.trim() || DEFAULT_PROMPT },
+    personality: {
+      system_prompt: prompt.trim() || DEFAULT_PROMPT,
+      persona_id: personaId, // which character's face/voice
+    },
+    expressiveness, // 0 (calm) … 2 (expressive); top-level per docs/configure
     interface_setup: {
       // Camera is the user's choice (default on): when off, Nora never uses/records it.
       video: { input: { camera: cameraOn } },
       // Let the persona end the call and stay quiet when the user is thinking.
       runtime_tools: { end_call: true, stay_quiet: true },
-      // Give Nora a tool: live web search (runs through WLWAI's /api/web-search-ai).
+      // Tools Nora can call: live web search + the AGI Progress Tracker (both WLWAI).
       delegation: {
         type: "responses",
         responses: {
           instructions:
-            "When the user asks about current events, news, recent facts, prices, or anything that needs fresh information from the internet, call web_search with a concise query. Say you're looking it up, then answer in one or two short sentences based on what comes back.",
+            "You have two tools. Call web_search when the user asks about current events, news, recent facts, prices, or anything needing fresh information from the internet. Call agi_tracker when the user asks about AGI progress or which AI model is closest to AGI. Say you're looking it up, then answer in one or two short sentences based on what comes back.",
           tools: [
             {
               type: "function",
@@ -174,6 +183,13 @@ export default function NoraLive() {
                 },
                 required: ["query"],
               },
+            },
+            {
+              type: "function",
+              name: "agi_tracker",
+              description:
+                "Looks up this platform's AGI Progress Tracker: the AI models ranked by a 0-100 cognitive-breadth score. Use when the user asks about AGI progress or which model is closest to AGI.",
+              parameters: { type: "object", properties: {} },
             },
           ],
         },
@@ -254,6 +270,22 @@ export default function NoraLive() {
             await conversation.sendToolResult(call.callId, {
               answer: data.answer,
               sources: (data.citations || []).slice(0, 5),
+            });
+            return;
+          }
+          if (call.name === "agi_tracker") {
+            if (!toolsUsedRef.current.includes("agi_tracker")) toolsUsedRef.current.push("agi_tracker");
+            setToolStatus(`📊 ${tr("agiLookup", "Checking the AGI tracker")}…`);
+            const items = await getAgiProgress();
+            setToolStatus("");
+            const ranked = (Array.isArray(items) ? items : [])
+              .slice()
+              .sort((a, b) => (b.total || 0) - (a.total || 0))
+              .slice(0, 5)
+              .map((m) => ({ model: m.model, score: m.total, year: m.year }));
+            await conversation.sendToolResult(call.callId, {
+              scale: "0-100 cognitive breadth (CHC domains); higher = closer to AGI",
+              top_models: ranked,
             });
             return;
           }
@@ -365,6 +397,21 @@ export default function NoraLive() {
           </select>
           <span style={{ fontSize: 11.5, color: colors.textSecondary }}>{tr("maxNote", "(protects your credits)")}</span>
         </label>
+        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: colors.text, flexWrap: "wrap" }}>
+          🎭 {tr("personaLabel", "Character")}
+          <select value={personaId} disabled={live} onChange={(e) => setPersonaId(e.target.value)}
+            style={{ padding: "5px 8px", borderRadius: 6, border: `1px solid ${colors.border}`, background: colors.background, color: colors.text, textTransform: "capitalize" }}>
+            {PERSONAS.map((p) => (
+              <option key={p} value={p}>{p}{p === "sam" ? ` (${tr("defaultTag", "default")})` : ""}</option>
+            ))}
+          </select>
+        </label>
+        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: colors.text, flexWrap: "wrap" }}>
+          😊 {tr("exprLabel", "Expressiveness")}
+          <input type="range" min={0} max={2} step={0.5} value={expressiveness} disabled={live}
+            onChange={(e) => setExpressiveness(Number(e.target.value))} />
+          <span style={{ fontSize: 12, color: colors.textSecondary }}>{expressiveness}</span>
+        </label>
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           {status !== "live" && status !== "connecting" ? (
             <button onClick={start} disabled={configured === null || outOfCredits}
@@ -392,7 +439,7 @@ export default function NoraLive() {
           {tr("micNote", "Your browser will ask for microphone (and camera, if enabled) access. Nora is English-only.")}
         </span>
         <span style={{ fontSize: 11.5, color: colors.textSecondary }}>
-          🔎 {tr("toolsNote", "Nora can search the live web when you ask about current events or facts.")}
+          🔎 {tr("toolsNote", "Nora can search the live web and check the AGI tracker when you ask.")}
         </span>
       </div>
 

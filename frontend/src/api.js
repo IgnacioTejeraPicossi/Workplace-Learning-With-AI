@@ -255,6 +255,10 @@ export async function listNoraTranscripts() {
 export async function deleteNoraTranscript(id) {
   return apiCall(`/api/nora/transcripts/${id}`, "DELETE");
 }
+// AGI Progress Tracker data (reused as a Nora Live tool).
+export async function getAgiProgress() {
+  return apiCall("/api/agi/progress", "GET");
+}
 export async function getAndresTimeline(days = 14) {
   return apiCall(`/api/andres/development/timeline?days=${days}`, "GET");
 }
