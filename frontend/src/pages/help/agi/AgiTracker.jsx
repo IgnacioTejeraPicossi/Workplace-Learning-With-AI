@@ -35,10 +35,10 @@ export default function AgiTracker() {
     fetchAGIProgress()
       .then(data => {
         setItems(data);
-        // Default selection = newest model (by year, then month, then total)
-        // so the dropdown and the charts start in sync on first render.
+        // Default selection = the model CLOSEST TO AGI (highest total %), with the
+        // newest release as the tiebreak, so the gauge opens on the tracker tip.
         const source = (data || []).slice().sort((a,b)=>
-          (b.year - a.year) || ((b.month||0) - (a.month||0)) || (b.total - a.total));
+          (b.total - a.total) || (b.year - a.year) || ((b.month||0) - (a.month||0)));
         if (source[0]) setSelected(source[0].model);
       })
       .catch(e => setErr(String(e)))
@@ -46,8 +46,9 @@ export default function AgiTracker() {
   }, []);
 
   const latest = useMemo(() => {
+    // Resolve the selected model; fallback = the one closest to AGI (highest total).
     const source = (items || []).slice().sort((a,b)=>
-      (b.year - a.year) || ((b.month||0) - (a.month||0)) || (b.total - a.total));
+      (b.total - a.total) || (b.year - a.year) || ((b.month||0) - (a.month||0)));
     return source.find(i => i.model === selected) || source[0];
   }, [items, selected]);
 
