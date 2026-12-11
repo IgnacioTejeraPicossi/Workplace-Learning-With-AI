@@ -90,6 +90,12 @@ Trátalo como una capa conversacional add-on, no como un cerebro que controlas.
 en `frontend/src/ai-bots/botsRegistry.js`, y proporciona la clave mediante la variable de
 entorno **`NORA_API_KEY`** (nunca en git).
 
+> **Términos revisados (11-dic-2026):** leímos el Developer Agreement, la AUP y la Privacy
+> Policy de Nuance Labs. Punto clave: usar la API concede a Nuance una **licencia perpetua
+> e irrevocable para entrenar con tu contenido — incluidas caras y voces**. Decisión:
+> aceptado para **demos con contenido de prueba; sin datos reales de usuarios**. Análisis
+> completo: [docs/nora-api-due-diligence.md](docs/nora-api-due-diligence.md).
+
 ---
 
 ## Dónde encontrarlo

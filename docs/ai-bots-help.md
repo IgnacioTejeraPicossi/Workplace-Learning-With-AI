@@ -82,6 +82,12 @@ add-on conversational layer, not a brain you control.
 `available` in `frontend/src/ai-bots/botsRegistry.js`, and provide the key via the
 environment variable **`NORA_API_KEY`** (never committed to git).
 
+> **Terms reviewed (2026-12-11):** we read Nuance Labs' Developer Agreement, AUP and
+> Privacy Policy. Key point: using the API grants Nuance a **perpetual, irrevocable licence
+> to train on your content — including faces and voices**. Decision: accepted for **demos
+> with test content only; no real user data**. Full analysis:
+> [docs/nora-api-due-diligence.md](docs/nora-api-due-diligence.md).
+
 ---
 
 ## Where to find it

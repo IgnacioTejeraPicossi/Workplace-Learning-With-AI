@@ -437,6 +437,7 @@ export default function ReadmeViewer() {
           <option value="README.md">README.md</option>
           <option value="docs/andres-robot-help.md">docs/andres-robot-help.md</option>
           <option value="docs/ai-bots-help.md">docs/ai-bots-help.md</option>
+          <option value="docs/nora-api-due-diligence.md">docs/nora-api-due-diligence.md</option>
           <option value="docs/self-sim-reality-help.md">docs/self-sim-reality-help.md</option>
           <option value="docs/red-cross-qa-help.md">docs/red-cross-qa-help.md</option>
           <option value="docs/enonic-red-cross-help.md">docs/enonic-red-cross-help.md</option>

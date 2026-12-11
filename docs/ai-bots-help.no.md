@@ -89,6 +89,12 @@ logikk. Behandle det som et samtale-tillegg, ikke en hjerne du kontrollerer.
 `available` i `frontend/src/ai-bots/botsRegistry.js`, og oppgi nøkkelen via miljøvariabelen
 **`NORA_API_KEY`** (aldri i git).
 
+> **Vilkår gjennomgått (11. des. 2026):** vi leste Nuance Labs' Developer Agreement, AUP og
+> Privacy Policy. Nøkkelpunkt: bruk av API-et gir Nuance en **evigvarende, ugjenkallelig
+> lisens til å trene på innholdet ditt — inkludert ansikter og stemmer**. Beslutning:
+> akseptert for **demoer med testinnhold; ingen ekte brukerdata**. Full analyse:
+> [docs/nora-api-due-diligence.md](docs/nora-api-due-diligence.md).
+
 ---
 
 ## Hvor du finner det
