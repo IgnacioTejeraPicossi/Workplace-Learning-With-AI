@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.50.0] - 2026-12-11
+
+### AI Bots / Nora AI — "Live avatar" mode (Nuance Live): real-time avatar with tools, credits & practice log
+
+A new **Live avatar (beta)** mode in the Nora AI bot talks to the real Nuance "Nuance Live" API over
+WebRTC, alongside the existing supervised relay. The secret key stays server-side; scope is **demo /
+TEST content only** (see `docs/nora-api-due-diligence.md`).
+
+- **Backend** — `backend/routers/nora_live.py` (prefix `/api/nora`, registered in `app.py`): mints
+  short-lived session tokens via Nuance `POST /session-tokens` (reads `NORA_API_KEY`; the key never
+  reaches the browser), `GET /config`, `GET /usage` (credits/limits proxy), and a practice-log API
+  (`POST`/`GET`/`DELETE /transcripts`). All gated by `_verify_token`; graceful `503` when no key;
+  Nuance error status/code passed through (not flattened to 502). `backend/db.py`: new
+  `nora_live_sessions` collection.
+- **Frontend** — `frontend/src/ai-bots/NoraLive.jsx` + a mode toggle in `NoraBot.jsx`: live avatar via
+  `@nuancelabs/js-sdk` (loaded from the CDN at runtime — no npm install, no build change). Four-way
+  exchange (voice both ways + avatar video); **camera is an informed opt-in toggle** (default on) with a
+  training-licence warning, off = voice-only (`cameraEnabled: false`, so the camera is never opened).
+  Two tools: **web_search** (via `/api/web-search-ai`) and **agi_tracker** (via `/api/agi/progress`,
+  top-5 by score). **Character picker** (sam/sonia/mira) + **expressiveness** slider (0–2). Credit-smart
+  UX: credits panel (from `/usage`), **auto-end cap** (`maxSessionSeconds`), Start disabled when out of
+  credits, and human-readable error mapping (credits, mic/camera, concurrency, WebRTC, join timeout,
+  maintenance). **Practice log**: conversations saved on hang-up, reviewable/deletable with no credits.
+- **Relay reframe** — `NoraDialogue.jsx` + `NoraBot.jsx` reframed from "Andrés ↔ Nora" to "you ↔ Nora"
+  (Andrés kept as an optional on-board draft assistant), now that Nora is its own bot with a direct
+  Live mode.
+- **i18n** — EN/ES/NO throughout (`noraBot.live.*`, `noraBot.modes.*`, reworded relay strings in
+  `andresRobotModule.nora.*`).
+- **Docs** — `docs/nora-api-due-diligence.md` records the full legal review (Developer Agreement §6.2(b)
+  training licence, AUP, Privacy Policy) and the **informed decision to enable the camera** for the
+  owner's own face only (no third-party, no other real user data).
+- **Validation** — `backend/tests/test_nora_live.py` 5/5 offline (token mint, 503-no-key, config,
+  practice-log CRUD); i18n parity en/es/no; JSX parses clean. Live avatar + both tools verified
+  end-to-end by the owner in the browser.
+
+---
+
 ## [1.49.0] - 2026-12-06
 
 ### Cybersecurity — new "Quantum & Post-Quantum (PQC)" tab + app help
