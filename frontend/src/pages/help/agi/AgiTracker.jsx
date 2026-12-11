@@ -59,7 +59,7 @@ export default function AgiTracker() {
       <div>
         <h2 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>{t('help.agiProgress.title', { defaultValue: 'AGI Progress Tracker' })}</h2>
         <div style={{ color: '#64748b', fontSize: 14 }}>
-          {t('help.agiProgress.subtitle', { defaultValue: 'Cognitive breadth across ten domains (CHC-inspired) based on Hendrycks et al. (2025) — updated through october-2026 with Claude Opus 4.6–5.5, Gemini 3.x/4 Argon & Carbon, Claude Fable 5/5.1, Kimi K2.6/K3/K3.1 Pro, GPT-5.6 Sol, GPT-6 Astra & GPT-6.1 Terra, Grok 4.5–4.7 and DeepSeek V4.1-Flash.' })}
+          {t('help.agiProgress.subtitle', { defaultValue: 'Cognitive breadth across ten domains (CHC-inspired) based on Hendrycks et al. (2025) — updated through november-2026 with Claude Opus 4.6–5.5, Claude Fable 5/5.1/5.2, Gemini 3.x/4 Argon, Carbon & Neon, Kimi K2.6/K3/K3.1 Pro, GPT-5.6 Sol, GPT-6 Astra, GPT-6.1 Terra & GPT-6.2 Astra, Grok 4.5–4.7 and DeepSeek V4.1-Flash.' })}
           {' ['}
           <a href="https://www.agidefinition.ai/paper.pdf" target="_blank" rel="noreferrer">{t('help.agiProgress.paper', { defaultValue: 'paper' })}</a>
           {']'}

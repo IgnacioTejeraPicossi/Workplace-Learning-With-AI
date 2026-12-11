@@ -199,6 +199,30 @@ DEFAULT_DATA: List[AGIItem] = [
         total=85,
         notes="Google DeepMind, announced 28 Oct 2026 — billed as Google's strongest model with SOTA cybersecurity and long-horizon capabilities; introductory price matched Argon ($2/$10 per M tokens). As of early Nov 2026 it leads Artificial Analysis's Intelligence Index at High effort (~59) just ahead of Claude Opus 5.5 Max (~58). Fully multimodal with Google's characteristic vision strength; CHC-breadth total edges Opus 5.5 as the new tracker tip. Honest caveats: consumer/dev rollout was still ramping (limited access in places); index leads can shift weekly; MS (persistent long-term memory) remains unsolved for this generation.",
     ),
+    # ── November 2026 wave (added 2026-12-11, web-sourced audit). Three new
+    # frontier launches, but NONE exceeds Gemini 4 Carbon (85) on this multimodal
+    # CHC-breadth scale: they advance the reasoning/text Intelligence Index (Fable
+    # 5.2 now leads it) — a DIFFERENT axis the tracker weights V+A equally against.
+    # Carbon remains the tracker tip. Scores stay neutral (reasoning-index leader
+    # ≠ breadth leader) and consistent with the Sep/Oct siblings above.
+    AGIItem(
+        model="Claude Fable 5.2", year=2026, month=11,
+        scores={"K":10,"RW":10,"M":10,"R":10,"WM":10,"MS":0,"MR":9,"V":9,"A":9,"S":6},
+        total=83,
+        notes="Anthropic, 9 Nov 2026 (API; sibling Claude Mythos 5.2 same day) — successor to Fable 5.1. Now the leader of Artificial Analysis's Intelligence Index v5 (~65 at Max effort, ahead of GPT-6.2 Astra ~62), and tops factual-accuracy (79% vs Astra 69%) and FrontierCode 2.0 coding (49.1%). Fully multimodal (vision + audio). Honest axis note: it leads the reasoning/text index, but on this multimodal-weighted CHC-breadth metric its total (83, tied with Opus 5.5) sits just BELOW Gemini 4 Carbon (85) because Google still leads native vision (V). High cost at max effort (~$26/task). MS remains 0.",
+    ),
+    AGIItem(
+        model="GPT-6.2 Astra", year=2026, month=11,
+        scores={"K":10,"RW":10,"M":10,"R":10,"WM":10,"MS":0,"MR":9,"V":9,"A":7,"S":7},
+        total=82,
+        notes="OpenAI, 17 Nov 2026 (with GPT-6.2 Sol) — successor to GPT-6 Astra (Sep) and GPT-6.1 Terra (Oct). #2 on Artificial Analysis's Intelligence Index v5 (~62 Max, just behind Fable 5.2 ~65); some Dec snapshots put it marginally top (~61.8). Leads several vendor-reported agentic/science/legal evals (Agents' Last Exam, GDPval v2, Harvey LAB-AA, Terminal-Bench-Science) — many from OpenAI's own charts, not independent. Text+image headline (native audio still not its focus), so audio (A, weighted equally here) keeps its CHC-breadth total at 82 — frontier reasoning, breadth just under the fully-multimodal Carbon. MS remains 0.",
+    ),
+    AGIItem(
+        model="Gemini 4 Neon", year=2026, month=11,
+        scores={"K":10,"RW":10,"M":10,"R":10,"WM":9,"MS":0,"MR":8,"V":9,"A":8,"S":9},
+        total=83,
+        notes="Google DeepMind, general availability 18 Nov 2026 — a FAST, cost-competitive mid-tier sibling of Carbon, not a replacement for it. Artificial Analysis Intelligence Index ~61 (#3 behind Fable 5.2 and GPT-6.2 Astra); runs ~110 tok/s (≈2× Carbon's ~57), so its headline is Speed (S). Fully multimodal with strong vision/video (LVBench 89.0% vs GPT-6.2 Sol 87.6%, Opus 5.5 83.7%). CHC-breadth total 83: higher Speed than Carbon but slightly lower peak working-memory/retrieval, so it sits below Google's own flagship Carbon (85), which remains the tracker tip. MS remains 0.",
+    ),
 ]
 
 

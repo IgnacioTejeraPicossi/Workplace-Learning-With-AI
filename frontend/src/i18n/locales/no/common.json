@@ -2477,7 +2477,7 @@
     },
     "agiProgress": {
       "title": "AGI‑fremdrift",
-      "subtitle": "Kognitiv bredde på tvers av ti domener (CHC‑inspirert) basert på Hendrycks m.fl. (2025) — oppdatert til oktober-2026 med Claude Opus 4.6–5.5, Gemini 3.x / Gemini 4 Argon og Carbon, Claude Fable 5/5.1, Kimi K2.6/K3/K3.1 Pro (Moonshot), GPT-5.6 Sol, GPT-6 Astra og GPT-6.1 Terra, Grok 4.5–4.7 og DeepSeek V4.1-Flash.",
+      "subtitle": "Kognitiv bredde på tvers av ti domener (CHC‑inspirert) basert på Hendrycks m.fl. (2025) — oppdatert til november-2026 med Claude Opus 4.6–5.5, Claude Fable 5/5.1/5.2, Gemini 3.x / Gemini 4 Argon, Carbon og Neon, Kimi K2.6/K3/K3.1 Pro (Moonshot), GPT-5.6 Sol, GPT-6 Astra, GPT-6.1 Terra og GPT-6.2 Astra, Grok 4.5–4.7 og DeepSeek V4.1-Flash.",
       "benchmarkContext": "Benchmark‑kontekst",
       "paper": "artikkel",
       "loading": "Laster AGI‑fremdrift …",
