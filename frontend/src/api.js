@@ -201,6 +201,34 @@ export async function getAndresMcpStatus() {
 export async function andresResearchSuggest(question, catalog, lang) {
   return apiCall("/api/andres/research/suggest", "POST", { question, catalog, lang });
 }
+// ── Andrés ↔ Nora — supervised inter-AI dialogue ──
+export async function getNoraInfo() {
+  return apiCall("/api/andres/nora/info", "GET");
+}
+export async function listNoraDialogues() {
+  return apiCall("/api/andres/nora/dialogues", "GET");
+}
+export async function createNoraDialogue(title = "", mode = "relay") {
+  return apiCall("/api/andres/nora/dialogues", "POST", { title, mode });
+}
+export async function getNoraDialogue(id) {
+  return apiCall(`/api/andres/nora/dialogues/${id}`, "GET");
+}
+export async function draftNoraTurn(id, instruction = "") {
+  return apiCall(`/api/andres/nora/dialogues/${id}/draft`, "POST", { instruction });
+}
+export async function sendNoraTurn(id, text, edited = false) {
+  return apiCall(`/api/andres/nora/dialogues/${id}/send`, "POST", { text, edited });
+}
+export async function sendNoraReply(id, text) {
+  return apiCall(`/api/andres/nora/dialogues/${id}/nora-reply`, "POST", { text });
+}
+export async function rememberNoraDialogue(id, text, type = "relational") {
+  return apiCall(`/api/andres/nora/dialogues/${id}/remember`, "POST", { text, type });
+}
+export async function closeNoraDialogue(id) {
+  return apiCall(`/api/andres/nora/dialogues/${id}/close`, "POST", {});
+}
 export async function getAndresTimeline(days = 14) {
   return apiCall(`/api/andres/development/timeline?days=${days}`, "GET");
 }
