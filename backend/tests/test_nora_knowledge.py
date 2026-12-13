@@ -78,3 +78,15 @@ def test_remaining_modules_are_grounded():
     assert _run(appmod.help_search(q="Heretic model behavior sycophancy verbosity", lang="en", k=3))["results"]
     assert _run(appmod.help_search(q="security center anonymize my data deletion", lang="en", k=3))["results"]
     assert _run(appmod.help_search(q="prompt manager edit test agent prompts", lang="en", k=3))["results"]
+
+
+def test_new_help_docs_are_localized_es_no():
+    """The es/no translations of the new help docs resolve and are searchable."""
+    import os
+    for base in ("language-agents-help", "agi-hub-help", "heretic-help",
+                 "security-center-help", "prompt-managers-help"):
+        for lang in ("es", "no"):
+            assert os.path.isfile(f"docs/{base}.{lang}.md"), f"missing docs/{base}.{lang}.md"
+    # A Spanish query returns grounded excerpts; same for Norwegian.
+    assert _run(appmod.help_search(q="anonimizar mis datos borrado seguridad", lang="es", k=3))["results"]
+    assert _run(appmod.help_search(q="vokabular spaced repetition språklærer", lang="no", k=3))["results"]
