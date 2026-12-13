@@ -2620,6 +2620,7 @@ _HELP_DOCS = [
     "docs/Voice-Cloning-Discontinuation.md",
     "docs/red-cross-qa-azure-devops-guide.md",
     "docs/nora-api-due-diligence.md",
+    "docs/language-agents-help.md",
 ]
 _HELP_INDEX_CACHE = {}  # lang -> list[{"doc","heading","text"}]
 

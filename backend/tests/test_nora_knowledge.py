@@ -55,3 +55,10 @@ def test_new_modules_are_retrievable():
     # A real query returns grounded excerpts (not empty).
     assert _run(appmod.help_search(q="AI risk analysis", lang="en", k=3))["results"]
     assert _run(appmod.help_search(q="self correcting loop builder judge", lang="en", k=3))["results"]
+
+
+def test_language_agents_help_is_grounded():
+    out = _run(appmod.help_search(q="language tutor vocabulary spaced repetition Japanese", lang="en", k=3))
+    assert "docs/language-agents-help.md" in out["index"]
+    joined = " ".join(r["text"].lower() for r in out["results"])
+    assert any(w in joined for w in ("tutor", "vocabulary", "kana", "srs", "language"))
