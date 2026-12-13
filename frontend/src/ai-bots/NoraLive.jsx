@@ -49,6 +49,7 @@ export default function NoraLive() {
   const [personaId, setPersonaId] = useState("sam"); // character (face/voice)
   const [expressiveness, setExpressiveness] = useState(1); // 0 calm … 2 expressive
   const [noraCard, setNoraCard] = useState(null); // {title, body} Nora pushed onto the screen via show_card
+  const [showData, setShowData] = useState(false); // transparency panel (what's saved / what's sent)
 
   const videoRef = useRef(null);
   const audioRef = useRef(null);
@@ -383,6 +384,34 @@ export default function NoraLive() {
             )}
             <button onClick={refreshUsage} title={tr("refresh", "Refresh")}
               style={{ background: "transparent", border: `1px solid ${colors.border}`, borderRadius: 6, color: colors.textSecondary, cursor: "pointer", fontSize: 11, padding: "2px 7px" }}>↻</button>
+          </div>
+        )}
+      </div>
+
+      {/* Transparency — what's saved locally vs. what's sent to Nuance */}
+      <div style={{ ...card, padding: 0, overflow: "hidden" }}>
+        <button onClick={() => setShowData((v) => !v)} aria-expanded={showData}
+          style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, background: "transparent", border: "none", cursor: "pointer", padding: "12px 16px", color: colors.text, fontSize: 13.5, fontWeight: 700, textAlign: "left" }}>
+          <span>🔐 {tr("dataTitle", "What's saved and what's sent?")}</span>
+          <span style={{ color: colors.textSecondary }}>{showData ? "▲" : "▼"}</span>
+        </button>
+        {showData && (
+          <div style={{ padding: "0 16px 14px", display: "grid", gap: 10, fontSize: 12.5, color: colors.text, lineHeight: 1.55 }}>
+            <div style={{ background: colors.background, border: `1px solid ${colors.border}`, borderLeft: "4px solid #16a34a", borderRadius: 8, padding: "10px 12px" }}>
+              <strong style={{ color: "#16a34a" }}>🟢 {tr("dataLocalTitle", "Kept on this platform (text only)")}</strong>
+              <p style={{ margin: "4px 0 0", color: colors.textSecondary }}>
+                {tr("dataLocal", "Your practice log stores only text: Nora's transcript, your prompt, which tools she used, whether the camera was on (a yes/no flag), and the times. No audio, no video, no images. It stays in this app's database under your account, and you can delete any entry.")}
+              </p>
+            </div>
+            <div style={{ background: colors.background, border: `1px solid ${colors.border}`, borderLeft: "4px solid #dc2626", borderRadius: 8, padding: "10px 12px" }}>
+              <strong style={{ color: "#dc2626" }}>🔴 {tr("dataNuanceTitle", "Sent to Nuance Labs (their servers)")}</strong>
+              <p style={{ margin: "4px 0 0", color: colors.textSecondary }}>
+                {tr("dataNuance", "To generate the avatar, your microphone audio — and your camera video if the camera is on — stream live to Nuance Labs. Per their developer terms, this (your voice, and your face when the camera is on) may be retained and used to train their models. Turning the camera off removes your face, but your voice is still sent. For zero biometric exposure, use the Supervised relay (text) mode instead.")}
+              </p>
+            </div>
+            <span style={{ color: colors.textSecondary, fontSize: 11.5 }}>
+              {tr("dataFootnote", "Demo scope: test content only. Don't share real personal, sensitive, or third-party data.")}
+            </span>
           </div>
         )}
       </div>
