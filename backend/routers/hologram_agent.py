@@ -153,6 +153,7 @@ _README_VIEWER_DOCS = [
     "docs/ROBOMIND_CLINIC_README.md",
     "docs/HUMANIZING_AI_README.md",
     "docs/EA_SECOND_BRAIN_AGENT.md",
+    "docs/language-agents-help.md",
 ]
 
 _PRIMARY_DOC_SET = {d.lower() for d in _README_VIEWER_DOCS} | {
