@@ -1,12 +1,12 @@
 # AI Bots — Brukerhjelp (Nora AI)
 
-**AI Bots** er en sidemeny-gruppe (rett under *Andrés the Robot*) som huser frittstående
-**eksterne** AI-boter du snakker med og — i framtiden — bygger tester og apper mot deres
-API-er. Den er bevisst skilt fra enhver enkelt agent, slik at nye boter kan legges til
-etter hvert som de dukker opp. Den første boten er **Nora AI**.
+**AI Bots** er en gruppe i sidemenyen (rett under *Andrés the Robot*) som huser frittstående
+**eksterne** AI-bots du kobler deg til, samtaler med, og — i fremtiden — bygger tester og
+apper mot API-ene deres. Den er bevisst atskilt fra enhver enkelt agent slik at nye bots kan
+legges til etter hvert som de dukker opp. Den første boten er **Nora AI**.
 
-> Denne siden er brukerveiledningen. For utvikler-oppskriften på hvordan du legger til en
-> ny bot, se [docs/ai-bots-add-a-bot.md](docs/ai-bots-add-a-bot.md).
+> Denne siden er brukerveiledningen. For utvikleroppskriften på å legge til en ny bot, se
+> [docs/ai-bots-add-a-bot.md](docs/ai-bots-add-a-bot.md).
 
 ---
 
@@ -15,89 +15,131 @@ etter hvert som de dukker opp. Den første boten er **Nora AI**.
 **Nora** er en persona fra **Nuance Labs** (en AI-oppstart i Seattle), ikke et laboratorium
 i seg selv. Den kjører på **Nuplex 1.0**, en *full-duplex* audiovisuell modell: den lytter
 og snakker samtidig og svarer med **ansikt og stemme** i sanntid, så du kan avbryte eller
-skifte tema midt i en setning. Nora ble presentert **17. nov. 2026**; den tidligere
-personaen **Emma** ble lansert 9. nov. 2026.
+bytte tema midt i en setning. Nora ble avduket **17. nov 2026**; den tidligere personaen
+**Emma** ble lansert 9. nov 2026.
 
-Ifølge rapporter, og verdt å vite før du stoler på den:
+Rapportert, og verdt å vite før du stoler på den:
 
-- Den er en **Research Preview** (forskningsforhåndsvisning) — tidlig beta; ruter/atferd
-  kan endres.
-- **Kun engelsk** og **kun for voksne** foreløpig; **nettleserbasert** (app.nuancelabs.ai).
+- Den er en **Research Preview** — tidlig beta; ruter/atferd kan endres.
+- **Kun engelsk** og **kun voksne** foreløpig; **nettleserbasert** (app.nuancelabs.ai).
 - Du kan chatte fra nettleseren **uten konto**; en **gratis registrering** låser opp
   ubegrensede samtaler, lagrede opptak og **tilgang til utvikler-API-et**.
 
-Åpne panelet **ℹ️ Om Nora AI & Nuance Labs** inne i modulen for den fullstendige,
-kildebelagte bakgrunnen (selskap, teknologi, personaer, mottakelse og kildelisten).
+Åpne panelet **ℹ️ About Nora AI & Nuance Labs** inne i modulen for full, kildebelagt
+bakgrunn (selskap, teknologi, personaer, mottakelse og kildelisten).
 
 ---
 
-## Hvordan modulen vår fungerer — et overvåket relé
+## Hvordan modulen vår virker — et veiledet relé
 
-Vi koblet **ikke** opp en blind autonom A2A-chat (Nora er en registreringsstyrt
-videoavatar uten offentlige legitimasjoner her). I stedet er modulen et **overvåket
+Vi koblet **ikke** opp en blind autonom A2A-chat (Nora er en video-avatar med påkrevd
+registrering og ingen offentlige legitimasjoner her). I stedet er modulen en **veiledet
 relé-copilot**:
 
-1. **Andrés utformer** neste tur med sin egen stemme.
-2. **Du godkjenner, redigerer og videresender** meldingen til den ekte Nora (i nettleseren
-   din).
-3. **Du limer inn Noras svar tilbake** — eller en tydelig merket **simulert Nora** svarer,
-   så du kan øve offline.
+1. **Andrés skriver utkast** til neste tur med sin egen stemme.
+2. **Du godkjenner, redigerer og videresender** det til den ekte Nora (i nettleseren din).
+3. **Du limer inn Noras svar tilbake** — eller en tydelig merket **simulert Nora** svarer så
+   du kan øve offline.
 4. Du kan **huske** nyttige utvekslinger og **lukke** en dialog.
 
-Backend: `/api/andres/nora/*` (samling `andres_nora_dialogues`). Ingen legitimasjon lagres,
-og ingenting sendes til Nuance Labs automatisk — **du** er alltid med i løkka.
+Backend: `/api/andres/nora/*` (samlingen `andres_nora_dialogues`). Ingen legitimasjoner
+lagres, og ingenting sendes til Nuance Labs automatisk — **du** er alltid med i løkken.
+
+---
+
+## Live avatar-modus (beta)
+
+Modulen har **to moduser**, byttet øverst:
+
+- **🤝 Veiledet relé** (standard) — den lim-inn-baserte copiloten beskrevet over; ingenting
+  forlater denne appen automatisk.
+- **🎭 Live avatar (beta)** — en **sanntidssamtale** med Noras ansikt og stemme over WebRTC,
+  med Nuance Live-API-et. Backend-en din lager et kortlivet økt-token med den hemmelige
+  `NORA_API_KEY` (nøkkelen når aldri nettleseren). **Kun demo-/testinnhold.** Hver samtale
+  **bruker kreditter** mens den kjører (~10/dag på beta-planen, én om gangen); en
+  **auto-stopp-grense** og et **kredittpanel** hjelper deg å ikke bruke for mye. Nora kan
+  bruke tre verktøy — **live nettsøk**, **AGI Progress Tracker** og **vise et kort** på
+  skjermen din — og hver samtale lagres i en **øvingslogg** du kan gjennomgå eller slette
+  (å gjennomgå koster ingen kreditter).
+
+### 🔐 Hva lagres og hva sendes? (transparenspanelet i modulen)
+
+Live-modus viser et **"Hva lagres og hva sendes?"**-panel; her er det i sin helhet:
+
+- **🟢 Beholdes på denne plattformen (kun tekst).** Øvingsloggen lagrer **kun tekst**: Noras
+  transkripsjon, ledeteksten din, hvilke verktøy hun brukte, om kameraet var på (et ja/nei-
+  flagg) og tidspunktene. **Ingen lyd, ingen video, ingen bilder.** Det ligger i denne
+  appens database (`nora_live_sessions`) under din konto, og du kan slette hver oppføring.
+- **🔴 Sendes til Nuance Labs (deres servere).** For å generere avataren strømmes
+  **mikrofonlyden din — og kameravideoen din hvis kameraet er på — live til Nuance Labs**
+  (avataren kjører i deres sky, ikke på din PC). Ifølge utviklervilkårene deres kan dette
+  (**stemmen din, og ansiktet ditt når kameraet er på**) **beholdes og brukes til å trene
+  modellene deres**. Å slå av kameraet fjerner **ansiktet** ditt, men **stemmen sendes
+  fortsatt**. For **null biometrisk eksponering**, bruk **Veiledet relé** (tekst)-modus i
+  stedet.
+
+### Kan jeg bruke mitt eget ansikt eller stemme?
+
+**Nei — ikke med dagens API** (bekreftet mot Nuances live-dokumenter, des 2026):
+
+- **Eget ansikt:** FAQ-en deres svarer *"Can I use my own avatar?"* med **"Not currently."**
+  Ansiktssettet er fastlåst til de tre innebygde karakterene (**Sam**, **Sonia**, **Mira**).
+- **Egen stemme:** *"Can I bring my own voice?"* → **"Not currently."** At "Sonia har sin
+  egen stemme" betyr bare en distinkt **innebygd** stemme (Sam og Mira deler én), **ikke**
+  at du kan levere din. `persona_id` velger bare hvilken av de tre som brukes.
+- **Kloning** av *din* stemme er en egen WLWAI-funksjon (**Voicebox**, i Språkagentene) og
+  **kan ikke** injiseres i Nuance-avataren — de er atskilte opplevelser.
 
 ---
 
 ## Hvilken LLM bruker Nora?
 
-**Ikke oppgitt.** Nuance Labs har ikke publisert språkmodellen bak Nuplex — bare det
-audiovisuelle laget beskrives. Spurt direkte i samtale (Opus? GPT? Grok? Fable?) sier Nora
-at den **ikke vet** hvilken modell den bruker; den beskriver seg selv som "the whole thing
-talking" (alt som snakker til deg), med modellen abstrahert bort (førstehåndstest, des.
-2026).
+**Ikke offentliggjort.** Nuance Labs har ikke publisert grunnspråkmodellen bak Nuplex — kun
+det audiovisuelle laget er beskrevet. Spurt direkte i samtale (Opus? GPT? Grok? Fable?) sier
+Nora at den **ikke vet** hvilken modell den bruker; den beskriver seg selv som "det hele som
+snakker", med modellen abstrahert bort (førstehånds test, des 2026).
 
-Fordi den underliggende modellen ikke er oppgitt, er **Nora ikke plassert på AGI Progress
-Tracker** — det er ingenting å skåre, og den måler dessuten en *annen akse* (audiovisuelt
-sanntidsnærvær, ikke kognitiv bredde). Se **"annen akse"**-notatet på AGI Progress Tracker
-for hele resonnementet.
+Fordi den underliggende modellen ikke er offentliggjort, **plasseres ikke Nora på AGI
+Progress Tracker** — det er ingenting å score, og den måler en *annen akse* (audiovisuell
+tilstedeværelse i sanntid, ikke kognitiv bredde). Se **"Different axis"**-notatet på AGI
+Progress Tracker for hele resonnementet.
 
 ---
 
 ## Vurderer du API-et? En due-diligence-sjekkliste
 
 Å registrere seg **gratis for å utforske** er lav risiko. Før du **bygger noe inn i WLWAI
-med ekte brukerdata**, bekreft følgende (tredjepartsrapporter — verifiser på det offisielle
+med ekte brukerdata**, bekreft dette (tredjepartsrapporter — verifiser på det offisielle
 nettstedet):
 
-- **Priser / kvoter** — ingen offentlig prisliste; måles via kreditter + samtidighet,
-  oppgitt etter registrering.
-- **⚠️ Data- og treningsvilkår** — en anmeldelse hevder at vilkårene gir lisens til å
-  **trene på innholdet ditt**, med et uklart opt-out. Verifiser før du sender noen
+- **Priser / kvoter** — ingen offentlig prisliste; målt via kreditter + samtidighet,
+  avslørt etter registrering.
+- **⚠️ Data- og treningsvilkår** — en gjennomgang hevder at vilkårene gir lisens til å
+  **trene på innholdet ditt**, med et uklart fravalg. Verifiser før du sender noe
   bruker-lyd/-video.
-- **Egendefinerte personaer** — betaen tilbyr **standard** personaer (Emma/Nora); et
-  egendefinert ansikt krever en direkte avtale + den virkelige personens uttrykkelige
-  tillatelse.
-- **Vannmerke** — API-video har ifølge rapporter et synlig vannmerke.
-- **Kun engelsk** — begrenser bruk for de ikke-engelske Language Agents.
+- **Egendefinerte personaer** — betaen tilbyr kun **standard**-personaer (Sam/Sonia/Mira);
+  live-dokumentene bekrefter at du **ikke kan** bruke ditt eget ansikt eller stemme ("Not
+  currently"). Se *"Kan jeg bruke mitt eget ansikt eller stemme?"* over.
+- **Vannmerke** — API-videoen bærer visstnok et synlig vannmerke.
+- **Kun engelsk** — begrenser bruken for de ikke-engelske Språkagentene.
 
-**Viktig begrensning:** API-et er et vertsbasert **avatar + persona**-produkt, ikke en
-generell LLM — du bygger inn *deres* modell, du styrer den ikke med dine egne agenters
-logikk. Behandle det som et samtale-tillegg, ikke en hjerne du kontrollerer.
+**Nøkkelbegrensning:** API-et er et hostet **avatar + persona**-produkt, ikke en generell
+LLM — du bygger inn *deres* modell, du styrer den ikke med dine egne agenters logikk.
+Behandle den som et påbygd samtalelag, ikke en hjerne du kontrollerer.
 
 **Hvis du bestemmer deg for å integrere:** modulen er klar. Sett botens `apiStatus` til
 `available` i `frontend/src/ai-bots/botsRegistry.js`, og oppgi nøkkelen via miljøvariabelen
-**`NORA_API_KEY`** (aldri i git).
+**`NORA_API_KEY`** (aldri committet til git).
 
-> **Vilkår gjennomgått (11. des. 2026):** vi leste Nuance Labs' Developer Agreement, AUP og
-> Privacy Policy. Nøkkelpunkt: bruk av API-et gir Nuance en **evigvarende, ugjenkallelig
+> **Vilkår gjennomgått (2026-12-11):** vi leste Nuance Labs' Developer Agreement, AUP og
+> Privacy Policy. Nøkkelpunkt: å bruke API-et gir Nuance en **evigvarende, ugjenkallelig
 > lisens til å trene på innholdet ditt — inkludert ansikter og stemmer**. Beslutning:
-> akseptert for **demoer med testinnhold; ingen ekte brukerdata**. Full analyse:
+> akseptert for **demoer kun med testinnhold; ingen ekte brukerdata**. Full analyse:
 > [docs/nora-api-due-diligence.md](docs/nora-api-due-diligence.md).
 
 ---
 
 ## Hvor du finner det
 
-Sidemeny → **AI Bots → Nora AI**. **ℹ️ Om**-panelet bærer den kildebelagte bakgrunnen;
-dialogområdet under kjører det overvåkede reléet.
+Sidemeny → **AI Bots → Nora AI**. **ℹ️ About**-panelet bærer den kildebelagte bakgrunnen;
+dialogområdet under kjører det veiledede reléet.
