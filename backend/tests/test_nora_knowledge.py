@@ -62,3 +62,19 @@ def test_language_agents_help_is_grounded():
     assert "docs/language-agents-help.md" in out["index"]
     joined = " ".join(r["text"].lower() for r in out["results"])
     assert any(w in joined for w in ("tutor", "vocabulary", "kana", "srs", "language"))
+
+
+def test_remaining_modules_are_grounded():
+    """The last 4 modules (AGI Hub, Heretic, Security Center, Prompt Managers) now have docs."""
+    for doc in (
+        "docs/agi-hub-help.md",
+        "docs/heretic-help.md",
+        "docs/security-center-help.md",
+        "docs/prompt-managers-help.md",
+    ):
+        assert doc in appmod._HELP_DOCS
+    # Each returns grounded excerpts for a natural question about it.
+    assert _run(appmod.help_search(q="AGI progress tracker score models", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="Heretic model behavior sycophancy verbosity", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="security center anonymize my data deletion", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="prompt manager edit test agent prompts", lang="en", k=3))["results"]

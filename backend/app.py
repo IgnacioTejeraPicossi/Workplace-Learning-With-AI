@@ -2621,6 +2621,10 @@ _HELP_DOCS = [
     "docs/red-cross-qa-azure-devops-guide.md",
     "docs/nora-api-due-diligence.md",
     "docs/language-agents-help.md",
+    "docs/agi-hub-help.md",
+    "docs/heretic-help.md",
+    "docs/security-center-help.md",
+    "docs/prompt-managers-help.md",
 ]
 _HELP_INDEX_CACHE = {}  # lang -> list[{"doc","heading","text"}]
 

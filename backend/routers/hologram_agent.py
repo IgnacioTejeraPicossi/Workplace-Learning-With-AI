@@ -156,6 +156,10 @@ _README_VIEWER_DOCS = [
     "docs/HUMANIZING_AI_README.md",
     "docs/EA_SECOND_BRAIN_AGENT.md",
     "docs/language-agents-help.md",
+    "docs/agi-hub-help.md",
+    "docs/heretic-help.md",
+    "docs/security-center-help.md",
+    "docs/prompt-managers-help.md",
 ]
 
 _PRIMARY_DOC_SET = {d.lower() for d in _README_VIEWER_DOCS} | {

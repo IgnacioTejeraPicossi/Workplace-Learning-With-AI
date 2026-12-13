@@ -445,6 +445,10 @@ export default function ReadmeViewer() {
           <option value="docs/api-config-help.md">docs/api-config-help.md</option>
           <option value="docs/ai-study-buddy.md">docs/ai-study-buddy.md</option>
           <option value="docs/language-agents-help.md">docs/language-agents-help.md</option>
+          <option value="docs/agi-hub-help.md">docs/agi-hub-help.md</option>
+          <option value="docs/heretic-help.md">docs/heretic-help.md</option>
+          <option value="docs/security-center-help.md">docs/security-center-help.md</option>
+          <option value="docs/prompt-managers-help.md">docs/prompt-managers-help.md</option>
           <option value="docs/architecture.md">docs/architecture.md</option>
           <option value="docs/deployment.md">docs/deployment.md</option>
           <option value="docs/n8n.md">docs/n8n.md</option>
