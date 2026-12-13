@@ -31,3 +31,27 @@ def test_help_search_empty_query_is_safe():
     assert out["success"] is True
     assert out["results"] == []  # nothing to search → no hallucinated hits
     assert "docs/ai-bots-help.md" in out["index"]
+
+
+def test_every_corpus_doc_exists_on_disk():
+    """Guards against typo'd paths: a bad entry is silently skipped by the index,
+    so assert each help doc actually resolves to a file."""
+    import os
+    missing = [d for d in appmod._HELP_DOCS
+               if not os.path.isfile(os.path.abspath(os.path.join(".", d)))]
+    assert not missing, f"_HELP_DOCS entries not found on disk: {missing}"
+
+
+def test_new_modules_are_retrievable():
+    """The module docs added to the corpus should be searchable and indexed."""
+    index = _run(appmod.help_search(q="repo analyzer", lang="en", k=3))["index"]
+    for doc in (
+        "docs/Repo-Analyzer-Cursor-AI-Implementation.md",
+        "docs/AI_RISK_ANALYSIS_GUIDE.md",
+        "docs/AI_AGENT_BRIDGE_ARCHITECTURE.md",
+        "docs/self-correcting-loop-agent-plan.md",
+    ):
+        assert doc in index, f"{doc} not indexed"
+    # A real query returns grounded excerpts (not empty).
+    assert _run(appmod.help_search(q="AI risk analysis", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="self correcting loop builder judge", lang="en", k=3))["results"]

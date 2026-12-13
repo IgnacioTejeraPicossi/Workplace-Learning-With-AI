@@ -2609,6 +2609,17 @@ _HELP_DOCS = [
     "docs/EA_SECOND_BRAIN_AGENT.md",
     "docs/MCP_TESTING_GUIDE.md",
     "docs/TESTING.md",
+    # Module knowledge added 2026-12-13 so Nora Live's wlwai_knowledge tool (and the
+    # AI Study Companion) can ground answers across the rest of the modules.
+    "docs/Repo-Analyzer-Cursor-AI-Implementation.md",
+    "docs/ENHANCED_ANALYSIS_GUIDE.md",
+    "docs/AI_RISK_ANALYSIS_GUIDE.md",
+    "docs/AI_AGENT_BRIDGE_ARCHITECTURE.md",
+    "docs/J_MESSAGES_RETROSPECTIVE_LEARNING.md",
+    "docs/self-correcting-loop-agent-plan.md",
+    "docs/Voice-Cloning-Discontinuation.md",
+    "docs/red-cross-qa-azure-devops-guide.md",
+    "docs/nora-api-due-diligence.md",
 ]
 _HELP_INDEX_CACHE = {}  # lang -> list[{"doc","heading","text"}]
 
