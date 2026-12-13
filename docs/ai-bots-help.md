@@ -57,9 +57,9 @@ The module has **two modes**, switched at the top:
   the secret `NORA_API_KEY` (the key never reaches the browser). **Demo / test content
   only.** Each conversation **spends credits** while it runs (~10/day on the beta plan, one
   at a time); an **auto-end cap** and a **credits panel** help you not overspend. Nora can
-  use three tools — **live web search**, the **AGI Progress Tracker**, and **show a card**
-  on your screen — and every conversation is saved to a **practice log** you can review or
-  delete (reviewing costs no credits).
+  use four tools — **look things up in this platform's own docs**, **live web search**, the
+  **AGI Progress Tracker**, and **show a card** on your screen — and every conversation is
+  saved to a **practice log** you can review or delete (reviewing costs no credits).
 
 ### 🔐 What's saved and what's sent? (the in-module transparency panel)
 
@@ -88,6 +88,26 @@ The Live mode shows a **"What's saved and what's sent?"** panel; here it is in f
 - Voice-**cloning** of *your* voice is a separate WLWAI capability (**Voicebox**, in the
   Language Agents) and **cannot** be injected into the Nuance avatar — they are separate
   experiences.
+
+### Why Nora has a docs tool and live web search
+
+Nora's avatar runs in Nuance's cloud, but the model behind it has **no live internet access
+of its own** — it answers from its **trained knowledge** (a fixed cutoff, not disclosed)
+plus your prompt. Nuance's own docs confirm this: the only built-in tools are `stay_quiet`,
+`end_call` and `call_time`, web search is listed as *"bring your own,"* and with tools off
+the persona answers *"only from its prompt, what it knows and its built-in tools."* So to
+answer about **current events** or about **this platform**, the app must hand her a tool its
+own backend answers:
+
+- **WLWAI docs lookup** (`wlwai_knowledge`) → searches this platform's help corpus (RAG), so
+  she cites your real modules instead of guessing.
+- **Live web search** (`web_search`) → runs a real DuckDuckGo search on our backend
+  (`/api/web-search-ai`) and hands back a cited answer, giving her **post-cutoff / real-time**
+  facts her trained model cannot know.
+
+"In the cloud" only means *where she runs*, not that she browses the web. These tools are
+exactly Nuance's intended **"bring in knowledge"** pattern — and they are what make her
+genuinely useful here.
 
 ---
 

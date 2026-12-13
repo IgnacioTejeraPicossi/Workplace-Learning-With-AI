@@ -60,10 +60,10 @@ El módulo tiene **dos modos**, conmutables arriba:
   vida con la clave secreta `NORA_API_KEY` (la clave nunca llega al navegador). **Solo
   contenido demo / de prueba.** Cada conversación **gasta créditos** mientras corre (~10/día
   en el plan beta, de uno en uno); un **corte automático** y un **panel de créditos** te
-  ayudan a no excederte. Nora puede usar tres tools — **búsqueda web en vivo**, el **AGI
-  Progress Tracker** y **mostrar una tarjeta** en tu pantalla — y cada conversación se
-  guarda en una **bitácora de práctica** que puedes revisar o borrar (revisar no gasta
-  créditos).
+  ayudan a no excederte. Nora puede usar cuatro tools — **consultar los docs de esta
+  plataforma**, **búsqueda web en vivo**, el **AGI Progress Tracker** y **mostrar una
+  tarjeta** en tu pantalla — y cada conversación se guarda en una **bitácora de práctica**
+  que puedes revisar o borrar (revisar no gasta créditos).
 
 ### 🔐 ¿Qué se guarda y qué se envía? (el panel de transparencia del módulo)
 
@@ -92,6 +92,26 @@ El modo Live muestra un panel **"¿Qué se guarda y qué se envía?"**; aquí es
   **no** que puedas aportar la tuya. El `persona_id` solo elige cuál de las tres se usa.
 - **Clonar** *tu* voz es una capacidad aparte de WLWAI (**Voicebox**, en los Agentes de
   Idiomas) y **no** puede inyectarse en el avatar de Nuance — son experiencias separadas.
+
+### Por qué Nora tiene un tool de docs y búsqueda web en vivo
+
+El avatar de Nora corre en la nube de Nuance, pero el modelo tras él **no tiene acceso
+propio a internet en vivo** — responde con su **conocimiento entrenado** (un corte fijo, no
+divulgado) más tu prompt. La propia doc de Nuance lo confirma: las únicas tools integradas
+son `stay_quiet`, `end_call` y `call_time`, la búsqueda web figura como *"bring your own"*,
+y con las tools desactivadas la persona responde *"only from its prompt, what it knows and
+its built-in tools"*. Así que para responder sobre **actualidad** o sobre **esta
+plataforma**, la app debe darle un tool que resuelve su propio backend:
+
+- **Consulta de docs WLWAI** (`wlwai_knowledge`) → busca en el corpus de ayuda de la
+  plataforma (RAG), para que cite tus módulos reales en vez de improvisar.
+- **Búsqueda web en vivo** (`web_search`) → hace una búsqueda real en DuckDuckGo en nuestro
+  backend (`/api/web-search-ai`) y devuelve una respuesta con fuentes, dándole datos
+  **posteriores a su corte / en tiempo real** que su modelo entrenado no puede conocer.
+
+"En la nube" solo significa *dónde corre*, no que navegue la web. Estas tools son justo el
+patrón **"bring in knowledge"** que recomienda Nuance — y son lo que la hace realmente útil
+aquí.
 
 ---
 

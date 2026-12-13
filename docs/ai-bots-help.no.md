@@ -58,9 +58,9 @@ Modulen har **to moduser**, byttet øverst:
   `NORA_API_KEY` (nøkkelen når aldri nettleseren). **Kun demo-/testinnhold.** Hver samtale
   **bruker kreditter** mens den kjører (~10/dag på beta-planen, én om gangen); en
   **auto-stopp-grense** og et **kredittpanel** hjelper deg å ikke bruke for mye. Nora kan
-  bruke tre verktøy — **live nettsøk**, **AGI Progress Tracker** og **vise et kort** på
-  skjermen din — og hver samtale lagres i en **øvingslogg** du kan gjennomgå eller slette
-  (å gjennomgå koster ingen kreditter).
+  bruke fire verktøy — **slå opp i plattformens egne dokumenter**, **live nettsøk**, **AGI
+  Progress Tracker** og **vise et kort** på skjermen din — og hver samtale lagres i en
+  **øvingslogg** du kan gjennomgå eller slette (å gjennomgå koster ingen kreditter).
 
 ### 🔐 Hva lagres og hva sendes? (transparenspanelet i modulen)
 
@@ -89,6 +89,26 @@ Live-modus viser et **"Hva lagres og hva sendes?"**-panel; her er det i sin helh
   at du kan levere din. `persona_id` velger bare hvilken av de tre som brukes.
 - **Kloning** av *din* stemme er en egen WLWAI-funksjon (**Voicebox**, i Språkagentene) og
   **kan ikke** injiseres i Nuance-avataren — de er atskilte opplevelser.
+
+### Hvorfor Nora har et dokument-verktøy og live nettsøk
+
+Noras avatar kjører i Nuances sky, men modellen bak den har **ingen egen live
+internettilgang** — den svarer ut fra sin **trente kunnskap** (en fast grense, ikke
+offentliggjort) pluss ledeteksten din. Nuances egne dokumenter bekrefter dette: de eneste
+innebygde verktøyene er `stay_quiet`, `end_call` og `call_time`, nettsøk er oppført som
+*"bring your own,"* og med verktøy av svarer personaen *"only from its prompt, what it knows
+and its built-in tools."* Så for å svare om **aktuelle hendelser** eller om **denne
+plattformen** må appen gi henne et verktøy som dens egen backend besvarer:
+
+- **WLWAI-dokumentoppslag** (`wlwai_knowledge`) → søker i plattformens hjelpekorpus (RAG),
+  så hun siterer dine ekte moduler i stedet for å gjette.
+- **Live nettsøk** (`web_search`) → kjører et ekte DuckDuckGo-søk på backend-en vår
+  (`/api/web-search-ai`) og gir tilbake et kildebelagt svar, som gir henne **fakta etter
+  kunnskapsgrensen / i sanntid** som den trente modellen ikke kan kjenne.
+
+"I skyen" betyr bare *hvor hun kjører*, ikke at hun surfer på nettet. Disse verktøyene er
+nettopp Nuances tiltenkte **"bring in knowledge"**-mønster — og de er det som gjør henne
+virkelig nyttig her.
 
 ---
 
