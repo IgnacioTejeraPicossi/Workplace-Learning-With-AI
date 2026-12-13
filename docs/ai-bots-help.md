@@ -46,6 +46,51 @@ stored, and nothing is sent to Nuance Labs automatically — **you** are always 
 
 ---
 
+## Live avatar mode (beta)
+
+The module has **two modes**, switched at the top:
+
+- **🤝 Supervised relay** (default) — the paste-based co-pilot described above; nothing
+  leaves this app automatically.
+- **🎭 Live avatar (beta)** — a **real-time conversation** with Nora's face and voice over
+  WebRTC, using the Nuance Live API. Your backend mints a short-lived session token with
+  the secret `NORA_API_KEY` (the key never reaches the browser). **Demo / test content
+  only.** Each conversation **spends credits** while it runs (~10/day on the beta plan, one
+  at a time); an **auto-end cap** and a **credits panel** help you not overspend. Nora can
+  use three tools — **live web search**, the **AGI Progress Tracker**, and **show a card**
+  on your screen — and every conversation is saved to a **practice log** you can review or
+  delete (reviewing costs no credits).
+
+### 🔐 What's saved and what's sent? (the in-module transparency panel)
+
+The Live mode shows a **"What's saved and what's sent?"** panel; here it is in full:
+
+- **🟢 Kept on this platform (text only).** The practice log stores **only text**: Nora's
+  transcript, your prompt, which tools she used, whether the camera was on (a yes/no flag),
+  and the times. **No audio, no video, no images.** It lives in this app's database
+  (`nora_live_sessions`) under your account, and you can delete any entry.
+- **🔴 Sent to Nuance Labs (their servers).** To generate the avatar, your **microphone
+  audio — and your camera video if the camera is on — stream live to Nuance Labs** (the
+  avatar runs on their cloud, not your PC). Per their developer terms, this (**your voice,
+  and your face when the camera is on**) **may be retained and used to train their models**.
+  Turning the camera off removes your **face**, but your **voice is still sent**. For **zero
+  biometric exposure**, use the **Supervised relay** (text) mode instead.
+
+### Can I use my own face or voice?
+
+**No — not with the current API** (confirmed against Nuance's live docs, Dec 2026):
+
+- **Own face:** their FAQ answers *"Can I use my own avatar?"* with **"Not currently."** The
+  face set is fixed to the three built-in characters (**Sam**, **Sonia**, **Mira**).
+- **Own voice:** *"Can I bring my own voice?"* → **"Not currently."** "Sonia has her own
+  voice" only means a distinct **built-in** voice (Sam and Mira share one), **not** that you
+  can supply yours. The `persona_id` only selects which of the three is used.
+- Voice-**cloning** of *your* voice is a separate WLWAI capability (**Voicebox**, in the
+  Language Agents) and **cannot** be injected into the Nuance avatar — they are separate
+  experiences.
+
+---
+
 ## Which LLM does Nora use?
 
 **Undisclosed.** Nuance Labs has not published the base language model behind Nuplex —
@@ -69,8 +114,9 @@ real user data**, confirm these (third-party reports — verify on the official 
   revealed after sign-up.
 - **⚠️ Data & training terms** — a review claims the terms grant a licence to **train on
   your content**, with an unclear opt-out. Verify before sending any user audio/video.
-- **Custom personas** — the beta offers **stock** personas (Emma/Nora); a custom face
-  needs a direct arrangement + the real person's explicit permission.
+- **Custom personas** — the beta offers only **stock** personas (Sam/Sonia/Mira); the live
+  docs confirm you **cannot** use your own face or voice ("Not currently"). See *"Can I use
+  my own face or voice?"* above.
 - **Watermark** — API video reportedly carries a visible watermark.
 - **English-only** — limits use for the non-English Language Agents.
 
