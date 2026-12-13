@@ -4,6 +4,7 @@ import { useTheme } from "../ThemeContext";
 import {
   getNoraLiveConfig, getNoraSessionToken, noraWebSearch, getNoraUsage,
   saveNoraTranscript, listNoraTranscripts, deleteNoraTranscript, getAgiProgress,
+  searchWlwaiDocs,
 } from "../api";
 
 // Characters Nuance offers (docs.nuancelabs.ai/configure/personas). sam = default.
@@ -30,9 +31,10 @@ const DEFAULT_PROMPT =
   "You are an AI — say so plainly if asked.";
 
 export default function NoraLive() {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const { colors } = useTheme();
   const tr = (k, d) => t(`noraBot.live.${k}`, d);
+  const uiLang = (i18n && i18n.language ? String(i18n.language) : "en").slice(0, 2);
 
   const [configured, setConfigured] = useState(null); // null=loading
   const [status, setStatus] = useState("idle"); // idle|connecting|live|ended
@@ -171,8 +173,21 @@ export default function NoraLive() {
         type: "responses",
         responses: {
           instructions:
-            "You have three tools. Call web_search when the user asks about current events, news, recent facts, prices, or anything needing fresh information from the internet. Call agi_tracker when the user asks about AGI progress or which AI model is closest to AGI. Call show_card to put a short title + text on the user's screen — a summary, a definition, a small list, or a key takeaway — whenever it helps them follow along; keep talking naturally while you do. For the first two, say you're looking it up, then answer in one or two short sentences based on what comes back.",
+            "You have four tools. Call wlwai_knowledge FIRST whenever the user asks anything specific about THIS platform (Workplace Learning With AI) — what it does, what a module does, how a feature works — and answer ONLY from the excerpts it returns; if it returns nothing relevant, say you're not sure rather than guessing or inventing features. Call web_search for current events, news, recent facts, prices, or anything needing fresh information from the open internet. Call agi_tracker when the user asks about AGI progress or which AI model is closest to AGI. Call show_card to put a short title + text on the user's screen — a summary, a definition, a small list, or a key takeaway — whenever it helps them follow along; keep talking naturally while you do. For the lookup tools, say you're checking, then answer in one or two short sentences based on what comes back.",
           tools: [
+            {
+              type: "function",
+              name: "wlwai_knowledge",
+              description:
+                "Searches THIS platform's own documentation (the Workplace Learning With AI modules, features and help) and returns real excerpts. Use it whenever the user asks what the platform or a specific module does, how a feature works, or anything specific about this app — instead of guessing.",
+              parameters: {
+                type: "object",
+                properties: {
+                  query: { type: "string", description: "What to look up about the platform or a module." },
+                },
+                required: ["query"],
+              },
+            },
             {
               type: "function",
               name: "web_search",
@@ -277,6 +292,25 @@ export default function NoraLive() {
       // Tools: run Nora's tool calls (web search → WLWAI's /api/web-search-ai).
       conversation.onToolCall(async (call) => {
         try {
+          if (call.name === "wlwai_knowledge") {
+            const q = String((call.arguments && call.arguments.query) || "").trim();
+            if (!toolsUsedRef.current.includes("wlwai_knowledge")) toolsUsedRef.current.push("wlwai_knowledge");
+            setToolStatus(`📚 ${tr("docsLookup", "Looking it up in the WLWAI docs")}…`);
+            const data = await searchWlwaiDocs(q, uiLang, 4);
+            setToolStatus("");
+            const results = ((data && data.results) || []).map((r) => ({
+              source: r.heading && r.heading !== r.doc ? `${r.doc} — ${r.heading}` : r.doc,
+              text: String(r.text || "").slice(0, 900),
+            }));
+            await conversation.sendToolResult(call.callId, {
+              note: results.length
+                ? "Answer only from these WLWAI documentation excerpts; do not invent features."
+                : "No matching platform docs found — tell the user you're not sure rather than guessing.",
+              results,
+              available_docs: (data && data.index) || [],
+            });
+            return;
+          }
           if (call.name === "web_search") {
             const q = String((call.arguments && call.arguments.query) || "").trim();
             if (!toolsUsedRef.current.includes("web_search")) toolsUsedRef.current.push("web_search");

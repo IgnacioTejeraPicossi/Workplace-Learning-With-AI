@@ -259,6 +259,10 @@ export async function deleteNoraTranscript(id) {
 export async function getAgiProgress() {
   return apiCall("/api/agi/progress", "GET");
 }
+// WLWAI documentation search (keyword RAG over the help corpus) — grounds Nora Live.
+export async function searchWlwaiDocs(q, lang = "en", k = 4) {
+  return apiCall(`/api/help/search?q=${encodeURIComponent(q || "")}&lang=${encodeURIComponent(lang)}&k=${k}`, "GET");
+}
 export async function getAndresTimeline(days = 14) {
   return apiCall(`/api/andres/development/timeline?days=${days}`, "GET");
 }
