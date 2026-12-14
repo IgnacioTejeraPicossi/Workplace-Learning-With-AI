@@ -129,6 +129,28 @@ razonamiento completo.
 
 ---
 
+## ℹ️ Sobre Nora AI y Nuance Labs (panel de contexto)
+
+El módulo también muestra un panel plegable **«Sobre Nora AI y Nuance Labs»**. Es **contexto
+recopilado de cobertura pública** (según se informa; fiabilidad variable) — **solo
+informativo, no una afirmación de esta app** — parafraseado y con crédito a sus fuentes. En
+resumen:
+
+- **La empresa:** una startup de IA con sede en Seattle, según se informa fundada a
+  principios de 2025, que construye modelos fundacionales audiovisuales para conversar cara a
+  cara.
+- **La tecnología — Nuplex 1.0:** un modelo *«full-duplex»* (escucha y habla a la vez,
+  responde con rostro además de voz); hay una API para desarrolladores en beta.
+- **Emma y Nora:** dos personas — Emma (9 nov 2026) y Nora (17 nov 2026); desde el navegador,
+  y según se informa **solo para adultos y solo en inglés**.
+- **Modelo y repercusión:** el LLM base no está divulgado (ver arriba); Nora se volvió viral
+  en TikTok, desatando un debate sobre privacidad y realismo «perturbador».
+
+El panel (viñetas, aviso y la nota ℹ️ sobre «Nora AI Pro») está disponible en **inglés,
+español y noruego**; los enlaces de fuentes se muestran tal cual.
+
+---
+
 ## ¿Pensando en la API? Una checklist de due-diligence
 
 Registrarse **gratis para explorar** es de bajo riesgo. Antes de **construir algo en WLWAI

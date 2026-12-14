@@ -125,6 +125,26 @@ AGI Progress Tracker for the full reasoning.
 
 ---
 
+## ℹ️ About Nora AI & Nuance Labs (background panel)
+
+The module also shows a collapsible **"About Nora AI & Nuance Labs"** panel. It is
+**background compiled from public coverage** (reported; reliability varies) — **informational
+only, not a claim by this app** — paraphrased and credited to its sources. In short:
+
+- **The company:** a Seattle AI startup, reportedly founded in early 2025, building
+  audio-visual foundation models for face-to-face conversation.
+- **The tech — Nuplex 1.0:** a *"full-duplex"* model (listens and speaks at once, responds
+  with face as well as voice); a developer API is in beta.
+- **Emma & Nora:** two personas — Emma (9 Nov 2026) and Nora (17 Nov 2026); browser-based,
+  and reported to be **adults-only and English-only**.
+- **Model & reception:** the base LLM is undisclosed (see above); Nora went viral on TikTok,
+  sparking debate about privacy and "uncanny" realism.
+
+The panel (bullets, disclaimer and the ℹ️ "Nora AI Pro" note) is available in **English,
+Spanish and Norwegian**; the source links are shown as-is.
+
+---
+
 ## Thinking about the API? A due-diligence checklist
 
 Signing up **free to explore** is low-risk. Before **building anything into WLWAI with

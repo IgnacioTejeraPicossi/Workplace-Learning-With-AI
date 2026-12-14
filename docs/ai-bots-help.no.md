@@ -126,6 +126,27 @@ Progress Tracker for hele resonnementet.
 
 ---
 
+## ℹ️ Om Nora AI og Nuance Labs (bakgrunnspanel)
+
+Modulen viser også et sammenleggbart panel **«Om Nora AI og Nuance Labs»**. Det er
+**bakgrunn hentet fra offentlig dekning** (ifølge rapporter; varierende pålitelighet) —
+**kun informativt, ikke en påstand fra denne appen** — parafrasert og kreditert kildene. Kort
+oppsummert:
+
+- **Selskapet:** en KI-oppstart med base i Seattle, ifølge rapporter grunnlagt tidlig i 2025,
+  som bygger audiovisuelle fundamentmodeller for ansikt-til-ansikt-samtale.
+- **Teknologien — Nuplex 1.0:** en *«full-duplex»*-modell (lytter og snakker samtidig, svarer
+  med ansikt i tillegg til stemme); et utvikler-API er i beta.
+- **Emma og Nora:** to personaer — Emma (9. nov. 2026) og Nora (17. nov. 2026); nettleserbasert,
+  og ifølge rapporter **kun for voksne og kun på engelsk**.
+- **Modell og mottakelse:** base-LLM-en er ikke offentliggjort (se over); Nora ble viral på
+  TikTok og utløste debatt om personvern og «nifs» realisme.
+
+Panelet (punkter, ansvarsfraskrivelse og ℹ️-notatet om «Nora AI Pro») er tilgjengelig på
+**engelsk, spansk og norsk**; kildelenkene vises som de er.
+
+---
+
 ## Vurderer du API-et? En due-diligence-sjekkliste
 
 Å registrere seg **gratis for å utforske** er lav risiko. Før du **bygger noe inn i WLWAI
