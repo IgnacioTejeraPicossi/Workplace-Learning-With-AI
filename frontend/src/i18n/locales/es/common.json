@@ -211,6 +211,36 @@
       "show": "Mostrar",
       "hide": "Ocultar",
       "intro": "Contexto recopilado de cobertura pública (según se informa; fiabilidad variable) — solo informativo, no una afirmación de esta app. Según se informa, Nora es solo en inglés, solo para adultos y desde el navegador.",
+      "items": {
+        "company": [
+          "Startup de IA con sede en Seattle, según se informa fundada a principios de 2025.",
+          "Construye modelos fundacionales audiovisuales interactivos para conversar cara a cara con una IA.",
+          "Fundadores según se informa: los ex-investigadores de Apple Fangchang Ma (CEO), Edward Zhang (CTO) y Karren Yang; la cobertura también cita trayectorias en el MIT y la Universidad de Washington."
+        ],
+        "technology": [
+          "Nuplex 1.0 se describe como un modelo «full-duplex»: escucha y habla a la vez, y responde con el rostro además de la voz.",
+          "Eso te permite interrumpir o cambiar de tema a mitad de frase, sin los turnos rígidos de un chatbot clásico.",
+          "Hay una API para desarrolladores en beta."
+        ],
+        "personas": [
+          "Emma — la primera persona, lanzada el 9 de noviembre de 2026.",
+          "Nora — presentada el 17 de noviembre de 2026 como la segunda persona; el acceso se amplió el 18 de noviembre dentro de la research preview de Nuplex.",
+          "Una actriz contribuyó a la imagen y la interpretación de Nora.",
+          "Puedes conversar con ellas desde el navegador, sin necesidad de cuenta.",
+          "Nuance Labs señala que Emma y su API en beta son solo para adultos y, por ahora, solo en inglés."
+        ],
+        "model": [
+          "¿Sobre qué LLM base funciona? Nuance Labs no lo ha divulgado públicamente — solo se describe la capa audiovisual Nuplex.",
+          "Preguntada directamente en conversación (¿Opus? ¿GPT? ¿Grok? ¿Fable?), Nora dice que no sabe qué modelo usa — se describe como «todo el conjunto hablando», con el modelo abstraído por Nuance Labs. (Prueba de primera mano, dic. 2026.)",
+          "Así que el modelo subyacente no puede colocarse en nuestro AGI tracker — no hay nada divulgado que puntuar. A los desarrolladores se les remite a una plataforma de desarrollo con registro previo para construir con él."
+        ],
+        "reception": [
+          "Nora se volvió viral en TikTok — las reacciones iban de la fascinación a la inquietud.",
+          "Desató un debate sobre la privacidad y el realismo «perturbador» (uncanny).",
+          "El 6 de diciembre, la actriz Brinda Dixit conoció a Nora, el personaje modelado a su semejanza."
+        ]
+      },
+      "disclaimer": "«Nora AI Pro» (noraai.pro) es una app distinta que usa la API de Nuance Labs con sus propios personajes. NO está operada ni avalada por Nuance Labs.",
       "sections": {
         "company": "La empresa",
         "technology": "Tecnología — Nuplex 1.0",

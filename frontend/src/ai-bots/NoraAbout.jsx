@@ -6,9 +6,9 @@ import { useTheme } from "../ThemeContext";
  * NoraAbout — a collapsible, informational "About Nora AI / Nuance Labs" panel.
  *
  * Owner-brought background (paste, 2026-12), paraphrased + credited. Framed honestly
- * as public coverage of varying reliability — NOT a claim by this app. Content is
- * language-neutral DATA (section chrome is i18n'd), per the repo's "owner brings
- * content" pattern. Nora is reported English-only / adults-only / browser-based.
+ * as public coverage of varying reliability — NOT a claim by this app. Bullets and the
+ * disclaimer are i18n'd (en/es/no) under noraBot.about.items / .disclaimer; the English
+ * arrays below are the fallback. Nora is reported English-only / adults-only / browser-based.
  */
 const SECTIONS = [
   {
@@ -76,6 +76,11 @@ export default function NoraAbout() {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
   const tr = (k, d) => t(`noraBot.about.${k}`, d);
+  // Localized bullets/disclaimer, with the English arrays above as a safe fallback.
+  const itemsFor = (key, fallback) => {
+    const v = t(`noraBot.about.items.${key}`, { returnObjects: true, defaultValue: fallback });
+    return Array.isArray(v) ? v : fallback;
+  };
 
   const card = { background: colors.cardBackground, border: `1px solid ${colors.border}`, borderRadius: 12, padding: 18 };
 
@@ -104,13 +109,13 @@ export default function NoraAbout() {
                 {tr(`sections.${s.key}`, s.key)}
               </div>
               <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 4, color: colors.text, fontSize: 13, lineHeight: 1.55 }}>
-                {s.items.map((it, i) => <li key={i}>{it}</li>)}
+                {itemsFor(s.key, s.items).map((it, i) => <li key={i}>{it}</li>)}
               </ul>
             </div>
           ))}
 
           <div style={{ padding: "10px 12px", borderRadius: 8, borderLeft: `4px solid ${colors.primary}`, background: colors.background, fontSize: 12.5, color: colors.text, lineHeight: 1.5 }}>
-            <strong>⚠️ {tr("sections.disclaimer", "Note")}:</strong> {DISCLAIMER}
+            <strong>⚠️ {tr("sections.disclaimer", "Note")}:</strong> {tr("disclaimer", DISCLAIMER)}
           </div>
 
           <div>
