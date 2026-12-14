@@ -56,6 +56,10 @@ MODULE_HEALTH_ENDPOINTS = [
     ("Responsible AI Ops (GRC)",  "/agents/grc/health"),
     ("Council of Diverse Lenses", "/agents/council/health"),
     ("Operations Efficiency",     "/agents/opsx/health"),
+    # AI Bots hub (external avatar APIs — /health returns ok even without a key,
+    # so the smoke check confirms the router is mounted; the key is optional).
+    ("Nora Live (AI Bots)",       "/api/nora/health"),
+    ("Tavus Multilingual (AI Bots)", "/api/tavus/health"),
 ]
 
 
@@ -339,6 +343,12 @@ def generate_env_template(scope: str = "all", include_optional: bool = True) -> 
                 {"name": "VOICEBOX_URL", "value_hint": "http://127.0.0.1:5005", "type": "optional", "description": "Local Voicebox voice-cloning endpoint (Language Agents; local-only)", "cloud_note": "Not available in cloud — language agents fall back to browser TTS", "required": False},
                 {"name": "JIRA_BASE_URL", "value_hint": "https://your-domain.atlassian.net", "type": "optional", "description": "Jira integration (EA Second Brain Agent)", "cloud_note": "Store token in Secret Manager if used", "required": False},
                 {"name": "SLACK_BOT_TOKEN", "value_hint": "xoxb-...", "type": "optional", "description": "Slack bot token (EA Second Brain Agent)", "cloud_note": "Store in Secret Manager if used", "required": False},
+                # AI Bots hub (external real-time avatar APIs — all optional; each bot
+                # degrades to a clear "not configured" message when its key is absent).
+                {"name": "NORA_API_KEY", "value_hint": "nk_...", "type": "secret", "description": "Nuance Labs 'Nuance Live' key (AI Bots → Nora Live avatar). Server-side only; never exposed to the browser.", "cloud_note": "Store in Secret Manager if Nora Live is enabled", "required": False},
+                {"name": "TAVUS_API_KEY", "value_hint": "your-tavus-key", "type": "secret", "description": "Tavus CVI key (AI Bots → Tavus Multilingual video avatar). Server-side only; create it at maker.tavus.io/dev/api-keys.", "cloud_note": "Store in Secret Manager if Tavus is enabled", "required": False},
+                {"name": "TAVUS_FACE_ID", "value_hint": "r4b03c679d42", "type": "public", "description": "Tavus stock/replica face id used when no PAL is set (default: stock 'Joyce').", "cloud_note": "Optional; default is a documented stock face", "required": False},
+                {"name": "TAVUS_PAL_ID", "value_hint": "p...", "type": "public", "description": "Tavus PAL (persona) id — a custom persona that owns the prompt/voice. Overrides TAVUS_FACE_ID when set.", "cloud_note": "Optional; set if you created a custom persona", "required": False},
             ])
         groups.append({
             "scope": "backend",

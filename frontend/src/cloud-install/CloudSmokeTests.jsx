@@ -98,7 +98,8 @@ const LAYERS = [
       { id: 'mod-9', text: 'EA Second Brain — /api/ea-brain/health returns 200', critical: false },
       { id: 'mod-10', text: 'Language Agents — /api/{english,norwegian,spanish,japanese,chinese,korean}/health return 200', critical: false },
       { id: 'mod-11', text: 'Vertical demo agents — ATM (/api/atm-copilot), Agent Security (/api/agent-security), Sales/Attention/Telco/GRC/Council/OpsX (/agents/*) /health return 200', critical: false },
-      { id: 'mod-12', text: 'ALLOW_MOCK_AUTH is false in production (real auth enforced)', critical: true },
+      { id: 'mod-12', text: 'AI Bots — Nora Live (/api/nora/health) and Tavus Multilingual (/api/tavus/health) return 200 (keys optional)', critical: false },
+      { id: 'mod-13', text: 'ALLOW_MOCK_AUTH is false in production (real auth enforced)', critical: true },
     ]
   },
 ];

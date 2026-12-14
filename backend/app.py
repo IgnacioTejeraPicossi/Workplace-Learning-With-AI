@@ -2599,6 +2599,7 @@ _HELP_DOCS = [
     "README.md",
     "docs/andres-robot-help.md",
     "docs/ai-bots-help.md",
+    "docs/tavus-bot-help.md",
     "docs/self-sim-reality-help.md",
     "docs/red-cross-qa-help.md",
     "docs/enonic-red-cross-help.md",

@@ -40,7 +40,8 @@ def test_env_template_includes_new_module_vars():
     names = {v["name"] for g in tpl["groups"] for v in g["variables"]}
     # security-critical + newer-module env vars must be present now
     for expected in ("ALLOW_MOCK_AUTH", "AZURE_DEVOPS_PAT", "EMBED_MODEL",
-                     "API_PROVIDER", "ROBOMIND_ADMIN_TOKEN", "EMAIL_PROVIDER"):
+                     "API_PROVIDER", "ROBOMIND_ADMIN_TOKEN", "EMAIL_PROVIDER",
+                     "NORA_API_KEY", "TAVUS_API_KEY"):
         assert expected in names, f"env template missing {expected}"
     # ALLOW_MOCK_AUTH is flagged required (it must be explicitly false in prod)
     allow_mock = next(v for g in tpl["groups"] for v in g["variables"] if v["name"] == "ALLOW_MOCK_AUTH")
@@ -68,7 +69,8 @@ async def test_modules_smoke_layer_produces_module_checks():
     # Modules shipped after the 2026-08 refresh must be in the smoke layer too
     for expected in ("Enonic Red Cross", "EA Second Brain",
                      "English Mastery AI", "Spanish Teacher AI", "Maestro Coreano IA",
-                     "ATM V&V Test Copilot", "Sales Assistant Agent", "Operations Efficiency"):
+                     "ATM V&V Test Copilot", "Sales Assistant Agent", "Operations Efficiency",
+                     "Nora Live (AI Bots)", "Tavus Multilingual (AI Bots)"):
         assert expected in names, f"modules smoke layer missing {expected}"
     # The /agents/* verticals must keep their non-/api prefix
     paths = {p for _, p in svc.MODULE_HEALTH_ENDPOINTS}

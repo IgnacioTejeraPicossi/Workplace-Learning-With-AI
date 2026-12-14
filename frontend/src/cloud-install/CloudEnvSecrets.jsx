@@ -83,6 +83,8 @@ const STATIC_ENV_GROUPS = [
       { name: 'BACKEND_PORT', type: 'public', example: '8000', cloudNote: 'Must match Cloud Run port' },
       { name: 'ALLOWED_ORIGINS', type: 'public', example: 'https://your-app.vercel.app', cloudNote: 'Set to Vercel production URL' },
       { name: 'ALLOW_MOCK_AUTH', type: 'public', example: 'false', cloudNote: 'SECURITY: MUST be false in production — if true, every endpoint is open behind a mock user' },
+      { name: 'NORA_API_KEY', type: 'secret', example: 'nk_...', cloudNote: 'Optional — AI Bots → Nora Live avatar (Nuance). Server-side only' },
+      { name: 'TAVUS_API_KEY', type: 'secret', example: 'your-tavus-key', cloudNote: 'Optional — AI Bots → Tavus Multilingual avatar. Create at maker.tavus.io/dev/api-keys' },
       { name: 'LM_STUDIO_URL', type: 'optional', example: 'http://localhost:1234', cloudNote: 'Optional - local LLM fallback' },
     ]
   },
