@@ -33,7 +33,7 @@ export const AI_BOTS = [
     labelKey: "sidebar.tavusMultilingual",
     icon: "clapper",
     emoji: "🎬",
-    url: "https://platform.tavus.io",
+    url: "https://maker.tavus.io",
     apiStatus: "signup",
   },
   // ── Add the next bot below (copy the block above) ──

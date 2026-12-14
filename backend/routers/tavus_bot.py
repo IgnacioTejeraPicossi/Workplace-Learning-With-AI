@@ -44,7 +44,9 @@ from backend.routers.andres_robot import _verify_token
 router = APIRouter(prefix="/api/tavus", tags=["AI Bots"])
 
 TAVUS_API = os.getenv("TAVUS_API_BASE", "https://tavusapi.com")
-PORTAL_URL = "https://platform.tavus.io"
+PORTAL_URL = "https://maker.tavus.io"
+# Where the user actually creates the key (Tavus "PAL Maker" → API Keys).
+API_KEYS_URL = "https://maker.tavus.io/dev/api-keys"
 DOCS_URL = "https://docs.tavus.io/sections/conversational-video-interface/cvi-overview"
 # Documented stock face ("Joyce") so a fresh account can start without first
 # creating a custom replica. Override with TAVUS_FACE_ID; a custom persona that
@@ -94,6 +96,7 @@ async def config(user=Depends(_verify_token)):
         "languages": SUPPORTED_LANGS,
         "api_base": TAVUS_API,
         "portal_url": PORTAL_URL,
+        "api_keys_url": API_KEYS_URL,
         "docs_url": DOCS_URL,
         "sdk": "@daily-co/daily-js",
         "note": "Demo/test content only — the free tier includes only ~20–25 "
@@ -125,7 +128,7 @@ async def create_conversation(body: ConversationRequest, user=Depends(_verify_to
         raise HTTPException(
             status_code=503,
             detail="TAVUS_API_KEY is not configured on the server. Create a key at "
-                   f"{PORTAL_URL} and set TAVUS_API_KEY (never commit it).",
+                   f"{API_KEYS_URL} and set TAVUS_API_KEY (never commit it).",
         )
     properties: Dict[str, Any] = {
         "languages": _sanitize_langs(body.languages),
