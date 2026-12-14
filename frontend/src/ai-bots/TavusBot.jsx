@@ -3,7 +3,10 @@ import { useTranslation } from "react-i18next";
 import { useTheme } from "../ThemeContext";
 import BotShell from "./BotShell";
 import { getBot } from "./botsRegistry";
-import { getTavusConfig, createTavusConversation, endTavusConversation } from "../api";
+import {
+  getTavusConfig, createTavusConversation, endTavusConversation,
+  saveTavusSession, listTavusSessions, deleteTavusSession,
+} from "../api";
 
 /**
  * Tavus Multilingual — second AI Bot (below Nora AI). A real-time video avatar
@@ -34,14 +37,23 @@ export default function TavusBot() {
   const [error, setError] = useState("");
   const [roomUrl, setRoomUrl] = useState("");
   const [embedFailed, setEmbedFailed] = useState(false);
+  const [log, setLog] = useState([]);              // practice-log entries
 
   const frameRef = useRef(null);      // Daily call frame
   const containerRef = useRef(null);  // where the avatar iframe mounts
   const convIdRef = useRef(null);
+  const startedAtRef = useRef(null);  // for the practice log
+  const langsRef = useRef([]);
+  const savedRef = useRef(false);     // save the session exactly once
+
+  const refreshLog = async () => {
+    try { const r = await listTavusSessions(); setLog((r && r.sessions) || []); } catch { /* noop */ }
+  };
 
   useEffect(() => {
     let alive = true;
     getTavusConfig().then((c) => { if (alive) setCfg(c); }).catch(() => {});
+    refreshLog();
     return () => {
       alive = false;
       teardown(); // leave any live call if the user navigates away
@@ -49,7 +61,25 @@ export default function TavusBot() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Save one conversation's metadata (no media) to the practice log, exactly once.
+  const saveSession = async (reason) => {
+    if (savedRef.current || !startedAtRef.current) return;
+    savedRef.current = true;
+    try {
+      await saveTavusSession({
+        conversation_id: convIdRef.current || "",
+        languages: langsRef.current || [],
+        persona: (cfg && (cfg.has_pal ? "PAL" : cfg.face_id)) || "",
+        started_at: startedAtRef.current,
+        ended_at: new Date().toISOString(),
+        reason: String(reason || ""),
+      });
+      refreshLog();
+    } catch { /* best effort */ }
+  };
+
   const teardown = async () => {
+    saveSession("left"); // safety net if the user navigated away without hanging up
     try { await frameRef.current?.leave?.(); } catch { /* noop */ }
     try { frameRef.current?.destroy?.(); } catch { /* noop */ }
     frameRef.current = null;
@@ -65,6 +95,9 @@ export default function TavusBot() {
   const start = async () => {
     setError(""); setEmbedFailed(false); setRoomUrl(""); setStatus("creating");
     const chosen = langs.length ? langs : ["en"];
+    startedAtRef.current = new Date().toISOString();
+    langsRef.current = chosen;
+    savedRef.current = false;
     // Timers + billing start the moment the conversation is created, so get the
     // mic-permission prompt out of the way FIRST — then create + join quickly and
     // the free minutes aren't spent watching an "Allow microphone?" dialog.
@@ -113,14 +146,14 @@ export default function TavusBot() {
     });
     frameRef.current = frame;
     // The call ended (cap reached, persona hung up, or the user left) — not an error.
-    frame.on("left-meeting", () => { setStatus("ended"); teardown(); });
+    frame.on("left-meeting", () => { setStatus("ended"); saveSession("ended"); teardown(); });
     // Step 2 — join. A rejection here is a call problem, not an embed problem,
     // so don't flip to the "couldn't embed" fallback; surface a friendly error.
     // Camera off by default (privacy — you just talk); mic stays on.
     await frame.join({ url, startVideoOff: true });
   };
 
-  const hangUp = async () => { setStatus("ended"); await teardown(); };
+  const hangUp = async () => { setStatus("ended"); await saveSession("hangup"); await teardown(); };
 
   const friendlyError = (e) => {
     // Robustly extract a message (Daily/fetch errors may be objects, not Errors).
@@ -134,6 +167,15 @@ export default function TavusBot() {
     if (msg.includes("402") || msg.includes("429")) return tr("errMinutes", "Out of Tavus minutes for now — the free tier includes only ~20–25 minutes.");
     if (msg.includes("401") || msg.includes("403")) return tr("errAuth", "Tavus rejected the API key. Check TAVUS_API_KEY on the server.");
     return msg || tr("errGeneric", "Something went wrong starting the conversation.");
+  };
+
+  const removeLog = async (id) => { try { await deleteTavusSession(id); refreshLog(); } catch { /* noop */ } };
+  const fmtDate = (iso) => { try { return new Date(iso).toLocaleString(); } catch { return iso || ""; } };
+  const fmtDur = (a, b) => {
+    try {
+      const s = Math.max(0, Math.round((new Date(b) - new Date(a)) / 1000));
+      return s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;
+    } catch { return ""; }
   };
 
   const bot = getBot("tavus-multilingual");
@@ -241,14 +283,23 @@ export default function TavusBot() {
         {/* Avatar surface */}
         {(live || status === "ended") && (
           <div style={{ ...card }}>
+            {status === "creating" && (
+              <div style={{ padding: "8px 0", fontSize: 13, color: colors.textSecondary }}>
+                ⏳ {tr("connecting", "Connecting the avatar… if it doesn't appear here, use the live-room link below.")}
+              </div>
+            )}
             <div ref={containerRef} style={{ minHeight: live ? 480 : 0, borderRadius: 12, overflow: "hidden" }} />
-            {embedFailed && roomUrl && (
+            {embedFailed && (
               <p style={{ fontSize: 13, color: colors.textSecondary, marginTop: 10 }}>
-                {tr("embedFailed", "Couldn't embed the avatar here. Open the conversation in a new tab instead:")}{" "}
-                <a href={roomUrl} target="_blank" rel="noopener noreferrer" style={{ color: colors.primary }}>↗ {tr("openRoom", "Open the live room")}</a>
+                {tr("embedFailed", "Couldn't embed the avatar here. Open the conversation in a new tab instead:")}
               </p>
             )}
-            <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
+            {live && !embedFailed && (
+              <p style={{ fontSize: 12, color: colors.textSecondary, marginTop: 8 }}>
+                {tr("permHint", "The embedded player may ask once more to allow microphone/camera — that prompt comes from Tavus.")}
+              </p>
+            )}
+            <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap", alignItems: "center" }}>
               {live && (
                 <button onClick={hangUp}
                   style={{ background: "#dc2626", color: "#fff", border: 0, borderRadius: 8, padding: "9px 18px", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
@@ -261,9 +312,9 @@ export default function TavusBot() {
                   🔄 {tr("again", "New conversation")}
                 </button>
               )}
-              {roomUrl && !embedFailed && (
+              {roomUrl && (
                 <a href={roomUrl} target="_blank" rel="noopener noreferrer"
-                   style={{ alignSelf: "center", color: colors.textSecondary, fontSize: 12 }}>
+                   style={{ color: colors.primary, fontSize: 13, fontWeight: 600 }}>
                   ↗ {tr("openRoom", "Open the live room")}
                 </a>
               )}
@@ -274,6 +325,31 @@ export default function TavusBot() {
         {error && (
           <div style={{ ...card, borderLeft: "4px solid #dc2626", color: colors.text, fontSize: 13 }}>
             ⚠️ {error}
+          </div>
+        )}
+
+        {/* Practice log — session metadata only (no audio/video/transcript) */}
+        {log.length > 0 && (
+          <div style={{ ...card }}>
+            <strong style={{ color: colors.text }}>📝 {tr("logTitle", "Practice log")}</strong>
+            <div style={{ fontSize: 11, color: colors.textSecondary, margin: "2px 0 8px" }}>
+              {tr("logNote", "Only language, duration and persona are saved — never audio, video or a transcript.")}
+            </div>
+            <div style={{ display: "grid", gap: 8 }}>
+              {log.map((s) => (
+                <div key={s.id} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13, color: colors.text, borderTop: `1px solid ${colors.border}`, paddingTop: 8 }}>
+                  <span>🎬</span>
+                  <span style={{ flex: 1 }}>
+                    {fmtDate(s.created_at)} · {(s.languages || []).join("/") || "—"} · {fmtDur(s.started_at, s.ended_at)}
+                    {s.persona ? ` · ${s.persona}` : ""}
+                  </span>
+                  <button onClick={() => removeLog(s.id)}
+                    style={{ background: "transparent", border: `1px solid ${colors.border}`, color: colors.textSecondary, borderRadius: 8, padding: "4px 8px", fontSize: 12, cursor: "pointer" }}>
+                    🗑 {tr("delete", "Delete")}
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>

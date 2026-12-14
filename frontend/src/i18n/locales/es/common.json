@@ -174,7 +174,12 @@
     "errFace": "Tavus necesita una cara o persona (PAL). Define TAVUS_FACE_ID o TAVUS_PAL_ID en el servidor.",
     "errMinutes": "Sin minutos de Tavus por ahora — el plan gratuito incluye solo ~20–25 minutos.",
     "errAuth": "Tavus rechazó la API key. Revisa TAVUS_API_KEY en el servidor.",
-    "errGeneric": "Algo salió mal al iniciar la conversación."
+    "errGeneric": "Algo salió mal al iniciar la conversación.",
+      "connecting": "Conectando el avatar… si no aparece aquí, usa el enlace de la sala en vivo de abajo.",
+      "permHint": "El reproductor incrustado puede pedirte otra vez permitir micrófono/cámara — ese aviso es de Tavus.",
+      "logTitle": "Registro de práctica",
+      "logNote": "Solo se guardan idioma, duración y persona — nunca audio, vídeo ni transcripción.",
+      "delete": "Borrar"
   },
   "noraBot": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",

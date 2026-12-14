@@ -266,6 +266,16 @@ export async function createTavusConversation(settings = {}) {
 export async function endTavusConversation(id) {
   return apiCall(`/api/tavus/conversation/${id}/end`, "POST");
 }
+// Tavus practice log (session metadata only — no media/transcript).
+export async function saveTavusSession(payload) {
+  return apiCall("/api/tavus/sessions", "POST", payload);
+}
+export async function listTavusSessions() {
+  return apiCall("/api/tavus/sessions", "GET");
+}
+export async function deleteTavusSession(id) {
+  return apiCall(`/api/tavus/sessions/${id}`, "DELETE");
+}
 
 // AGI Progress Tracker data (reused as a Nora Live tool).
 export async function getAgiProgress() {

@@ -174,7 +174,12 @@
     "errFace": "Tavus needs a face or persona (PAL). Set TAVUS_FACE_ID or TAVUS_PAL_ID on the server.",
     "errMinutes": "Out of Tavus minutes for now — the free tier includes only ~20–25 minutes.",
     "errAuth": "Tavus rejected the API key. Check TAVUS_API_KEY on the server.",
-    "errGeneric": "Something went wrong starting the conversation."
+    "errGeneric": "Something went wrong starting the conversation.",
+      "connecting": "Connecting the avatar… if it doesn't appear here, use the live-room link below.",
+      "permHint": "The embedded player may ask once more to allow microphone/camera — that prompt comes from Tavus.",
+      "logTitle": "Practice log",
+      "logNote": "Only language, duration and persona are saved — never audio, video or a transcript.",
+      "delete": "Delete"
   },
   "noraBot": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",

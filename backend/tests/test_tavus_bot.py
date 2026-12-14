@@ -166,3 +166,57 @@ async def test_end_conversation(monkeypatch):
     assert out["ok"] is True
     assert captured["url"].endswith("/v2/conversations/c123456/end")
     assert captured["headers"]["x-api-key"] == "tv_test_dummy"
+
+
+class _FakeCursor:
+    def __init__(self, docs): self._docs = list(docs)
+    def sort(self, *a, **k): return self
+    def limit(self, *a, **k): return self
+    def __aiter__(self): self._i = iter(self._docs); return self
+    async def __anext__(self):
+        try: return next(self._i)
+        except StopIteration: raise StopAsyncIteration
+
+
+class _FakeColl:
+    def __init__(self): self.docs = []
+    async def insert_one(self, doc):
+        self.docs.append(doc); return type("R", (), {"inserted_id": "x"})()
+    def find(self, q):
+        return _FakeCursor([d for d in self.docs if d.get("user_id") == q.get("user_id")])
+    async def delete_one(self, q):
+        before = len(self.docs)
+        self.docs = [d for d in self.docs
+                     if not (d.get("id") == q.get("id") and d.get("user_id") == q.get("user_id"))]
+        return type("R", (), {"deleted_count": before - len(self.docs)})()
+
+
+@pytest.mark.asyncio
+async def test_practice_log_save_list_delete(monkeypatch):
+    mod = _load()
+    fake = _FakeColl()
+    monkeypatch.setattr(mod, "tavus_sessions", fake)
+
+    # Save one for u1 (metadata only — no media fields exist).
+    out = await mod.save_session(
+        mod.SessionLogIn(conversation_id="c1", languages=["no", "en"],
+                         persona="Joyce", started_at="2026-12-14T10:00:00Z", reason="hangup"),
+        user={"uid": "u1"},
+    )
+    assert out["id"].startswith("tlive-") and out["user_id"] == "u1" and "_id" not in out
+    assert out["languages"] == ["no", "en"] and out["ended_at"]
+    # No media keys ever stored.
+    assert not any(k in out for k in ("audio", "video", "transcript", "media"))
+
+    # u1 sees it; u2 does not (per-user isolation).
+    r1 = await mod.list_sessions(user={"uid": "u1"})
+    assert len(r1["sessions"]) == 1 and r1["sessions"][0]["persona"] == "Joyce"
+    r2 = await mod.list_sessions(user={"uid": "u2"})
+    assert r2["sessions"] == []
+
+    # Delete wrong id → 404; right id → ok.
+    with pytest.raises(Exception) as ei:
+        await mod.delete_session("nope", user={"uid": "u1"})
+    assert getattr(ei.value, "status_code", None) == 404
+    ok = await mod.delete_session(out["id"], user={"uid": "u1"})
+    assert ok["ok"] is True

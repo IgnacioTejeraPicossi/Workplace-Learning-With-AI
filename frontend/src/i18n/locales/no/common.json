@@ -445,7 +445,12 @@
     "errFace": "Tavus trenger et ansikt eller en persona (PAL). Sett TAVUS_FACE_ID eller TAVUS_PAL_ID på serveren.",
     "errMinutes": "Tom for Tavus-minutter nå — gratisnivået inkluderer bare ~20–25 minutter.",
     "errAuth": "Tavus avviste API-nøkkelen. Sjekk TAVUS_API_KEY på serveren.",
-    "errGeneric": "Noe gikk galt da samtalen skulle startes."
+    "errGeneric": "Noe gikk galt da samtalen skulle startes.",
+      "connecting": "Kobler til avataren … om den ikke vises her, bruk live-rom-lenken under.",
+      "permHint": "Den innebygde spilleren kan be én gang til om å tillate mikrofon/kamera — den forespørselen kommer fra Tavus.",
+      "logTitle": "Øvingslogg",
+      "logNote": "Bare språk, varighet og persona lagres — aldri lyd, video eller en transkripsjon.",
+      "delete": "Slett"
   },
   "noraBot": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",

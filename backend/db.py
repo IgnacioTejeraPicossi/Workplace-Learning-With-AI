@@ -66,6 +66,8 @@ andres_memory_consolidations = database.get_collection("andres_memory_consolidat
 andres_nora_dialogues = database.get_collection("andres_nora_dialogues")
 # Nora Live (Nuance avatar) practice log — saved transcripts per user
 nora_live_sessions = database.get_collection("nora_live_sessions")
+# Tavus Multilingual (CVI avatar) practice log — session metadata per user
+tavus_sessions = database.get_collection("tavus_sessions")
 
 # Document Analysis Collections
 document_analyses_collection = database.get_collection("document_analyses")

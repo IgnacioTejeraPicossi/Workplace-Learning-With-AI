@@ -33,6 +33,8 @@ SCOPE / SAFETY:
     so the app still boots and tests run offline.
 """
 import os
+import uuid
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 import httpx
@@ -40,6 +42,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from backend.routers.andres_robot import _verify_token
+from backend.db import tavus_sessions
 
 router = APIRouter(prefix="/api/tavus", tags=["AI Bots"])
 
@@ -209,4 +212,60 @@ async def end_conversation(conversation_id: str, user=Depends(_verify_token)):
         raise HTTPException(status_code=502, detail=f"Could not reach Tavus: {e}")
     if resp.status_code >= 400:
         raise HTTPException(status_code=502, detail=f"Tavus answered {resp.status_code}")
+    return {"ok": True}
+
+
+# ─────────────────────────── Practice log (session metadata) ──────────────────
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class SessionLogIn(BaseModel):
+    """Metadata only — NO audio/video/transcript is stored (demo scope)."""
+    conversation_id: str = Field("", max_length=120)
+    languages: List[str] = Field(default_factory=list)
+    persona: str = Field("", max_length=120)      # the face/PAL label used
+    started_at: Optional[str] = None
+    ended_at: Optional[str] = None
+    reason: str = Field("", max_length=120)
+
+
+@router.post("/sessions")
+async def save_session(body: SessionLogIn, user=Depends(_verify_token)):
+    """Save one Tavus conversation to the user's practice log (no credits, no media)."""
+    uid = str((user or {}).get("uid") or "wlwai-user")
+    doc = {
+        "id": f"tlive-{uuid.uuid4().hex[:12]}",
+        "user_id": uid,
+        "conversation_id": (body.conversation_id or "")[:120],
+        "languages": [str(c)[:8] for c in (body.languages or [])][:10],
+        "persona": (body.persona or "")[:120],
+        "started_at": body.started_at,
+        "ended_at": body.ended_at or _now_iso(),
+        "reason": (body.reason or "")[:120],
+        "created_at": _now_iso(),
+    }
+    await tavus_sessions.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@router.get("/sessions")
+async def list_sessions(user=Depends(_verify_token)):
+    """The user's saved Tavus conversations, newest first."""
+    uid = str((user or {}).get("uid") or "wlwai-user")
+    out = []
+    cursor = tavus_sessions.find({"user_id": uid}).sort("created_at", -1).limit(50)
+    async for doc in cursor:
+        doc.pop("_id", None)
+        out.append(doc)
+    return {"sessions": out}
+
+
+@router.delete("/sessions/{sid}")
+async def delete_session(sid: str, user=Depends(_verify_token)):
+    uid = str((user or {}).get("uid") or "wlwai-user")
+    res = await tavus_sessions.delete_one({"id": sid, "user_id": uid})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Not found")
     return {"ok": True}
