@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import NoraBot from "./NoraBot";
+import TavusBot from "./TavusBot";
 
 /**
  * AiBotsRouter — renders the active bot module by its section key.
@@ -11,6 +12,7 @@ import NoraBot from "./NoraBot";
  */
 const COMPONENTS = {
   "nora-ai": NoraBot,
+  "tavus-multilingual": TavusBot,
   // "my-bot": MyBot,   ← add your bot here
 };
 

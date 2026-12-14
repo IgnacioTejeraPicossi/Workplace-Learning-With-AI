@@ -216,6 +216,14 @@ try:
 except Exception as e:
     print(f"❌ Error including Nora Live router: {e}")
 
+# Tavus Multilingual — server-side proxy for the Tavus CVI avatar API (AI Bots)
+try:
+    from backend.routers.tavus_bot import router as tavus_bot_router
+    app.include_router(tavus_bot_router)
+    print("✅ Tavus bot router included successfully")
+except Exception as e:
+    print(f"❌ Error including Tavus bot router: {e}")
+
 # ATM V&V Test Copilot router
 try:
     from backend.routers.atm_copilot import router as atm_copilot_router

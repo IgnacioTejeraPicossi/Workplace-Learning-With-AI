@@ -26,6 +26,16 @@ export const AI_BOTS = [
     url: "https://app.nuancelabs.ai",
     apiStatus: "signup",
   },
+  {
+    // Multilingual video avatar (Tavus CVI) — the answer to Nora being
+    // English-only: understands & replies by voice in Norwegian, Spanish, English.
+    key: "tavus-multilingual",
+    labelKey: "sidebar.tavusMultilingual",
+    icon: "clapper",
+    emoji: "🎬",
+    url: "https://platform.tavus.io",
+    apiStatus: "signup",
+  },
   // ── Add the next bot below (copy the block above) ──
   // {
   //   key: "my-bot",

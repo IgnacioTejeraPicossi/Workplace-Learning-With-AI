@@ -143,7 +143,37 @@
     "selfCorrectingLoop": "Bucle de IA Autocorrectivo",
     "andresRobot": "Andrés the Robot",
     "aiBots": "AI Bots",
-    "noraAi": "Nora AI"
+    "noraAi": "Nora AI",
+    "tavusMultilingual": "Tavus Multilingüe"
+  },
+  "tavusBot": {
+    "moduleSubtitle": "Un avatar de vídeo en tiempo real (Tavus CVI) con el que hablar por voz en noruego, español e inglés",
+    "about": "Tavus CVI es una API de avatar de vídeo en la nube. A diferencia de Nora (solo inglés), entiende y responde en muchos idiomas — noruego, español e inglés están todos soportados. Solo contenido de demo/prueba: el plan gratuito incluye solo ~20–25 minutos de conversación, así que haz llamadas cortas. Tu micrófono se transmite a Tavus para mover el avatar; la cámara queda desactivada por defecto.",
+    "setupTitle": "Aún no configurado",
+    "setupBody": "El modo en vivo necesita una cuenta de Tavus. Crea una API key en el portal de Tavus y define TAVUS_API_KEY en el servidor (nunca la subas a git). Opcionalmente define TAVUS_FACE_ID (una cara de catálogo como r4b03c679d42) o TAVUS_PAL_ID (una persona que hayas creado). Luego reinicia el backend por completo.",
+    "langsLabel": "Idiomas (el primero abre la conversación)",
+    "lang": {
+      "no": "Noruego",
+      "es": "Español",
+      "en": "Inglés"
+    },
+    "maxLabel": "Autocorte tras",
+    "advanced": "Avanzado",
+    "contextLabel": "Contexto / instrucciones (se usa cuando no hay persona personalizada)",
+    "contextPlaceholder": "p. ej. Eres un tutor de testing de QA amable. Respuestas cortas.",
+    "greetingLabel": "Saludo personalizado (opcional)",
+    "greetingPlaceholder": "p. ej. Hei! Hva vil du øve på i dag?",
+    "start": "Iniciar conversación",
+    "creating": "Iniciando…",
+    "embedFailed": "No se pudo incrustar el avatar aquí. Abre la conversación en una pestaña nueva:",
+    "openRoom": "Abrir la sala en vivo",
+    "end": "Colgar",
+    "again": "Nueva conversación",
+    "notConfigured": "El modo en vivo no está configurado en el servidor (falta TAVUS_API_KEY).",
+    "errFace": "Tavus necesita una cara o persona (PAL). Define TAVUS_FACE_ID o TAVUS_PAL_ID en el servidor.",
+    "errMinutes": "Sin minutos de Tavus por ahora — el plan gratuito incluye solo ~20–25 minutos.",
+    "errAuth": "Tavus rechazó la API key. Revisa TAVUS_API_KEY en el servidor.",
+    "errGeneric": "Algo salió mal al iniciar la conversación."
   },
   "noraBot": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",

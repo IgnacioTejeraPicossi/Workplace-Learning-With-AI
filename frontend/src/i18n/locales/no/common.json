@@ -414,7 +414,37 @@
     "selfCorrectingLoop": "Selvkorrigerende KI-løkke",
     "andresRobot": "Andrés the Robot",
     "aiBots": "AI Bots",
-    "noraAi": "Nora AI"
+    "noraAi": "Nora AI",
+    "tavusMultilingual": "Tavus Flerspråklig"
+  },
+  "tavusBot": {
+    "moduleSubtitle": "En sanntids video-avatar (Tavus CVI) du kan snakke med på norsk, spansk og engelsk",
+    "about": "Tavus CVI er et sky-API for video-avatarer. Til forskjell fra Nora (kun engelsk) forstår og svarer den på mange språk — norsk, spansk og engelsk støttes alle. Kun demo-/testinnhold: gratisnivået inkluderer bare ~20–25 samtaleminutter, så hold samtalene korte. Mikrofonen din strømmes til Tavus for å drive avataren; kameraet er av som standard.",
+    "setupTitle": "Ikke konfigurert ennå",
+    "setupBody": "Live-modus trenger en Tavus-konto. Lag en API-nøkkel i Tavus-portalen og sett TAVUS_API_KEY på serveren (aldri i git). Sett eventuelt TAVUS_FACE_ID (et katalogansikt som r4b03c679d42) eller TAVUS_PAL_ID (en persona du har laget). Start deretter backend-en helt på nytt.",
+    "langsLabel": "Språk (det første åpner samtalen)",
+    "lang": {
+      "no": "Norsk",
+      "es": "Spansk",
+      "en": "Engelsk"
+    },
+    "maxLabel": "Avslutt automatisk etter",
+    "advanced": "Avansert",
+    "contextLabel": "Kontekst / instruksjoner (brukes når ingen egen persona er satt)",
+    "contextPlaceholder": "f.eks. Du er en vennlig QA-testveileder. Hold svarene korte.",
+    "greetingLabel": "Egen hilsen (valgfritt)",
+    "greetingPlaceholder": "f.eks. Hei! Hva vil du øve på i dag?",
+    "start": "Start samtale",
+    "creating": "Starter…",
+    "embedFailed": "Kunne ikke bygge inn avataren her. Åpne samtalen i en ny fane i stedet:",
+    "openRoom": "Åpne live-rommet",
+    "end": "Legg på",
+    "again": "Ny samtale",
+    "notConfigured": "Live-modus er ikke konfigurert på serveren (TAVUS_API_KEY mangler).",
+    "errFace": "Tavus trenger et ansikt eller en persona (PAL). Sett TAVUS_FACE_ID eller TAVUS_PAL_ID på serveren.",
+    "errMinutes": "Tom for Tavus-minutter nå — gratisnivået inkluderer bare ~20–25 minutter.",
+    "errAuth": "Tavus avviste API-nøkkelen. Sjekk TAVUS_API_KEY på serveren.",
+    "errGeneric": "Noe gikk galt da samtalen skulle startes."
   },
   "noraBot": {
     "badge": "Workplace Learning With AI · AI Bots · 2026",

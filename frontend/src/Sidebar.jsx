@@ -53,6 +53,7 @@ const Icon = ({ name, size = 20 }) => {
     "humanitas": "🌿",
     "flask": "😈",
     "handshake": "🤝",
+    "clapper": "🎬",
     "bots": "🧩",
     "torii": "⛩️",
     "dragon": "🐉",

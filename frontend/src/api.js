@@ -255,6 +255,18 @@ export async function listNoraTranscripts() {
 export async function deleteNoraTranscript(id) {
   return apiCall(`/api/nora/transcripts/${id}`, "DELETE");
 }
+// Tavus Multilingual (Tavus CVI avatar) — the server holds TAVUS_API_KEY, creates
+// and ends the conversation; the browser only joins the returned conversation_url.
+export async function getTavusConfig() {
+  return apiCall("/api/tavus/config", "GET");
+}
+export async function createTavusConversation(settings = {}) {
+  return apiCall("/api/tavus/conversation", "POST", settings);
+}
+export async function endTavusConversation(id) {
+  return apiCall(`/api/tavus/conversation/${id}/end`, "POST");
+}
+
 // AGI Progress Tracker data (reused as a Nora Live tool).
 export async function getAgiProgress() {
   return apiCall("/api/agi/progress", "GET");
