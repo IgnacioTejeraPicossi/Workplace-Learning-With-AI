@@ -28,7 +28,7 @@ export default function TavusBot() {
   const [langs, setLangs] = useState(["no"]);      // ordered; first opens
   const [context, setContext] = useState("");
   const [greeting, setGreeting] = useState("");
-  const [maxMinutes, setMaxMinutes] = useState(3);
+  const [maxMinutes, setMaxMinutes] = useState(5);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [status, setStatus] = useState("idle");    // idle|creating|live|ended|error
   const [error, setError] = useState("");
@@ -65,6 +65,13 @@ export default function TavusBot() {
   const start = async () => {
     setError(""); setEmbedFailed(false); setRoomUrl(""); setStatus("creating");
     const chosen = langs.length ? langs : ["en"];
+    // Timers + billing start the moment the conversation is created, so get the
+    // mic-permission prompt out of the way FIRST — then create + join quickly and
+    // the free minutes aren't spent watching an "Allow microphone?" dialog.
+    try {
+      const probe = await navigator.mediaDevices.getUserMedia({ audio: true });
+      probe.getTracks().forEach((tk) => tk.stop());
+    } catch { /* denied/unsupported — Daily will prompt again at join time */ }
     try {
       const res = await createTavusConversation({
         languages: chosen,
@@ -85,34 +92,43 @@ export default function TavusBot() {
   };
 
   const joinWithDaily = async (url) => {
+    // Step 1 — load the SDK + mount the frame. A failure HERE means we truly
+    // can't embed (CDN blocked, etc.) → show the hosted-room fallback link.
+    let Daily;
     try {
-      // Load the Daily SDK at runtime from the CDN (same trick as NoraLive): the
-      // import is hidden in a Function so CRA/webpack doesn't try to bundle it.
+      // The import is hidden in a Function so CRA/webpack doesn't try to bundle it.
       const dynamicImport = new Function("u", "return import(u)");
       const mod = await dynamicImport(DAILY_SDK);
-      const Daily = mod.default || mod;
+      Daily = mod.default || mod;
       if (!Daily || typeof Daily.createFrame !== "function") {
         throw new Error("Daily SDK did not expose createFrame");
       }
-      const frame = Daily.createFrame(containerRef.current, {
-        showLeaveButton: true,
-        iframeStyle: { width: "100%", height: "480px", border: "0", borderRadius: "12px" },
-      });
-      frameRef.current = frame;
-      frame.on("left-meeting", () => { setStatus("ended"); teardown(); });
-      // Camera off by default (privacy — you just talk); mic stays on.
-      await frame.join({ url, startVideoOff: true });
     } catch (e) {
-      // Embed failed (CDN blocked, etc.) — fall back to the hosted room link.
       setEmbedFailed(true);
       throw e;
     }
+    const frame = Daily.createFrame(containerRef.current, {
+      showLeaveButton: true,
+      iframeStyle: { width: "100%", height: "480px", border: "0", borderRadius: "12px" },
+    });
+    frameRef.current = frame;
+    // The call ended (cap reached, persona hung up, or the user left) — not an error.
+    frame.on("left-meeting", () => { setStatus("ended"); teardown(); });
+    // Step 2 — join. A rejection here is a call problem, not an embed problem,
+    // so don't flip to the "couldn't embed" fallback; surface a friendly error.
+    // Camera off by default (privacy — you just talk); mic stays on.
+    await frame.join({ url, startVideoOff: true });
   };
 
   const hangUp = async () => { setStatus("ended"); await teardown(); };
 
   const friendlyError = (e) => {
-    const msg = String(e?.message || e || "");
+    // Robustly extract a message (Daily/fetch errors may be objects, not Errors).
+    let msg = "";
+    if (e && typeof e.message === "string") msg = e.message;
+    else if (typeof e === "string") msg = e;
+    else { try { msg = JSON.stringify(e); } catch { msg = ""; } }
+    if (msg === "[object Object]" || msg === "{}") msg = "";
     if (msg.includes("503")) return tr("notConfigured", "Live mode is not configured on the server (TAVUS_API_KEY is missing).");
     if (msg.includes("tavus:400")) return tr("errFace", "Tavus needs a face or persona (PAL). Set TAVUS_FACE_ID or TAVUS_PAL_ID on the server.");
     if (msg.includes("402") || msg.includes("429")) return tr("errMinutes", "Out of Tavus minutes for now — the free tier includes only ~20–25 minutes.");
@@ -180,8 +196,11 @@ export default function TavusBot() {
                 ⏱️ {tr("maxLabel", "Auto-end after")}{" "}
                 <select value={maxMinutes} onChange={(e) => setMaxMinutes(Number(e.target.value))}
                   style={{ padding: "5px 8px", borderRadius: 8, border: `1px solid ${colors.border}`, background: colors.background, color: colors.text }}>
-                  {[1, 2, 3, 5].map((m) => <option key={m} value={m}>{m} min</option>)}
+                  {[3, 5, 10].map((m) => <option key={m} value={m}>{m} min</option>)}
                 </select>
+                <span style={{ marginLeft: 8, fontSize: 11, color: colors.textSecondary }}>
+                  {tr("maxNote", "The cap starts when the call is created — join promptly so setup doesn't eat it.")}
+                </span>
               </label>
               <button onClick={() => setShowAdvanced((s) => !s)}
                 style={{ background: "transparent", border: `1px solid ${colors.border}`, color: colors.textSecondary, borderRadius: 8, padding: "5px 10px", fontSize: 12, cursor: "pointer" }}>

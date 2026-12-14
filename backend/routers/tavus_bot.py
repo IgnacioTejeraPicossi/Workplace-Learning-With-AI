@@ -133,6 +133,9 @@ async def create_conversation(body: ConversationRequest, user=Depends(_verify_to
     properties: Dict[str, Any] = {
         "languages": _sanitize_langs(body.languages),
         "max_call_duration": int(body.max_seconds),
+        # Timers + credits start at CREATION (the face waits in the room), so if
+        # nobody joins, end it soon to stop billing — not the 300s default.
+        "participant_absent_timeout": 120,
         "enable_recording": False,        # demo scope — don't retain media
         "enable_closed_captions": True,
     }

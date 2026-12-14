@@ -429,6 +429,7 @@
       "en": "Engelsk"
     },
     "maxLabel": "Avslutt automatisk etter",
+      "maxNote": "Grensen starter når samtalen opprettes — bli med raskt så oppsettet ikke spiser den opp.",
     "advanced": "Avansert",
     "contextLabel": "Kontekst / instruksjoner (brukes når ingen egen persona er satt)",
     "contextPlaceholder": "f.eks. Du er en vennlig QA-testveileder. Hold svarene korte.",

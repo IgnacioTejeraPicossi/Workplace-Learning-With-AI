@@ -158,6 +158,7 @@
       "en": "Inglés"
     },
     "maxLabel": "Autocorte tras",
+      "maxNote": "El tope empieza al crear la llamada — únete enseguida para que la preparación no se lo coma.",
     "advanced": "Avanzado",
     "contextLabel": "Contexto / instrucciones (se usa cuando no hay persona personalizada)",
     "contextPlaceholder": "p. ej. Eres un tutor de testing de QA amable. Respuestas cortas.",

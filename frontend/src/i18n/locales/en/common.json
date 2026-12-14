@@ -158,6 +158,7 @@
       "en": "English"
     },
     "maxLabel": "Auto-end after",
+      "maxNote": "The cap starts when the call is created — join promptly so setup doesn't eat it.",
     "advanced": "Advanced",
     "contextLabel": "Context / instructions (used when no custom persona is set)",
     "contextPlaceholder": "e.g. You are a friendly QA testing tutor. Keep answers short.",
