@@ -236,6 +236,7 @@
       "errCurfew": "New conversations are paused for now due to policy. Try again later.",
       "errLegal": "The Nuance account hasn't accepted the required agreements.",
       "errMaintenance": "Nuance is under maintenance. Try again later.",
+      "errApiPaused": "Nora is paused for provider maintenance right now (Nuance) — it's not your key or your credits. Try again later; status at platform.nuancelabs.ai",
       "errGeneric": "Something went wrong",
       "transcript": "Transcript",
       "error": "Error",

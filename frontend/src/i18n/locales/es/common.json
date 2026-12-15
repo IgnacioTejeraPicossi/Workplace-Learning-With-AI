@@ -236,6 +236,7 @@
       "errCurfew": "Las conversaciones nuevas están pausadas por política. Inténtalo más tarde.",
       "errLegal": "La cuenta de Nuance no ha aceptado los acuerdos requeridos.",
       "errMaintenance": "Nuance está en mantenimiento. Inténtalo más tarde.",
+      "errApiPaused": "Nora está en pausa por mantenimiento del proveedor (Nuance) ahora mismo — no es tu clave ni tus créditos. Inténtalo más tarde; estado en platform.nuancelabs.ai",
       "errGeneric": "Algo salió mal",
       "transcript": "Transcripción",
       "error": "Error",

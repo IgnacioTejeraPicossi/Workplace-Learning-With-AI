@@ -507,6 +507,7 @@
       "errCurfew": "Nye samtaler er satt på pause på grunn av retningslinjer. Prøv igjen senere.",
       "errLegal": "Nuance-kontoen har ikke godtatt de nødvendige avtalene.",
       "errMaintenance": "Nuance er under vedlikehold. Prøv igjen senere.",
+      "errApiPaused": "Nora er satt på pause for leverandørvedlikehold akkurat nå (Nuance) — det er ikke nøkkelen eller kredittene dine. Prøv igjen senere; status på platform.nuancelabs.ai",
       "errGeneric": "Noe gikk galt",
       "transcript": "Transkripsjon",
       "error": "Feil",

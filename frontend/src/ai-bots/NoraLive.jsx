@@ -140,6 +140,9 @@ export default function NoraLive() {
     if (name === "PolicyCurfewError" || has("curfew")) return tr("errCurfew", "New conversations are paused for now due to policy. Try again later.");
     if (name === "LegalRequiredError" || has("legal")) return tr("errLegal", "The Nuance account hasn't accepted the required agreements.");
     if (name === "MaintenanceError" || has("maintenance")) return tr("errMaintenance", "Nuance is under maintenance. Try again later.");
+    if (has("api_not_open") || (has("paused") && has("update"))) {
+      return tr("errApiPaused", "Nora is paused for provider maintenance right now (Nuance) — it's not your key or your credits. Try again later; status at platform.nuancelabs.ai");
+    }
     if (has("503") || has("not configured") || has("nora_api_key")) {
       return tr("notConfigured", "The server has no NORA_API_KEY.");
     }
