@@ -134,15 +134,18 @@ const getNavItems = (t) => [
   // sub-item under AI Productivity Agent per project owner's request.
   // 1.18.x (2026-06): Red Cross Web QA Agent moved here from Future Item Agents
   // — it is now in active use, not a prototype.
+  // 1.46.x (2026-12): Red Cross Web QA Agent + Enonic Red Cross grouped right
+  // under AgentOps Studio (and moved up) per project owner's request — they are
+  // the current Red Cross workstream.
   { key: "item-agents", label: t('sidebar.itemAgents'), icon: "robot", group: "learning", isExpandable: true, subItems: [
     { key: "agentops-studio", label: t('sidebar.agentopsStudio'), icon: "robot" },
+    { key: "red-cross-web-qa", label: t('sidebar.redCrossWebQa'), icon: "redcross" },
+    { key: "enonic-red-cross", label: t('sidebar.enonicRedCross'), icon: "redcross" },
     { key: "ai-compliance-agent", label: t('sidebar.aiComplianceAgent'), icon: "shield" },
     { key: "ai-productivity-agent", label: t('sidebar.aiProductivityAgent'), icon: "rocket" },
     { key: "agi-progress", label: t('sidebar.agiProgress'), icon: "bar-chart" },
-    { key: "red-cross-web-qa", label: t('sidebar.redCrossWebQa'), icon: "redcross" },
     { key: "humanizing-ai", label: t('sidebar.humanizingAi'), icon: "humanitas" },
-    { key: "heretic", label: t('sidebar.heretic'), icon: "flask" },
-    { key: "enonic-red-cross", label: t('sidebar.enonicRedCross'), icon: "redcross" }
+    { key: "heretic", label: t('sidebar.heretic'), icon: "flask" }
   ]},
 
   // Nuevo grupo: Future Item Agents (prototipos)
