@@ -1,0 +1,70 @@
+{
+  "id": "tavus",
+  "name": "Tavus Multilingual",
+  "version": "1.51.0",
+  "module": "ai-bots",
+  "description": "Second bot of the AI Bots hub (below Nora AI): a real-time conversational video avatar powered by the Tavus CVI (Conversational Video Interface) API. Unlike Nora (English-only), Tavus understands and replies by voice in multiple languages — Norwegian (no), Spanish (es) and English (en) are verified supported. The browser joins the avatar room over WebRTC (Daily SDK) using only the short-lived conversation_url; THIS backend holds the secret TAVUS_API_KEY and creates/ends conversations via Tavus REST, so the key never reaches the browser. Demo / TEST content only, with a short auto-end cap to protect the free-tier minutes. Degrades gracefully (503) when no key is set.",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/tavus",
+    "tools": [
+      {
+        "name": "health",
+        "description": "Liveness probe — returns ok without a key (confirms the router is mounted)."
+      },
+      {
+        "name": "get_config",
+        "description": "Non-secret UI config: whether a TAVUS_API_KEY is set, the supported-language picker (no / es / en), the default face id and portal/docs links. Never returns the key."
+      },
+      {
+        "name": "create_conversation",
+        "description": "Create a live avatar conversation (face_id or pal_id + languages + optional context/greeting + a max_call_duration auto-cap) via Tavus POST /v2/conversations; returns the short-lived conversation_url the browser joins. The first language opens the conversation."
+      },
+      {
+        "name": "end_conversation",
+        "description": "End an active conversation by id (Tavus POST /v2/conversations/{id}/end)."
+      },
+      {
+        "name": "save_session",
+        "description": "Persist a demo conversation session for the signed-in user."
+      },
+      {
+        "name": "list_sessions",
+        "description": "List the signed-in user's saved demo sessions."
+      },
+      {
+        "name": "delete_session",
+        "description": "Delete one saved session by id."
+      }
+    ]
+  },
+  "capabilities": [
+    "avatar.realtime-video",
+    "voice.conversation",
+    "multilingual",
+    "lang.no",
+    "lang.es",
+    "lang.en",
+    "webrtc",
+    "conversation.lifecycle",
+    "sessions.persisted",
+    "key.server-side-only",
+    "auto-end-cap",
+    "demo-test-only"
+  ],
+  "policy": {
+    "provider": "Tavus — CVI (Conversational Video Interface)",
+    "supported_languages": ["no", "es", "en"],
+    "default_face": "r4b03c679d42 (stock 'Joyce'; override with TAVUS_FACE_ID, or a custom persona via TAVUS_PAL_ID)",
+    "auto_end_cap_seconds_default": 180,
+    "demo_test_content_only": true,
+    "key_never_reaches_browser": true,
+    "degrades_without_key": "503 (app still boots, tests run offline)"
+  },
+  "docs": {
+    "module": "AI Bots — Tavus Multilingual (CVI)",
+    "router": "backend/routers/tavus_bot.py",
+    "help": "docs/ai-bots-help.md",
+    "add_a_bot": "docs/ai-bots-add-a-bot.md"
+  }
+}

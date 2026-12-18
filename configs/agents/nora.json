@@ -1,0 +1,66 @@
+{
+  "id": "nora",
+  "name": "Nora AI",
+  "version": "1.50.0",
+  "module": "ai-bots",
+  "description": "Real-time conversational avatar bot powered by the Nuance Labs 'Nuance Live' realtime API. The browser runs the @nuancelabs/js-sdk and shows the WebRTC avatar; THIS backend holds the secret API key and mints short-lived session tokens, so the key never reaches the client. English-only. Demo / TEST content only (Nuance's terms grant a licence to train on developer content — see due-diligence). Endpoints degrade gracefully (503) when no key is set, so the app still boots and tests run offline.",
+  "runner_default": "fastapi",
+  "mcp": {
+    "endpoint": "http://localhost:8000/api/nora",
+    "tools": [
+      {
+        "name": "health",
+        "description": "Liveness probe — returns ok without a key (confirms the router is mounted)."
+      },
+      {
+        "name": "get_config",
+        "description": "Non-secret UI config: whether a NORA_API_KEY is set, plus platform/playground links and the SDK name. Never returns the key."
+      },
+      {
+        "name": "mint_session_token",
+        "description": "Mint a short-lived Nuance session token (st_…) for the browser SDK; the server calls Nuance /session-tokens with the secret key. end_user_id is forced to the signed-in user, so a provider policy-pause stops only that user, not the whole account."
+      },
+      {
+        "name": "save_transcript",
+        "description": "Persist a demo conversation transcript for the signed-in user."
+      },
+      {
+        "name": "list_transcripts",
+        "description": "List the signed-in user's saved demo transcripts."
+      },
+      {
+        "name": "delete_transcript",
+        "description": "Delete one saved transcript by id."
+      },
+      {
+        "name": "get_usage",
+        "description": "Read raw Nuance account usage/status (free diagnostic; surfaces provider-pause codes such as api_not_open)."
+      }
+    ]
+  },
+  "capabilities": [
+    "avatar.realtime",
+    "voice.conversation",
+    "webrtc",
+    "token.minting",
+    "transcripts.persisted",
+    "usage.diagnostics",
+    "key.server-side-only",
+    "demo-test-only"
+  ],
+  "policy": {
+    "provider": "Nuance Labs — Nuance Live realtime API",
+    "language": "English only",
+    "demo_test_content_only": true,
+    "key_never_reaches_browser": true,
+    "end_user_scoped_sessions": true,
+    "degrades_without_key": "503 (app still boots, tests run offline)"
+  },
+  "docs": {
+    "module": "AI Bots — Nora AI (Live avatar / Nuance Live)",
+    "router": "backend/routers/nora_live.py",
+    "due_diligence": "docs/nora-api-due-diligence.md",
+    "help": "docs/ai-bots-help.md",
+    "changelog": "[1.50.0]"
+  }
+}
