@@ -3391,5 +3391,125 @@
     "result": "pass",
     "title": "Besøkende ser lenken til personvernreglene som andre lenker på siden",
     "note": "Verified the brødtekst link style (Digdir design system): base --dsc-link-color #a5373a (dark red) + underline; hover --dsc-link-color--hover #590e0f + thicker underline. The Fundy privacy link inherits this rich-text link style."
+  },
+  {
+    "id": "33023",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser CTA-knappene under hverandre på mobil",
+    "note": "On mobile the CTA buttons stack under each other, full width."
+  },
+  {
+    "id": "33024",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser CTA-knappene på rad på stor skjerm",
+    "note": "On a large screen the CTA buttons sit on one row; a button that does not fit wraps to the next line."
+  },
+  {
+    "id": "33025",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser ikon for ekstern lenke på CTA-knapp til et annet nettsted",
+    "note": "External-link icon shown on a CTA button pointing to another website."
+  },
+  {
+    "id": "33026",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser ingen ikon på CTA-knapp til en side på nettstedet",
+    "note": "No icon on a CTA button pointing to a page on the same site."
+  },
+  {
+    "id": "33027",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser nedlastingsikon på CTA-knapp til en fil som skal lastes ned",
+    "note": "Download icon shown on a CTA button pointing to a downloadable file."
+  },
+  {
+    "id": "33028",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser ingen ikon på CTA-knapp til en fil som åpnes eller en e-postadresse",
+    "note": "No icon on a CTA button pointing to an openable file or an e-mail address."
+  },
+  {
+    "id": "33029",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende kommer til riktig adresse fra hver CTA-knapp",
+    "note": "Each CTA button navigates to its correct target address."
+  },
+  {
+    "id": "33030",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser bare lenkene, ikke annen tekst, i en CTA-knapp",
+    "note": "Only the links render inside a CTA-knapp; any other text in the macro body is dropped."
+  },
+  {
+    "id": "33031",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Besøkende ser ingenting der en CTA-knapp uten lenker står",
+    "note": "Nothing renders on the visitor side where a links-less CTA-knapp stands."
+  },
+  {
+    "id": "33032",
+    "sprint": "8",
+    "persona": "Sluttbruker",
+    "result": "pass",
+    "title": "Tastaturbruker når CTA-knappene med Tab og ser hvor fokus er",
+    "note": "Keyboard user reaches each CTA button with Tab and sees a visible focus ring."
+  },
+  {
+    "id": "33018",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør pakker inn lenker i en tekstblokk som «CTA-knapp»",
+    "note": "Editor wraps two existing links in a text block as a CTA-knapp macro ([cta-button]...[/cta-button]), rendering dark-red button pills."
+  },
+  {
+    "id": "33019",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør ser standardvalgene når «CTA-knapp» settes inn",
+    "note": "Inserting CTA-knapp shows the macro defaults: Storrelse=Middels (md) and Stil=Primaer; no colour option is offered."
+  },
+  {
+    "id": "33020",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "partial",
+    "title": "Redaktør velger størrelse og stil på «CTA-knapp»",
+    "note": "Editor sets CTA-knapp to Stor (lg) + Sekundaer and saves; preview shows larger outline-style buttons (dark-red border/text, no fill). Run paused in ADO."
+  },
+  {
+    "id": "33021",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "partial",
+    "title": "Redaktør ser ingenting i forhåndsvisningen der en «CTA-knapp» uten lenker står",
+    "note": "A CTA-knapp with no links renders nothing in the preview - no button, text, warning or empty box. Run paused in ADO."
+  },
+  {
+    "id": "33022",
+    "sprint": "8",
+    "persona": "Redaktør",
+    "result": "pass",
+    "title": "Redaktør finner «CTA-knapp» i makrodialogen i riktekstfeltene",
+    "note": "CTA-knapp is offered in the macro dialog across every rich-text field (Ingress, Tekst blocks, Fakta, footer); the macro list is keyed by app (no.rodekors.www), not by field."
   }
 ]
