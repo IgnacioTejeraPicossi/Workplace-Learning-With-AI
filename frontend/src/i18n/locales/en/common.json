@@ -237,6 +237,7 @@
       "errLegal": "The Nuance account hasn't accepted the required agreements.",
       "errMaintenance": "Nuance is under maintenance. Try again later.",
       "errApiPaused": "Nora is paused for provider maintenance right now (Nuance) — it's not your key or your credits. Try again later; status at platform.nuancelabs.ai",
+      "errPersona": "The selected character isn't available on this Nuance deployment. Pick another from the Character list, or check platform.nuancelabs.ai/playground for the current personas.",
       "errGeneric": "Something went wrong",
       "transcript": "Transcript",
       "error": "Error",

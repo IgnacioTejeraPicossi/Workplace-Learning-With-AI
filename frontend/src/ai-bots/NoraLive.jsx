@@ -7,8 +7,13 @@ import {
   searchWlwaiDocs,
 } from "../api";
 
-// Characters Nuance offers (docs.nuancelabs.ai/configure/personas). sam = default.
-const PERSONAS = ["sam", "sonia", "mira"];
+// Characters Nuance offers (docs.nuancelabs.ai/configure/personas).
+// 2026-12-21: after Nuance's beta-API relaunch ("upgrades"), the old example
+// personas sam/sonia were removed — the live deployment now returns
+// 400 persona_unavailable for them and reports it "offers: mira". So mira is
+// the only valid id today. If Nuance adds more, read them from the error hint
+// ("this deployment offers: …") or the playground and extend this list.
+const PERSONAS = ["mira"];
 
 /**
  * NoraLive — real-time avatar (Nuance Live) demo mode for the Nora bot.
@@ -52,7 +57,7 @@ export default function NoraLive() {
   const [maxMinutes, setMaxMinutes] = useState(3); // auto-end cap (protects credits)
   const [sessions, setSessions] = useState([]); // practice log (saved transcripts)
   const [openLog, setOpenLog] = useState(null); // expanded log entry id
-  const [personaId, setPersonaId] = useState("sam"); // character (face/voice)
+  const [personaId, setPersonaId] = useState("mira"); // character (face/voice)
   const [expressiveness, setExpressiveness] = useState(1); // 0 calm … 2 expressive
   const [noraCard, setNoraCard] = useState(null); // {title, body} Nora pushed onto the screen via show_card
   const [showData, setShowData] = useState(false); // transparency panel (what's saved / what's sent)
@@ -142,6 +147,9 @@ export default function NoraLive() {
     if (name === "MaintenanceError" || has("maintenance")) return tr("errMaintenance", "Nuance is under maintenance. Try again later.");
     if (has("api_not_open") || (has("paused") && has("update"))) {
       return tr("errApiPaused", "Nora is paused for provider maintenance right now (Nuance) — it's not your key or your credits. Try again later; status at platform.nuancelabs.ai");
+    }
+    if (has("persona_unavailable")) {
+      return tr("errPersona", "The selected character isn't available on this Nuance deployment. Pick another from the Character list, or check platform.nuancelabs.ai/playground for the current personas.");
     }
     if (has("503") || has("not configured") || has("nora_api_key")) {
       return tr("notConfigured", "The server has no NORA_API_KEY.");
