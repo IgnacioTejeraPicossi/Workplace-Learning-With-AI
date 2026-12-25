@@ -335,6 +335,8 @@ def generate_env_template(scope: str = "all", include_optional: bool = True) -> 
                 {"name": "WAVE_API_KEY", "value_hint": "your-wave-key", "type": "secret", "description": "WebAIM WAVE API key (Red Cross QA accessibility checks)", "cloud_note": "Store in Secret Manager if used", "required": False},
                 # Robomind Clinic
                 {"name": "ROBOMIND_ADMIN_TOKEN", "value_hint": "your-admin-token", "type": "secret", "description": "Admin gate for Robomind Clinic settings/policy endpoints", "cloud_note": "Store in Secret Manager if Robomind admin is exposed", "required": False},
+                # Cybersecurity — vulnerability-scan gate (runs npm/pip/git subprocesses)
+                {"name": "CYBER_SCAN_TOKEN", "value_hint": "your-scan-token", "type": "secret", "description": "Token gate for POST /api/cyber/vulnerabilities/scan (send as X-Scan-Token). Unset = open; set it in prod since the scan runs subprocesses and reads tracked files.", "cloud_note": "Store in Secret Manager; set in prod to protect the scan endpoint", "required": False},
                 # Notify Me (Future module) — outbound email
                 {"name": "EMAIL_PROVIDER", "value_hint": "smtp", "type": "public", "description": "Email provider for 'Notify Me' confirmations/notifications: smtp | sendgrid", "cloud_note": "Set if the Future module email flow is used", "required": False},
                 {"name": "SMTP_HOST", "value_hint": "smtp.yourhost.com", "type": "optional", "description": "SMTP host (with SMTP_PORT/USER/PASS/FROM) for outbound email", "cloud_note": "Store SMTP_PASS in Secret Manager", "required": False},
