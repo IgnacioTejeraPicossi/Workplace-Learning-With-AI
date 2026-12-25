@@ -48,7 +48,6 @@ export default function CyberDashboard() {
   const runVulnerabilityScan = async () => {
     try {
       setScanning(true);
-      const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
       const response = await fetch(`${API_BASE}/api/cyber/vulnerabilities/scan`, {
         method: 'POST',
         headers: {
@@ -108,6 +107,16 @@ export default function CyberDashboard() {
         <p style={{ color: '#6b7280', fontSize: '1.1rem' }}>
           {t('cyber.dashboard.subtitle')}
         </p>
+      </div>
+
+      {/* Sample-data disclosure — KPIs/risk below are seed/demo values, not a live feed */}
+      <div style={{
+        display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
+        backgroundColor: '#fef3c7', color: '#92400e',
+        border: '1px solid #fcd34d', borderRadius: '0.5rem',
+        padding: '0.4rem 0.75rem', fontSize: '0.8rem', marginBottom: '1.5rem'
+      }}>
+        <span>ℹ️</span>{t('cyber.sampleData')}
       </div>
 
       {/* Risk Score Card */}

@@ -1,6 +1,7 @@
 // Threat Library Component
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { API_BASE } from '../api';
 
 export default function ThreatLibrary() {
   const { t } = useTranslation();
@@ -19,7 +20,6 @@ export default function ThreatLibrary() {
   const loadThreatData = async () => {
     try {
       setLoading(true);
-      const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
       const [threatsResponse, controlsResponse, attacksResponse] = await Promise.all([
         fetch(`${API_BASE}/api/cyber/threats`),
         fetch(`${API_BASE}/api/cyber/controls`),

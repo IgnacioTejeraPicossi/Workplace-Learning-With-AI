@@ -3854,6 +3854,7 @@
   "cyber": {
     "title": "Cybersikkerhet",
     "subtitle": "Omfattende sikkerhetsadministrasjon og trusselintelligensplattform",
+    "sampleData": "Eksempeldata — tallene som vises er demo-/startverdier, ikke et levende miljø.",
     "tabs": {
       "dashboard": "Oversikt",
       "agentSecurity": "Agentsikkerhet",

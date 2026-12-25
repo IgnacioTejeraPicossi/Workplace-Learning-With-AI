@@ -3867,6 +3867,7 @@
   "cyber": {
     "title": "Ciberseguridad",
     "subtitle": "Plataforma integral de gestión de seguridad e inteligencia de amenazas",
+    "sampleData": "Datos de ejemplo — las cifras son valores de demostración, no un entorno en vivo.",
     "tabs": {
       "dashboard": "Panel",
       "agentSecurity": "Seguridad de agentes",

@@ -69,6 +69,16 @@ export default function PostureRisk() {
         </p>
       </div>
 
+      {/* Sample-data disclosure — scores below are derived from seed KPIs, not a live feed */}
+      <div style={{
+        display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
+        backgroundColor: '#fef3c7', color: '#92400e',
+        border: '1px solid #fcd34d', borderRadius: '0.5rem',
+        padding: '0.4rem 0.75rem', fontSize: '0.8rem', marginBottom: '1.5rem'
+      }}>
+        <span>ℹ️</span>{t('cyber.sampleData')}
+      </div>
+
       {/* Top row: Risk Score gauge + Risk Level */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
         {/* Risk Score Gauge */}

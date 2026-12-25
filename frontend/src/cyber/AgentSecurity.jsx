@@ -1,6 +1,7 @@
 // Agent Security Monitoring Component
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { API_BASE } from '../api';
 
 export default function AgentSecurity() {
   const [agentSecurityData, setAgentSecurityData] = useState(null);
@@ -15,7 +16,6 @@ export default function AgentSecurity() {
   }, []);
 
   const fetchFromApi = async () => {
-    const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
     const res = await fetch(`${API_BASE}/api/agent-security/overview`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
@@ -24,7 +24,6 @@ export default function AgentSecurity() {
   const runAgentScan = async (agentName) => {
     try {
       setScanning((s) => ({ ...s, [agentName]: true }));
-      const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
       const res = await fetch(`${API_BASE}/api/agent-security/scan`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

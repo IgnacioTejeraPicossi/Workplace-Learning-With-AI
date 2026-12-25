@@ -4,6 +4,7 @@
 // source of truth; UI chrome uses i18n with English defaultValues.
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { API_BASE } from '../api';
 import FreshInsights from '../FreshInsights';
 
 const STATUS_META = {
@@ -34,7 +35,6 @@ export default function QuantumSecurity() {
     (async () => {
       try {
         setLoading(true);
-        const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
         const res = await fetch(`${API_BASE}/api/cyber/quantum/briefing`);
         if (res.ok) setData(await res.json());
         else setError(true);

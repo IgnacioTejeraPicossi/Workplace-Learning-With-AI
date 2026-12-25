@@ -2695,6 +2695,7 @@
   "cyber": {
     "title": "Cybersecurity",
     "subtitle": "Comprehensive security management and threat intelligence platform",
+    "sampleData": "Sample data — figures shown are seed/demo values, not a live environment.",
     "tabs": {
       "dashboard": "Dashboard",
       "agentSecurity": "Agent Security",
