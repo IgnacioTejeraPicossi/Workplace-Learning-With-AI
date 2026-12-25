@@ -3,14 +3,14 @@ Cybersecurity Router
 Provides endpoints for threat management, vulnerability scanning, and compliance tracking
 """
 
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, Request
 from typing import List, Dict, Optional
 import asyncio
 import json
 import subprocess
 import logging
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 logger = logging.getLogger(__name__)
 
@@ -374,21 +374,21 @@ _MOCK_VULNERABILITIES = [
 
 _MOCK_KPIS = [
     PostureKPI(
-        date=datetime.utcnow(),
+        date=datetime.now(timezone.utc),
         kpi="patch_latency_days",
         value=6.2,
         target=3.0,
         meta={"unit": "days", "description": "Average time to patch vulnerabilities"}
     ),
     PostureKPI(
-        date=datetime.utcnow(),
+        date=datetime.now(timezone.utc),
         kpi="open_high_vulns",
         value=3,
         target=0,
         meta={"unit": "count", "description": "Number of open high/critical vulnerabilities"}
     ),
     PostureKPI(
-        date=datetime.utcnow(),
+        date=datetime.now(timezone.utc),
         kpi="compliance_coverage",
         value=78.5,
         target=90.0,
@@ -441,17 +441,32 @@ async def list_vulnerabilities(project: str = "default", severity: Optional[str]
         vulns = [v for v in vulns if v.severity == severity]
     return vulns
 
+def _require_scan_token(request: Request):
+    """Optional guard for the vulnerability-scan endpoint.
+
+    The scan executes real subprocesses (npm audit, pip-audit, git ls-files) and
+    reads tracked files, so if CYBER_SCAN_TOKEN is set in the environment this
+    endpoint requires a matching X-Scan-Token header. When the variable is unset
+    the guard is a no-op, so local dev and CI are unaffected.
+    """
+    token = os.getenv("CYBER_SCAN_TOKEN", "").strip()
+    if token and request.headers.get("X-Scan-Token", "") != token:
+        raise HTTPException(status_code=403, detail="Invalid or missing X-Scan-Token")
+
+
 @router.post("/vulnerabilities/scan", response_model=Dict[str, ScanResult])
-async def scan_vulnerabilities(request: VulnerabilityScanRequest):
+async def scan_vulnerabilities(request: VulnerabilityScanRequest, _: None = Depends(_require_scan_token)):
     """Run real vulnerability scans for a project.
 
     Attempts to execute actual CLI tools (npm audit, pip-audit). Falls back
     to mock results if tools are not installed or fail to run.
+
+    Protected by an optional token gate (set CYBER_SCAN_TOKEN + send X-Scan-Token).
     """
     results = {}
 
     for scan_type in request.scan_types:
-        start_time = datetime.utcnow()
+        start_time = datetime.now(timezone.utc)
 
         if scan_type == "npm":
             results[scan_type] = await _run_npm_audit()
@@ -473,7 +488,7 @@ async def scan_vulnerabilities(request: VulnerabilityScanRequest):
 
 async def _run_npm_audit() -> ScanResult:
     """Run npm audit --json in the frontend directory. Falls back to mock."""
-    start = datetime.utcnow()
+    start = datetime.now(timezone.utc)
     frontend_dir = os.path.join(os.getcwd(), "frontend")
     if not os.path.isdir(frontend_dir):
         frontend_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "frontend")
@@ -493,7 +508,7 @@ async def _run_npm_audit() -> ScanResult:
         # npm audit exits non-zero when vulnerabilities exist — that's expected
         data = json.loads(proc.stdout) if proc.stdout else {}
         vuln_count = len(data.get("vulnerabilities", {}))
-        elapsed = (datetime.utcnow() - start).total_seconds()
+        elapsed = (datetime.now(timezone.utc) - start).total_seconds()
         logger.info("npm audit completed: %d vulnerabilities found", vuln_count)
         return ScanResult(
             scan_type="npm-audit",
@@ -515,7 +530,7 @@ async def _run_npm_audit() -> ScanResult:
 
 async def _run_pip_audit() -> ScanResult:
     """Run pip-audit -f json. Falls back to mock."""
-    start = datetime.utcnow()
+    start = datetime.now(timezone.utc)
     try:
         proc = await asyncio.get_event_loop().run_in_executor(
             None,
@@ -528,7 +543,7 @@ async def _run_pip_audit() -> ScanResult:
         )
         items = json.loads(proc.stdout) if proc.stdout else []
         vuln_count = sum(len(item.get("vulns", [])) for item in items)
-        elapsed = (datetime.utcnow() - start).total_seconds()
+        elapsed = (datetime.now(timezone.utc) - start).total_seconds()
         logger.info("pip-audit completed: %d vulnerabilities found", vuln_count)
         return ScanResult(
             scan_type="pip-audit",
@@ -554,7 +569,7 @@ async def _run_secret_scan() -> ScanResult:
     Checks common secret patterns (API keys, tokens, passwords) in tracked
     files. Does not require external tools — uses git ls-files + regex.
     """
-    start = datetime.utcnow()
+    start = datetime.now(timezone.utc)
     import re
 
     secret_patterns = [
@@ -596,7 +611,7 @@ async def _run_secret_scan() -> ScanResult:
                         break  # one finding per file is enough
             except Exception:
                 continue
-        elapsed = (datetime.utcnow() - start).total_seconds()
+        elapsed = (datetime.now(timezone.utc) - start).total_seconds()
         logger.info("Secret scan completed: %d files with potential secrets", findings)
         return ScanResult(
             scan_type="secret-scan",
@@ -704,7 +719,7 @@ async def ask_cyber_rag(request: CyberRAGRequest):
     content (knowledge articles, threat library, controls) and asks the LLM,
     grounded in that context. Falls back to deterministic canned answers when no
     LLM is available (is_mock=true in the response)."""
-    start_time = datetime.utcnow()
+    start_time = datetime.now(timezone.utc)
 
     context, sources = _retrieve_cyber_context(request.question)
     if request.context:
@@ -728,7 +743,7 @@ async def ask_cyber_rag(request: CyberRAGRequest):
                     answer=raw.strip(),
                     sources=sources or ["WLWAI Cybersecurity knowledge base"],
                     confidence=0.9,
-                    processing_time=(datetime.utcnow() - start_time).total_seconds(),
+                    processing_time=(datetime.now(timezone.utc) - start_time).total_seconds(),
                     is_mock=False,
                 )
         except Exception as e:
@@ -739,7 +754,7 @@ async def ask_cyber_rag(request: CyberRAGRequest):
         answer=answer,
         sources=fb_sources,
         confidence=0.85,
-        processing_time=(datetime.utcnow() - start_time).total_seconds(),
+        processing_time=(datetime.now(timezone.utc) - start_time).total_seconds(),
         is_mock=True,
     )
 
@@ -890,7 +905,7 @@ async def update_compliance_status(framework: str, control_id: str, request: Com
         existing.evidence = request.evidence
     if request.reviewer is not None:
         existing.reviewer = request.reviewer
-    existing.last_reviewed = datetime.utcnow()
+    existing.last_reviewed = datetime.now(timezone.utc)
     if cyber_compliance_collection is not None:
         await _mongo_call(lambda: cyber_compliance_collection.update_one(
             {"_id": key},
@@ -985,7 +1000,7 @@ async def get_nist_domain_scores():
     return {
         "domains": domains,
         "overall": round(sum(domains.values()) / len(domains), 1),
-        "updated_at": datetime.utcnow().isoformat(),
+        "updated_at": datetime.now(timezone.utc).isoformat(),
     }
 
 
@@ -1100,7 +1115,7 @@ async def generate_topic_lesson(topic_id: str):
     # Save to history
     _COACH_HISTORY.append({
         "topic_id": topic_id, "title": topic.title,
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
         "duration_minutes": topic.estimated_minutes,
     })
 
@@ -1407,7 +1422,7 @@ async def submit_drill_action(session_id: str, chosen_option: str):
         "chosen": chosen_option,
         "correct": current.correct_option,
         "is_correct": is_correct,
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     })
     session.current_step += 1
 
@@ -2018,6 +2033,6 @@ async def health_check():
     return {
         "status": "healthy",
         "module": "cybersecurity",
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "version": "1.1.0"
     }
