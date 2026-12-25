@@ -1,8 +1,9 @@
 // Secure Coding Coach — topic browser, lesson generator, history
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { API_BASE } from '../api';
 
-const API = '/api/cyber';
+const API = `${API_BASE}/api/cyber`;
 
 const CATEGORY_ICONS = {
   injection: '💉', auth: '🔐', crypto: '🔑', config: '⚙️', monitoring: '📡', general: '📘',

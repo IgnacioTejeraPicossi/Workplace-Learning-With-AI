@@ -1,6 +1,7 @@
 // Cybersecurity Dashboard Component
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { API_BASE } from '../api';
 
 export default function CyberDashboard() {
   const [riskScore, setRiskScore] = useState(null);
@@ -17,7 +18,6 @@ export default function CyberDashboard() {
   const loadDashboardData = async () => {
     try {
       setLoading(true);
-      const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
       const [riskResponse, kpisResponse, vulnsResponse] = await Promise.all([
         fetch(`${API_BASE}/api/cyber/risk/score`),
         fetch(`${API_BASE}/api/cyber/posture/kpis`),

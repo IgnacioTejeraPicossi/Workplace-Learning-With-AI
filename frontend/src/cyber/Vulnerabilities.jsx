@@ -2,8 +2,7 @@
 // Searchable vulnerability table with scan controls, summary cards, and detail modal
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-
-const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000';
+import { API_BASE } from '../api';
 
 export default function Vulnerabilities() {
   const [vulnerabilities, setVulnerabilities] = useState([]);

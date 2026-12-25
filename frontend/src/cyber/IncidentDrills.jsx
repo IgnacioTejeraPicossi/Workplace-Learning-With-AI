@@ -1,8 +1,9 @@
 // Incident Response Drills — scenario-based training
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { API_BASE } from '../api';
 
-const API = '/api/cyber';
+const API = `${API_BASE}/api/cyber`;
 
 const CAT_ICONS = {
   ransomware: '💀', phishing: '🎣', data_breach: '🔓',

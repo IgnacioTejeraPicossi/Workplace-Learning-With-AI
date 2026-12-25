@@ -46,8 +46,11 @@ export async function fetchWithAuth(url, options = {}) {
   return fetch(url, options);
 }
 
-// Centralized API base URL: prefer env var set at build time
-const API_BASE = process.env.REACT_APP_API_BASE_URL || "http://localhost:8000";
+// Centralized API base URL: prefer env var set at build time.
+// Exported so modules build absolute URLs from a single source of truth
+// (avoids per-component `http://localhost:8000` duplication and relative-path
+// fetches that only work behind the CRA dev proxy).
+export const API_BASE = process.env.REACT_APP_API_BASE_URL || "http://localhost:8000";
 
 // Generic API call function
 export async function apiCall(endpoint, method = "GET", data = null) {
