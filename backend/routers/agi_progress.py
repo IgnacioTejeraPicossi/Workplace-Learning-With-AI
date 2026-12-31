@@ -223,6 +223,32 @@ DEFAULT_DATA: List[AGIItem] = [
         total=83,
         notes="Google DeepMind, general availability 18 Nov 2026 — a FAST, cost-competitive mid-tier sibling of Carbon, not a replacement for it. Artificial Analysis Intelligence Index ~61 (#3 behind Fable 5.2 and GPT-6.2 Astra); runs ~110 tok/s (≈2× Carbon's ~57), so its headline is Speed (S). Fully multimodal with strong vision/video (LVBench 89.0% vs GPT-6.2 Sol 87.6%, Opus 5.5 83.7%). CHC-breadth total 83: higher Speed than Carbon but slightly lower peak working-memory/retrieval, so it sits below Google's own flagship Carbon (85), which remains the tracker tip. MS remains 0.",
     ),
+    # ── December 2026 wave (added 2026-12-31, web-sourced audit). Opus 5.6 is the
+    # new reasoning/text Intelligence-Index LEADER (AA ~65), GPT-6.3 Astra is the
+    # cost-efficiency #2, and Gemini Helium is a high-volume efficiency tier. KEY
+    # honest finding (consistent with Oct/Nov): NONE exceeds Gemini 4 Carbon (85)
+    # on this multimodal CHC-breadth scale — they advance the reasoning index and
+    # cost/throughput, a DIFFERENT axis the tracker weights V+A equally against.
+    # Carbon remains the tracker tip. Scores stay neutral (reasoning-index leader
+    # ≠ breadth leader). Grok 4.8 skipped (limited beta, unconfirmed at launch).
+    AGIItem(
+        model="Claude Opus 5.6", year=2026, month=12,
+        scores={"K":10,"RW":10,"M":10,"R":10,"WM":10,"MS":0,"MR":9,"V":9,"A":9,"S":7},
+        total=84,
+        notes="Anthropic, 21 Dec 2026 (with Claude Sonnet 5.6) — successor to Opus 5.5 and the new leader of Artificial Analysis's Intelligence Index (~65 at max effort, #1 of 100+ models evaluated), at roughly half Claude Fable 5.2's cost per task; pricing unchanged at $4/$20 per M tokens. Terminal-Bench 4.1 ~73% (ahead of Kimi K3.1 Pro ~68%). Fully multimodal (vision + audio). Honest axis note: it tops the reasoning/text index, but on this multimodal-weighted CHC-breadth metric its total (84) sits just BELOW Gemini 4 Carbon (85) because Google still leads native vision (V) — the same reasoning-vs-breadth divergence the tracker documents for Fable 5.2. MS (persistent long-term memory) remains 0 for all LLMs this generation.",
+    ),
+    AGIItem(
+        model="GPT-6.3 Astra", year=2026, month=12,
+        scores={"K":10,"RW":10,"M":10,"R":10,"WM":10,"MS":0,"MR":9,"V":9,"A":7,"S":7},
+        total=82,
+        notes="OpenAI, December 2026 — successor to GPT-6.2 Astra (Nov). Launched at #2 on Artificial Analysis's Intelligence Index (~64 at max effort, one point behind Claude Fable 5.2) at ~4× lower cost per task, and leads Terminal-Bench-Science; Claude Opus 5.6 (21 Dec) then retook #1. Independent caveat: higher hallucination rate than Fable 5.2 on AA-Omniscience (~64% vs 59%). Text+image headline (native audio still not its focus), so audio (A, weighted equally here) holds its CHC-breadth total at 82 — flat vs GPT-6.2 Astra on this axis: the real gains are cost-efficiency and reasoning-index position, not multimodal breadth. MS remains 0.",
+    ),
+    AGIItem(
+        model="Gemini Helium", year=2026, month=12,
+        scores={"K":10,"RW":10,"M":10,"R":9,"WM":9,"MS":0,"MR":8,"V":9,"A":8,"S":9},
+        total=82,
+        notes="Google DeepMind, 18 Dec 2026 — a cost-efficient, high-throughput model built for high-volume workloads and parallel subagents, NOT a replacement for the Gemini 4 Carbon flagship. In Google's own tests it scored ~55 at xhigh on Artificial Analysis's Intelligence Index v5.1 (ahead of its Gemini Hydrogen sibling, Claude Sonnet 5.5 and GPT-6.1 Terra, but below Carbon/Neon) at ~37% lower cost per benchmark task. Fully multimodal with Google's vision strength and high Speed (S); CHC-breadth total 82 sits below Neon (83) and Carbon (85). Early/limited independent data — scores here are directional (same caveat as other fast workhorse tiers). MS remains 0.",
+    ),
 ]
 
 

@@ -61,6 +61,20 @@ def test_october_2026_refresh_present():
     assert by_name["Gemini 4 Carbon"].year == 2026 and by_name["Gemini 4 Carbon"].month == 10
 
 
+def test_december_2026_refresh_present():
+    names = {it.model for it in DEFAULT_DATA}
+    for expected in ("Claude Opus 5.6", "GPT-6.3 Astra", "Gemini Helium"):
+        assert expected in names, f"missing Dec-2026 frontier model: {expected}"
+    by_name = {it.model: it for it in DEFAULT_DATA}
+    # Carbon stays the multimodal CHC-breadth tip: no Dec model exceeds it
+    # (they lead the reasoning/text index — a different axis — not breadth).
+    carbon = by_name["Gemini 4 Carbon"].total
+    for m in ("Claude Opus 5.6", "GPT-6.3 Astra", "Gemini Helium"):
+        assert by_name[m].total <= carbon, f"{m} should not exceed Carbon on breadth"
+    # Opus 5.6 is the newest index leader → breadth sits at/above its own predecessor
+    assert by_name["Claude Opus 5.6"].total >= by_name["Claude Opus 5.5"].total
+
+
 
 @pytest.mark.asyncio
 async def test_progress_endpoint_returns_seed():

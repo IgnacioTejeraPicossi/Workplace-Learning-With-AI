@@ -164,6 +164,31 @@ async def test_scan_unknown_type_flagged():
 
 
 @pytest.mark.asyncio
+async def test_scan_token_gate(monkeypatch):
+    """The optional CYBER_SCAN_TOKEN gate: unset = open; set = X-Scan-Token required.
+
+    Uses scan_types=['bogus'] so no real subprocess runs (offline, fast).
+    """
+    body = {"project": "default", "scan_types": ["bogus"]}
+    # Unset (default) → open, matching existing behaviour.
+    r0 = await _post("/api/cyber/vulnerabilities/scan", json=body)
+    assert r0.status_code == 200
+
+    # Set the token → missing/wrong header is rejected (403), correct header passes.
+    monkeypatch.setenv("CYBER_SCAN_TOKEN", "s3cr3t")
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=BASE) as c:
+        r1 = await c.post("/api/cyber/vulnerabilities/scan", json=body)
+        assert r1.status_code == 403
+        r2 = await c.post("/api/cyber/vulnerabilities/scan", json=body,
+                          headers={"X-Scan-Token": "wrong"})
+        assert r2.status_code == 403
+        r3 = await c.post("/api/cyber/vulnerabilities/scan", json=body,
+                          headers={"X-Scan-Token": "s3cr3t"})
+        assert r3.status_code == 200
+    # monkeypatch reverts the env var automatically → other tests stay open.
+
+
+@pytest.mark.asyncio
 async def test_vulnerabilities_summary():
     r = await _get("/api/cyber/vulnerabilities/summary")
     assert r.status_code == 200
