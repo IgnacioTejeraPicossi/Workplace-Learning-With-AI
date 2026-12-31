@@ -46,6 +46,25 @@ const SIGNALS = [
     ],
   },
   {
+    id: 'msSafetyEvals',
+    badge: 'governance',
+    contested: true,
+    sources: [
+      { label: 'Microsoft (primary)', url: 'https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/' },
+      { label: 'Anthropic — pace the frontier', url: 'https://darioamodei.com/post/we-must-pace-the-frontier' },
+    ],
+  },
+  {
+    id: 'incidentReporting',
+    badge: 'governance',
+    contested: true,
+    sources: [
+      { label: 'NY RAISE Act (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Responsible_AI_Safety_and_Education_Act' },
+      { label: 'Cyber Governance Center', url: 'https://cybergovernancecenter.com/frontier-ai-incident-reporting-governance-gap/' },
+      { label: 'Congress.gov (CRS)', url: 'https://www.congress.gov/crs-product/IF13217' },
+    ],
+  },
+  {
     id: 'cruxResearch',
     badge: 'trend',
     contested: true,
