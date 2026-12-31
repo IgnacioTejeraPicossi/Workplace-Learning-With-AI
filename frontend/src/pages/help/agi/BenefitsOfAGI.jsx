@@ -197,6 +197,17 @@ const benefits = [
     bgColor: '#ecfdf5',
     borderColor: '#6ee7b7',
   },
+  // ─── Added 2026-12-31: Language access (live speech-to-speech translation) ─
+  {
+    id: 'languageAccess',
+    icon: '🗣️',
+    titleKey: 'agiBenefits.items.languageAccess.title',
+    descKey: 'agiBenefits.items.languageAccess.desc',
+    examplesKey: 'agiBenefits.items.languageAccess.examples',
+    color: '#0e7490',
+    bgColor: '#cffafe',
+    borderColor: '#67e8f9',
+  },
 ];
 
 function BenefitCard({ benefit, t, extraExamples = [] }) {

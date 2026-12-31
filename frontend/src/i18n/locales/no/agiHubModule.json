@@ -452,6 +452,20 @@
             "source": "CNBC"
           }
         ]
+      },
+      "languageAccess": {
+        "title": "Språktilgang for alle",
+        "desc": "Tale og oversettelse på AGI-nivå kan oppløse språkbarrierer i sanntid — slik at folk kan lære, jobbe, få helsehjelp og delta i samfunnslivet på sitt eget språk, og det hjelper med å dokumentere og holde mindre språk i live. I 2026 gikk sanntids tale-til-tale-oversettelse fra demo til produkt. Det vanskelige gjenstår: språk med få ressurser og truede språk ligger fortsatt langt bak de store, og for sterk sentralisering på noen få språk kan fortrenge de små i stedet for å bevare dem.",
+        "examples": [
+          "Google Gemini 3.5 Live Translate (jun 2026): kontinuerlig tale-til-tale på over 70 språk via Gemini Live API — oversetter mens du snakker, ikke etterpå",
+          "OpenAI GPT-Realtime-Translate (mai 2026): tale-til-tale fra over 70 inndataspråk til 13 utdataspråk over Realtime API",
+          "Alibabas Qwen3.5-LiveTranslate: ~60 språk med ~2,8 s forsinkelse, som bruker leppebevegelser, gester og tekst på skjermen for å fortsette å oversette i støyende, virkelige omgivelser",
+          {
+            "text": "Åpen forskning fortsetter å kutte forsinkelsen: strømmende tale-til-tale på ~1–2 s bygget på flerspråklige modeller som SeamlessM4T, uten oppgavespesifikk trening.",
+            "url": "https://arxiv.org/abs/2603.11578",
+            "source": "arXiv"
+          }
+        ]
       }
     }
   },
@@ -471,6 +485,9 @@
     "voices": {
       "amodei": {
         "heading": "Dario Amodei — We Must Pace the Frontier (sep. 2026)"
+      },
+      "lecun": {
+        "heading": "Yann LeCun — LLM-er er ikke veien; sats på verdensmodeller"
       },
       "andreessen": {
         "heading": "Marc Andreessen — 17 påstander om KI og AGI"
@@ -516,6 +533,38 @@
         "a7": {
           "title": "Bunnlinje — bruk tiden godt",
           "body": "Gevinstene er fortsatt målet. Ekstra tid bør gå til drifts­eksellens, alignment, tolkbarhet og hardere evalueringer mot villedende modeller — ikke tom forsinkelse. Fremskrittet vil fortsatt føles raskt; ønsket er uvanlig bevisst omhu slik at menneskeheten kan prøve å bygge på rett måte."
+        }
+      }
+    },
+    "lecun": {
+      "attribution": {
+        "sourceLabel": "Kilde",
+        "source": "Yann LeCun (Turing-prisen; tidl. sjefsforsker for KI i Meta) — hans langvarige offentlige kritikk av LLM-er, og beslutningen om å grunnlegge verdensmodell-oppstarten AMI Labs.",
+        "via": "Parafrasert fra hans foredrag, intervjuer og 2025–2026-dekning av Meta-exiten og AMI Labs (JEPA / verdensmodeller).",
+        "watch": "Han forlot Meta sent i 2025 og er styreleder i AMI Labs (seed ≈1,03 mrd. USD til en verdsettelse på ≈3,5 mrd. USD, mar 2026). Les «LLM-er kommer ikke dit» som et sterkt syn med en reell innsats bak — ikke en avgjort dom. Kildene er stort sett sekundære; sjekk Reuters / TechCrunch."
+      },
+      "items": {
+        "l1": {
+          "title": "Å skalere LLM-er når ikke menneskelig intelligens",
+          "body": "LeCuns kjerneargument: dagens store språkmodeller forutsier neste token over tekst, men har ingen intern modell av den fysiske verden, ingen varig hukommelse og ingen reell planlegging. Nyttige verktøy, ja — men etter hans syn grunnleggende «for begrensende»: en avstikker, ikke veien til menneskelig KI."
+        },
+        "l2": {
+          "title": "Veien er verdensmodeller (JEPA), ikke større chatboter",
+          "body": "Han hevder veien går gjennom målstyrte, kroppsliggjorte systemer som lærer hvordan verden fungerer ved å observere — slik dyr og spedbarn gjør — og bygger prediktive «verdensmodeller» (hans JEPA-linje) i stedet for å pugge språk. Han forlot Meta etter ~12 år for å forfølge nettopp dette."
+        },
+        "l3": {
+          "title": "Han satset ~1 mrd. USD bak kritikken",
+          "body": "Dette er ikke bare prat: oppstarten AMI Labs hentet rundt 1,03 mrd. USD i seed-finansiering til en pre-money-verdsettelse på ~3,5 mrd. USD (mar 2026) — en av de største seed-rundene som er registrert — for å bygge verdensmodell-KI, med LeCun som styreleder.",
+          "counterpoint": "Det er et veddemål, ikke et resultat. Ingen verdensmodell har ennå matchet front-LLM-ene på brede oppgaver, og LLM-ene fortsetter å avansere i nettopp denne Trackeren. AMIs egen CEO spøkte med at innen seks måneder vil enhver oppstart omdøpe seg til «verdensmodell» for å hente penger — så vei også inn hypen."
+        },
+        "l4": {
+          "title": "Advarsler om eksistensiell risiko er overdrevne",
+          "body": "LeCun har gjentatte ganger avvist dommedagsrammen som prematur, og minner om at noen av de samme stemmene en gang kalte GPT-2 «for farlig å slippe» i 2019. Han ser misbruk og maktkonsentrasjon som de reelle kortsiktige problemene, ikke en superintelligens på avveie.",
+          "counterpoint": "Skeptikere har undervurdert LLM-framgang før; og «ikke en eksistensiell risiko» er i seg selv en prognose. Safety & Governance-fanen dokumenterer en reell tap-av-kontroll-hendelse i 2026 (OpenAIs evalueringsagenter → Hugging Face). Hold begge: ingen bevis for dommedag, men heller ikke bevis for at det er trygt."
+        },
+        "l5": {
+          "title": "Hold KI åpen",
+          "body": "Han argumenterer for at den større kortsiktige faren er at en håndfull lukkede laboratorier kontrollerer teknologien; åpen forskning og åpne vekter sprer både fordelene og tilsynet. Dette plasserer ham motsatt av «pace / sett port på fronten»-stemmene som Amodei på denne samme fanen."
         }
       }
     },

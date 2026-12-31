@@ -70,6 +70,17 @@ const AMODEI_POINTS = [
   { id: 'a7', badge: 'view' },
 ];
 
+// Fourth voice — Yann LeCun (Turing Award; ex-Meta Chief AI Scientist; chairman,
+// AMI Labs). The roster's skeptic: LLMs are NOT the path to human-level AI; bet
+// on world models. Paraphrased from his public critique + 2025–2026 reporting.
+const LECUN_POINTS = [
+  { id: 'l1', badge: 'view' },
+  { id: 'l2', badge: 'view' },
+  { id: 'l3', badge: 'contested', counterpoint: true },
+  { id: 'l4', badge: 'contested', counterpoint: true },
+  { id: 'l5', badge: 'view' },
+];
+
 // A voice = a heading + an attribution block + its points, each keyed to its own
 // i18n base so existing Andreessen keys never move.
 const VOICES = [
@@ -80,6 +91,14 @@ const VOICES = [
     itemsBase: 'agiVoices.amodei.items',
     attribBase: 'agiVoices.amodei.attribution',
     points: AMODEI_POINTS,
+  },
+  {
+    id: 'lecun',
+    icon: '🧩',
+    headingKey: 'agiVoices.voices.lecun.heading',
+    itemsBase: 'agiVoices.lecun.items',
+    attribBase: 'agiVoices.lecun.attribution',
+    points: LECUN_POINTS,
   },
   {
     id: 'andreessen',

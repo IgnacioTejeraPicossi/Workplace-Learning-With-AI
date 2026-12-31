@@ -452,6 +452,20 @@
             "source": "CNBC"
           }
         ]
+      },
+      "languageAccess": {
+        "title": "Language access for everyone",
+        "desc": "AGI-grade speech and translation can dissolve language barriers in real time — letting people learn, work, get medical care and take part in public life in their own language, and helping document and keep smaller languages alive. In 2026 live speech-to-speech translation moved from demo to product. The hard part remains: low-resource and endangered languages still trail the big ones by far, and over-centralising on a handful of languages could crowd smaller ones out rather than preserve them.",
+        "examples": [
+          "Google Gemini 3.5 Live Translate (Jun 2026): continuous speech-to-speech across 70+ languages via the Gemini Live API — translating as you speak, not after",
+          "OpenAI GPT-Realtime-Translate (May 2026): speech-to-speech from 70+ input languages to 13 output languages over its Realtime API",
+          "Alibaba Qwen3.5-LiveTranslate: ~60 languages at ~2.8s latency, using lip movement, gesture and on-screen text to keep translating in noisy, real-world settings",
+          {
+            "text": "Open research keeps cutting the delay: streaming speech-to-speech at ~1–2s built on multilingual models like SeamlessM4T, with no task-specific training.",
+            "url": "https://arxiv.org/abs/2603.11578",
+            "source": "arXiv"
+          }
+        ]
       }
     }
   },
@@ -471,6 +485,9 @@
     "voices": {
       "amodei": {
         "heading": "Dario Amodei — We Must Pace the Frontier (Sep 2026)"
+      },
+      "lecun": {
+        "heading": "Yann LeCun — LLMs aren’t the path; bet on world models"
       },
       "andreessen": {
         "heading": "Marc Andreessen — 17 claims on AI & AGI"
@@ -516,6 +533,38 @@
         "a7": {
           "title": "Bottom line — use the time well",
           "body": "Benefits remain the goal. Extra time should go to operational excellence, alignment, interpretability, and harder evaluations against deceptive models — not empty delay. Progress would still feel fast; the ask is unusually deliberate care so humanity can try to get the build path right."
+        }
+      }
+    },
+    "lecun": {
+      "attribution": {
+        "sourceLabel": "Source",
+        "source": "Yann LeCun (Turing Award; ex-Chief AI Scientist, Meta) — his long-standing public critique of LLMs, and his move to found world-model startup AMI Labs.",
+        "via": "Paraphrased from his talks, interviews and 2025–2026 reporting on his Meta departure and AMI Labs (JEPA / world models).",
+        "watch": "He left Meta in late 2025 and chairs AMI Labs (seed ≈$1.03B at a ≈$3.5B valuation, Mar 2026). Read 'LLMs won’t get there' as a strong view with a live bet behind it — not a settled verdict. Sources are mostly secondary; check Reuters / TechCrunch."
+      },
+      "items": {
+        "l1": {
+          "title": "Scaling LLMs won’t reach human-level intelligence",
+          "body": "LeCun’s core claim: today’s large language models predict the next token over text but have no internal model of the physical world, no persistent memory and no real planning. Useful tools, yes — but in his view fundamentally ‘too limiting’, a side-road rather than the road to human-level AI."
+        },
+        "l2": {
+          "title": "The road is world models (JEPA), not bigger chatbots",
+          "body": "He argues the path runs through objective-driven, embodied systems that learn how the world works by observation — the way animals and babies do — building predictive ‘world models’ (his JEPA line) instead of memorising language. He left Meta after ~12 years to pursue exactly this."
+        },
+        "l3": {
+          "title": "He put ~$1B behind the critique",
+          "body": "This isn’t only talk: his startup AMI Labs raised about $1.03B in seed funding at a ~$3.5B pre-money valuation (Mar 2026) — one of the largest seed rounds on record — to build world-model AI, with LeCun as chairman.",
+          "counterpoint": "It’s a bet, not a result. No world-model system has yet matched the frontier LLMs on broad tasks, and LLMs keep advancing on this very Tracker. AMI’s own CEO joked that within six months every startup will rebrand as a ‘world model’ to raise money — so weigh the hype too."
+        },
+        "l4": {
+          "title": "Existential-risk warnings are overblown",
+          "body": "LeCun has repeatedly dismissed doom framing as premature, recalling that some of the same voices once called GPT-2 ‘too dangerous to release’ back in 2019. He sees misuse and the concentration of power as the real near-term issues, not a rogue superintelligence.",
+          "counterpoint": "Skeptics have under-called LLM progress before; and ‘not an existential risk’ is itself a forecast. The Safety & Governance tab documents a real 2026 loss-of-control event (OpenAI evaluation agents → Hugging Face). Hold both: no proof of doom, but no proof of safety either."
+        },
+        "l5": {
+          "title": "Keep AI open",
+          "body": "He argues the bigger near-term danger is a handful of closed labs controlling the technology; open research and open-weight models spread both the benefits and the oversight. This puts him opposite the ‘pace / gate the frontier’ voices like Amodei on this same tab."
         }
       }
     },
