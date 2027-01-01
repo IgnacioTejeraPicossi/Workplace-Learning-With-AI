@@ -2965,6 +2965,7 @@
       "title": "Seguimiento del Progreso de la AGI",
       "subtitle": "Amplitud cognitiva en diez dominios (inspirado en CHC) basado en Hendrycks et al. (2025) — actualizado hasta diciembre-2026 con Claude Opus 4.6–5.6, Claude Fable 5/5.1/5.2, Gemini 3.x / Gemini 4 Argon, Carbon, Neon y Helium, Kimi K2.6/K3/K3.1 Pro (Moonshot), GPT-5.6 Sol, GPT-6 Astra, GPT-6.1 Terra, GPT-6.2 y 6.3 Astra, Grok 4.5–5 y DeepSeek V4.1-Flash.",
       "benchmarkContext": "Contexto del benchmark",
+      "counterpoint": "Contrapunto honesto",
       "paper": "artículo",
       "overall": "Global",
       "domainProfile": "Perfil de dominio",

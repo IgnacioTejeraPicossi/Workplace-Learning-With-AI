@@ -23,6 +23,10 @@ class AGIItem(BaseModel):
     total: int = Field(..., ge=0, le=100)
     created_at: Optional[datetime] = None
     notes: Optional[str] = None
+    # Optional honest counterpoint — rendered as a highlighted callout under the
+    # notes. Use it when a vendor's headline claims ("beats everyone") outrun the
+    # independent evidence, so the UI shows the caveat, not just the benchmark note.
+    counterpoint: Optional[str] = None
 
 # Curated AGI progress data — scores on 0-10 scale per domain, total = sum (0-100).
 # Domains (Hendrycks et al. 2025, CHC-inspired):
@@ -257,6 +261,7 @@ DEFAULT_DATA: List[AGIItem] = [
         scores={"K":9,"RW":9,"M":10,"R":9,"WM":10,"MS":0,"MR":9,"V":8,"A":7,"S":9},
         total=80,
         notes="SpaceXAI (xAI), public beta opened 31 Dec 2026 — the frontier model Musk first floated as \"Grok 4.8\", then shipped/renamed Grok 5 (reported ~1.8T params). KEY honest finding: its INDEPENDENT Artificial Analysis Intelligence Index is ~60 (up sharply from Grok 4.7's ~46), which ranks it roughly 4th and still BELOW Claude Opus 5.6 (~65). xAI's own launch table claims wins over public models on SpaceX/Tesla engineering evals (e.g. 94.8% on a SpaceX guidance-navigation-control eval) and strong agentic terminal benchmarks (Terminal-Bench-Science ~79%, Terminal-Bench 4.1 ~68%) — but these are COMPANY-REPORTED and not independently verified; an independent review has Grok 5 TRAILING Opus 5.6 on HLE-Diamond (60.2% vs 75.9%). Strengths are agentic coding + a 500K context (WM); text+image, with multimodal breadth weaker than the Gemini/Opus leaders. Pricing ~$2/$6 per M tokens (doubles past 256K), beta-gated access. CHC-breadth total 80 sits below the Dec leaders (Opus 5.6 84, GPT-6.3 Astra / Gemini Helium 82) and the tracker tip Gemini 4 Carbon (85): a genuine new frontier entrant, but independent benchmarks do not (yet) put it ahead of them. MS (persistent long-term memory) remains 0.",
+        counterpoint="A TV segment reported Grok 5 'surpassing' the top models — but those headline wins (SpaceX/Tesla engineering, agentic terminal tests) come from xAI's OWN launch table and are not independently verified. The independent Artificial Analysis Intelligence Index (~60) still places Grok 5 BELOW Claude Opus 5.6 (~65), GPT-6.3 Astra and Gemini 4 Carbon, and an independent review has it trailing Opus 5.6 on HLE-Diamond (60.2% vs 75.9%). So: a real leap over Grok 4.7 and a strong agentic/coding model, but treat 'beats everyone' as vendor marketing until third parties confirm it.",
     ),
 ]
 

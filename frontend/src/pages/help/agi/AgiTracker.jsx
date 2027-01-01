@@ -92,6 +92,14 @@ export default function AgiTracker() {
                 {latest.notes}
               </div>
             )}
+            {latest.counterpoint && (
+              <div style={{ marginTop: 10, padding: '10px 12px', background: '#fffbeb', border: '1px solid #fde68a', borderLeft: '4px solid #f59e0b', borderRadius: 8, fontSize: 13, color: '#334155', lineHeight: 1.5 }}>
+                <span style={{ fontWeight: 600, color: '#92400e' }}>
+                  ⚖️ {t('help.agiProgress.counterpoint', { defaultValue: 'Honest counterpoint' })}:{' '}
+                </span>
+                {latest.counterpoint}
+              </div>
+            )}
           </div>
         </div>
       )}
