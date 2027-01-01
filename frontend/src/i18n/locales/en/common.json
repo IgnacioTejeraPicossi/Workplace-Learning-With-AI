@@ -2445,7 +2445,7 @@
     },
     "agiProgress": {
       "title": "AGI Progress Tracker",
-      "subtitle": "Cognitive breadth across ten domains (CHC-inspired) based on Hendrycks et al. (2025) — updated through december-2026 with Claude Opus 4.6–5.6, Claude Fable 5/5.1/5.2, Gemini 3.x / Gemini 4 Argon, Carbon, Neon & Helium, Kimi K2.6/K3/K3.1 Pro (Moonshot), GPT-5.6 Sol, GPT-6 Astra, GPT-6.1 Terra, GPT-6.2 & 6.3 Astra, Grok 4.5–4.7 and DeepSeek V4.1-Flash.",
+      "subtitle": "Cognitive breadth across ten domains (CHC-inspired) based on Hendrycks et al. (2025) — updated through december-2026 with Claude Opus 4.6–5.6, Claude Fable 5/5.1/5.2, Gemini 3.x / Gemini 4 Argon, Carbon, Neon & Helium, Kimi K2.6/K3/K3.1 Pro (Moonshot), GPT-5.6 Sol, GPT-6 Astra, GPT-6.1 Terra, GPT-6.2 & 6.3 Astra, Grok 4.5–5 and DeepSeek V4.1-Flash.",
       "benchmarkContext": "Benchmark context",
       "paper": "paper",
       "loading": "Loading AGI progress…",

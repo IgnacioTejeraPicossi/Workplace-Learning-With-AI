@@ -230,7 +230,10 @@ DEFAULT_DATA: List[AGIItem] = [
     # on this multimodal CHC-breadth scale — they advance the reasoning index and
     # cost/throughput, a DIFFERENT axis the tracker weights V+A equally against.
     # Carbon remains the tracker tip. Scores stay neutral (reasoning-index leader
-    # ≠ breadth leader). Grok 4.8 skipped (limited beta, unconfirmed at launch).
+    # ≠ breadth leader). Grok 5 (the model Musk first floated as "Grok 4.8") is now
+    # ADDED below: its 31 Dec 2026 public beta has an independent AA index (~60), so
+    # unlike the Sep skip it is no longer unverifiable — but that index still places
+    # it BELOW Opus 5.6, and its headline "beats everyone" numbers are xAI's own.
     AGIItem(
         model="Claude Opus 5.6", year=2026, month=12,
         scores={"K":10,"RW":10,"M":10,"R":10,"WM":10,"MS":0,"MR":9,"V":9,"A":9,"S":7},
@@ -248,6 +251,12 @@ DEFAULT_DATA: List[AGIItem] = [
         scores={"K":10,"RW":10,"M":10,"R":9,"WM":9,"MS":0,"MR":8,"V":9,"A":8,"S":9},
         total=82,
         notes="Google DeepMind, 18 Dec 2026 — a cost-efficient, high-throughput model built for high-volume workloads and parallel subagents, NOT a replacement for the Gemini 4 Carbon flagship. In Google's own tests it scored ~55 at xhigh on Artificial Analysis's Intelligence Index v5.1 (ahead of its Gemini Hydrogen sibling, Claude Sonnet 5.5 and GPT-6.1 Terra, but below Carbon/Neon) at ~37% lower cost per benchmark task. Fully multimodal with Google's vision strength and high Speed (S); CHC-breadth total 82 sits below Neon (83) and Carbon (85). Early/limited independent data — scores here are directional (same caveat as other fast workhorse tiers). MS remains 0.",
+    ),
+    AGIItem(
+        model="Grok 5", year=2026, month=12,
+        scores={"K":9,"RW":9,"M":10,"R":9,"WM":10,"MS":0,"MR":9,"V":8,"A":7,"S":9},
+        total=80,
+        notes="SpaceXAI (xAI), public beta opened 31 Dec 2026 — the frontier model Musk first floated as \"Grok 4.8\", then shipped/renamed Grok 5 (reported ~1.8T params). KEY honest finding: its INDEPENDENT Artificial Analysis Intelligence Index is ~60 (up sharply from Grok 4.7's ~46), which ranks it roughly 4th and still BELOW Claude Opus 5.6 (~65). xAI's own launch table claims wins over public models on SpaceX/Tesla engineering evals (e.g. 94.8% on a SpaceX guidance-navigation-control eval) and strong agentic terminal benchmarks (Terminal-Bench-Science ~79%, Terminal-Bench 4.1 ~68%) — but these are COMPANY-REPORTED and not independently verified; an independent review has Grok 5 TRAILING Opus 5.6 on HLE-Diamond (60.2% vs 75.9%). Strengths are agentic coding + a 500K context (WM); text+image, with multimodal breadth weaker than the Gemini/Opus leaders. Pricing ~$2/$6 per M tokens (doubles past 256K), beta-gated access. CHC-breadth total 80 sits below the Dec leaders (Opus 5.6 84, GPT-6.3 Astra / Gemini Helium 82) and the tracker tip Gemini 4 Carbon (85): a genuine new frontier entrant, but independent benchmarks do not (yet) put it ahead of them. MS (persistent long-term memory) remains 0.",
     ),
 ]
 

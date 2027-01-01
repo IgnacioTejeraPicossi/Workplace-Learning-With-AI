@@ -75,6 +75,20 @@ def test_december_2026_refresh_present():
     assert by_name["Claude Opus 5.6"].total >= by_name["Claude Opus 5.5"].total
 
 
+def test_grok5_present_and_neutral():
+    """Grok 5 (public beta 31 Dec 2026) is tracked, placed ABOVE its own Grok 4.7
+    predecessor, but neutrally BELOW the Dec index leaders and the Carbon tip — its
+    independent AA index (~60) trails them and the 'beats everyone' claims are xAI's."""
+    by_name = {it.model: it for it in DEFAULT_DATA}
+    assert "Grok 5" in by_name, "missing Grok 5"
+    g5 = by_name["Grok 5"]
+    assert g5.year == 2026 and g5.month == 12
+    assert g5.total > by_name["Grok 4.7"].total, "Grok 5 should improve on Grok 4.7"
+    assert g5.total < by_name["Claude Opus 5.6"].total, "Grok 5 below Opus 5.6 (independent index)"
+    assert g5.total <= by_name["Gemini 4 Carbon"].total, "Grok 5 must not exceed the Carbon tip"
+    assert g5.scores["MS"] == 0  # persistent memory still 0 for all LLMs
+
+
 
 @pytest.mark.asyncio
 async def test_progress_endpoint_returns_seed():
