@@ -2643,6 +2643,8 @@ _HELP_DOCS = [
     "docs/enterprise-architecture-help.md",
     "docs/agentic-rag-help.md",
     "docs/presentation-agent-help.md",
+    "docs/learning-repo-help.md",
+    "docs/learning-document-help.md",
 ]
 _HELP_INDEX_CACHE = {}  # lang -> list[{"doc","heading","text"}]
 

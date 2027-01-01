@@ -103,6 +103,11 @@ def test_coverage_audit_2027_modules_are_grounded():
     assert _run(appmod.help_search(q="enterprise architecture capabilities applications impact heatmap", lang="en", k=3))["results"]
     assert _run(appmod.help_search(q="agentic rag grounded answers citations embeddings", lang="en", k=3))["results"]
     assert _run(appmod.help_search(q="presentation agent script demo audience Q&A slides", lang="en", k=3))["results"]
+    # Learning companions of the Repo/Document analyzers.
+    for doc in ("docs/learning-repo-help.md", "docs/learning-document-help.md"):
+        assert doc in appmod._HELP_DOCS, f"{doc} not registered in _HELP_DOCS"
+    assert _run(appmod.help_search(q="learning repository study module generate quiz progress", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="learning document library saved analyses search filter", lang="en", k=3))["results"]
 
 
 def test_coverage_audit_2027_docs_are_localized_es_no():
@@ -110,7 +115,8 @@ def test_coverage_audit_2027_docs_are_localized_es_no():
     import os
     for base in ("knowledge-map-help", "learning-modules-help", "agentops-studio-help",
                  "ai-productivity-agent-help", "enterprise-architecture-help",
-                 "agentic-rag-help", "presentation-agent-help"):
+                 "agentic-rag-help", "presentation-agent-help",
+                 "learning-repo-help", "learning-document-help"):
         for lang in ("es", "no"):
             assert os.path.isfile(f"docs/{base}.{lang}.md"), f"missing docs/{base}.{lang}.md"
     # A Spanish and a Norwegian query both return grounded excerpts.
