@@ -2634,6 +2634,15 @@ _HELP_DOCS = [
     "docs/heretic-help.md",
     "docs/security-center-help.md",
     "docs/prompt-managers-help.md",
+    # Module knowledge added 2027-01-01 (Nora knowledge-coverage audit): docs for
+    # the modules Nora's wlwai_knowledge tool couldn't previously ground answers on.
+    "docs/knowledge-map-help.md",
+    "docs/learning-modules-help.md",
+    "docs/agentops-studio-help.md",
+    "docs/ai-productivity-agent-help.md",
+    "docs/enterprise-architecture-help.md",
+    "docs/agentic-rag-help.md",
+    "docs/presentation-agent-help.md",
 ]
 _HELP_INDEX_CACHE = {}  # lang -> list[{"doc","heading","text"}]
 

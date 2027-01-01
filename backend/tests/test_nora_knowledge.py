@@ -80,6 +80,44 @@ def test_remaining_modules_are_grounded():
     assert _run(appmod.help_search(q="prompt manager edit test agent prompts", lang="en", k=3))["results"]
 
 
+def test_coverage_audit_2027_modules_are_grounded():
+    """2027-01-01 Nora knowledge-coverage audit: the previously-uncovered modules
+    (Knowledge Map, Learning Modules, AgentOps Studio, AI Productivity Agent,
+    Enterprise Architecture, Agentic RAG, Presentation Agent) now have docs in the
+    corpus and return grounded excerpts for a natural question about each."""
+    for doc in (
+        "docs/knowledge-map-help.md",
+        "docs/learning-modules-help.md",
+        "docs/agentops-studio-help.md",
+        "docs/ai-productivity-agent-help.md",
+        "docs/enterprise-architecture-help.md",
+        "docs/agentic-rag-help.md",
+        "docs/presentation-agent-help.md",
+    ):
+        assert doc in appmod._HELP_DOCS, f"{doc} not registered in _HELP_DOCS"
+    # Each returns grounded excerpts for a natural question about it.
+    assert _run(appmod.help_search(q="knowledge map mastery clusters learning paths", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="micro-lessons simulations career coach certifications", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="agentops studio agent catalog flow playbook", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="productivity agent research brief dispatch Jira tasks", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="enterprise architecture capabilities applications impact heatmap", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="agentic rag grounded answers citations embeddings", lang="en", k=3))["results"]
+    assert _run(appmod.help_search(q="presentation agent script demo audience Q&A slides", lang="en", k=3))["results"]
+
+
+def test_coverage_audit_2027_docs_are_localized_es_no():
+    """The es/no translations of the 2027 coverage-audit help docs exist and are searchable."""
+    import os
+    for base in ("knowledge-map-help", "learning-modules-help", "agentops-studio-help",
+                 "ai-productivity-agent-help", "enterprise-architecture-help",
+                 "agentic-rag-help", "presentation-agent-help"):
+        for lang in ("es", "no"):
+            assert os.path.isfile(f"docs/{base}.{lang}.md"), f"missing docs/{base}.{lang}.md"
+    # A Spanish and a Norwegian query both return grounded excerpts.
+    assert _run(appmod.help_search(q="mapa del conocimiento dominio rutas de aprendizaje", lang="es", k=3))["results"]
+    assert _run(appmod.help_search(q="kunnskapskart mestring klynger læringsstier", lang="no", k=3))["results"]
+
+
 def test_new_help_docs_are_localized_es_no():
     """The es/no translations of the new help docs resolve and are searchable."""
     import os
