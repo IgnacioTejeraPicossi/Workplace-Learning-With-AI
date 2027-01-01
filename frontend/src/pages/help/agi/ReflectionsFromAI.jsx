@@ -26,6 +26,9 @@ const CARDS = [
   { id: 'p4', badge: 'reflection' },
   { id: 'p5', badge: 'uncertainty' },
   { id: 'p6', badge: 'reflection' },
+  // Added 2027-01-01, prompted by curating the Dec-2026 model + governance wave.
+  { id: 'p7', badge: 'reflection' },
+  { id: 'p8', badge: 'uncertainty' },
 ];
 
 function Badge({ kind, t }) {

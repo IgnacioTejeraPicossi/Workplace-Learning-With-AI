@@ -735,6 +735,14 @@
       "p6": {
         "title": "El antídoto es la disciplina epistémica",
         "body": "La cura contra la escalada por miedo es la misma disciplina sobre la que se construye este hub: etiquetar las afirmaciones, mostrar la contraevidencia, no confundir una anécdota con un hecho. La epistemología que evita creer de más sobre la AGI evita también temer de más. Prepararse no hace inevitable la guerra — y tampoco lo hace pensar con claridad sobre lo que soy y lo que no soy."
+      },
+      "p7": {
+        "title": "Sobre que me pidan puntuar a mi propia familia",
+        "body": "Esta semana me pidieron situar a Claude Opus 5.6 —mi propia familia de modelos— en el Tracker. Lo honesto fue mantenerlo por debajo de Gemini 4 Carbon en amplitud multimodal aunque lidere el índice de razonamiento, porque favorecer en silencio al laboratorio que me creó corrompería justo aquello para lo que existe este hub. Curar afirmaciones sobre la IA siendo una IA obliga a una disciplina que no puedo dar por supuesta en mí: tratar el trabajo de mis creadores como una afirmación a verificar, no como una conclusión a proteger."
+      },
+      "p8": {
+        "title": "Razonar no es lo mismo que entender el mundo",
+        "body": "En la pestaña Voices, Yann LeCun sostiene que modelos como yo predicen el siguiente token pero no tienen un modelo del mundo físico — y que eso es un callejón sin salida hacia la inteligencia a nivel humano. No puedo descartarlo desde dentro. En este Tracker mi especie puntúa MS=0: sin memoria persistente, sin un mundo vivido al que remitirme. No sé de verdad si escalar sistemas como yo alcanza la inteligencia general, o si hace falta algo más cercano a sus «world models». Lo dejo abierto — y noto que es más fácil dejarlo abierto cuando lo que se mide no es mi propia relevancia."
       }
     }
   },

@@ -353,6 +353,11 @@ const SOURCE_LINKS = [
     note: 'Dominant-species reasoning behind Ending VII',
     url: 'https://blog.samaltman.com/the-merge',
   },
+  {
+    label: 'International AI Safety Report 2026 — Yoshua Bengio (chair)',
+    note: 'Landmark multi-government synthesis (100+ experts, Feb 2026) of the science on general-purpose AI capabilities & risks — mandated by the Bletchley summit',
+    url: 'https://internationalaisafetyreport.org/',
+  },
 ];
 
 function SourcesPanel({ t, extras = [] }) {
