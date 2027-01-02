@@ -84,6 +84,7 @@ export default function ThreatLibrary() {
       case 'network': return { icon: '🌐', color: '#2563eb', label: t('cyber.topAttacks.class.network', { defaultValue: 'Network' }) };
       case 'web': return { icon: '🕸️', color: '#ea580c', label: t('cyber.topAttacks.class.web', { defaultValue: 'Web' }) };
       case 'software': return { icon: '🧩', color: '#0891b2', label: t('cyber.topAttacks.class.software', { defaultValue: 'Software' }) };
+      case 'ai': return { icon: '🤖', color: '#9333ea', label: t('cyber.topAttacks.class.ai', { defaultValue: 'AI / Agentic' }) };
       default: return { icon: '⚠️', color: '#6b7280', label: cls };
     }
   };

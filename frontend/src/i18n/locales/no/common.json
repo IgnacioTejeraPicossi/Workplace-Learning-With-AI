@@ -4215,7 +4215,8 @@
         "malware": "Skadevare",
         "network": "Nettverk",
         "web": "Web",
-        "software": "Programvare"
+        "software": "Programvare",
+        "ai": "KI / Agentisk"
       },
       "data": {
         "A1": {

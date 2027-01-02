@@ -3056,7 +3056,8 @@
         "malware": "Malware",
         "network": "Network",
         "web": "Web",
-        "software": "Software"
+        "software": "Software",
+        "ai": "AI / Agentic"
       }
     }
   },

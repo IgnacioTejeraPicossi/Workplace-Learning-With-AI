@@ -116,6 +116,14 @@ _ATTACK_SRC = {
     "infographic": "Cyber Security News",
 }
 
+# ARTEX attribution — FBI FLASH + Microsoft defender guidance (Nov 2026). Paraphrased,
+# never invented; the knowledge article (kb-009) carries the fuller source list.
+_ARTEX_SRC = {
+    "name": "FBI FLASH-20261113-001 · Microsoft Security",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+    "infographic": "FBI / Microsoft / CrowdStrike",
+}
+
 _TOP_ATTACKS = [
     TopAttack(
         id="A1", rank=1, name="Phishing", attack_class="social",
@@ -268,6 +276,25 @@ _TOP_ATTACKS = [
         ],
         related_threats=[], related_controls=[],
         year=2026, source=_ATTACK_SRC,
+    ),
+    TopAttack(
+        id="A9", rank=9, name="ARTEX (Agentic-AI attack framework)", attack_class="ai",
+        one_liner="An open-source agentic-AI pentest framework that threat actors weaponize to automate intrusions from reconnaissance to privileged access at machine speed.",
+        how_it_works=[
+            "Operators point the AI agent at a target; it runs on the attacker's own infrastructure",
+            "It autonomously enumerates the external attack surface and finds weaknesses",
+            "It chains exploits and deploys malware (e.g. a remote-access trojan) to gain a foothold",
+            "It escalates to privileged access at machine speed — some intrusions in under 3 hours",
+        ],
+        cia_impact={"C": 9, "I": 7, "A": 6}, severity=SeverityLevel.CRITICAL,
+        defenses=[
+            "Shrink & inventory the external attack surface; restrict admin/cloud/backup interfaces to trusted networks",
+            "Rate-limit high-impact APIs; return generic errors (no stack traces/SQL/paths to anonymous users)",
+            "Least privilege + protect credentials and app secrets; alert on anomalous app-only activity",
+            "Detect on behavior (rapid request bursts, machine-speed stage progression) and auto-contain with EDR/XDR",
+        ],
+        related_threats=[], related_controls=["NIST-CSF:ID.AM-1", "NIST-CSF:PR.PS-1", "NIST-CSF:DE.AE-2"],
+        year=2026, source=_ARTEX_SRC,
     ),
 ]
 
@@ -1814,6 +1841,94 @@ Supply chain attacks target the trust relationships between organizations and th
 - Monitor for unexpected dependency changes
 - Alert on new maintainers of critical packages
 - Use tools like Socket.dev for behavior analysis of packages
+"""),
+    KnowledgeArticle(
+        id="kb-009", title="ARTEX: Defending Against Agentic-AI Attacks",
+        category="threats", difficulty="advanced", reading_minutes=7,
+        summary="ARTEX is an agentic-AI offensive framework that threat actors weaponize to automate intrusions from reconnaissance to privileged access at machine speed. What it is, and how to defend.",
+        tags=["artex", "agentic-ai", "ai-threats", "fbi-flash", "defense", "attack-surface"],
+        content="""# ARTEX — Defending Against Agentic-AI Attacks
+
+> **Context:** The FBI issued a FLASH advisory (FLASH-20261113-001, November 2026) warning
+> that multiple threat actors have weaponized **ARTEX**, an open-source **agentic-AI
+> offensive-security framework**, since at least **August 2026**. Microsoft, CrowdStrike,
+> Sophos and Illumio have published defender guidance. This article paraphrases that public
+> reporting; see the sources at the end. (Grounded, not invented — same discipline as the
+> rest of this module.)
+
+## What ARTEX is (and is NOT)
+
+- ARTEX is an **offensive-security / AI pentest framework**, **not a malware family**. The
+  AI agent runs on the **attacker's own infrastructure** and drives the intrusion.
+- It **delivers** malware (e.g. remote-access trojans) *during* an attack, but the platform
+  itself is the operator, not the payload.
+- A developer (handle "Autumn-27") released it on GitHub in **July 2026**; the original repo
+  went private on **8 Oct 2026**, but **forks, backups and rebranded/commercial variants**
+  (e.g. "ARTEX Pro") remain in circulation.
+
+## Why it matters: machine-speed attacks vs. human-speed defense
+
+ARTEX **automates the full kill chain** — reconnaissance → exploitation → malware delivery →
+privilege escalation. The FBI notes some intrusions went from **initial targeting to
+privileged access in under three hours**. State-sponsored and financially motivated actors
+have integrated it, and targets span **financial services, healthcare, government,
+technology, defense, semiconductor and media** (e.g. a healthcare provider named ARTEX in a
+December 2026 incident).
+
+**Key honest point (per Microsoft): ARTEX does NOT introduce new attack techniques.** It
+executes *known* techniques faster and more relentlessly. That is good news for defenders —
+the proven fundamentals still work; they just have to be **automated**, because you cannot
+out-type a machine.
+
+## How it attacks
+
+1. Operators point the AI agent at a target (it runs on their own infrastructure).
+2. It autonomously **enumerates the external attack surface** and finds weaknesses.
+3. It **chains exploits and deploys malware** (e.g. a RAT) to gain a foothold.
+4. It **escalates to privileged access** at machine speed, faster than human responders.
+
+## How to defend
+
+### 1. Shrink and inventory your external attack surface *now* (FBI top recommendation)
+- Inventory everything internet-facing; **restrict cloud-admin, Kudu/SCM, hypervisor and
+  backup interfaces to trusted networks only**.
+- Close exposure **before** automated scanning finds it — the window is hours, not weeks.
+
+### 2. Harden applications against automated probing
+- **Rate-limit high-impact APIs** to slow machine-speed request bursts.
+- **Stop returning stack traces, SQL errors, internal paths and framework details** to
+  unauthenticated users — those feed the agent's reconnaissance.
+
+### 3. Protect identity, credentials and secrets
+- Enforce **least privilege** on multi-tenant app permissions and consent grants.
+- Protect **credentials and application secrets**; rotate and vault them.
+- **Monitor for credential additions, privilege assignments and anomalous app-only activity.**
+
+### 4. Detect on behavior, not just signatures
+- The FBI's IP/domain indicators are **historical** — corroborate before blocking.
+- More durable signals (per Microsoft) are **behavioral**: rapid bursts of varied requests
+  and **machine-speed progression between stages**.
+- Deploy **decoys / honeytokens** (e.g. Sentinel Deception) for early warning.
+
+### 5. Contain at machine speed
+- You cannot match an AI agent manually — use **automated containment** (EDR/XDR
+  auto-isolation, conditional-access revocation) so response happens in seconds.
+- **Preserve evidence first** (Entra sign-in/audit logs, Purview Audit, SIEM, Graph
+  telemetry) *without* delaying urgent containment.
+
+### 6. Validate continuously
+- Run **regular red-team exercises** to complement vulnerability scanning — test whether your
+  detection and auto-containment actually fire under machine-speed pressure.
+
+## One-line takeaway
+ARTEX weaponizes *known* techniques at machine speed. Defense = **reduce exposure, harden
+APIs, protect credentials, detect on behavior, and automate containment** — the fundamentals,
+applied fast.
+
+## Sources
+- FBI FLASH-20261113-001 (Nov 2026) — as reported by BleepingComputer and SafeBreach
+- Microsoft Security Blog: "What defenders need to know about ARTEX" (25 Nov 2026)
+- CrowdStrike, Sophos, Illumio, Cyderes — "What is ARTEX" explainers
 """),
 ]
 
