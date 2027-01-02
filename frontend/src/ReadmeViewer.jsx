@@ -12,25 +12,74 @@ const UI = {
     hide: '⇤ Hide sections', show: '⇥ Show sections', sections: 'Sections',
     loading: 'Loading README…', copyLink: 'Copy link to section',
     fallback: 'This document is not translated yet — showing the English version.',
-    noMatch: (q) => <>❕ No sections match <strong>&quot;{q}&quot;</strong>. Try a broader query, e.g. a single keyword.</>,
+    noMatch: (q) => <>❕ No sections match <strong>&quot;{q}&quot;</strong> in this document. Try a broader query, e.g. a single keyword.</>,
     found: (m, s) => <>🔍 Found <strong>{m}</strong> match{m !== 1 ? 'es' : ''} across <strong>{s}</strong> section{s !== 1 ? 's' : ''}. Whole sections shown so you can read them in context.</>,
+    searchingOthers: 'Searching the other documents…',
+    foundInOthers: 'Found in other documents — click to open:',
   },
   no: {
     title: 'README-visning', search: 'Søk i overskrifter eller tekst…', clear: 'Tøm søk',
     hide: '⇤ Skjul seksjoner', show: '⇥ Vis seksjoner', sections: 'Seksjoner',
     loading: 'Laster README…', copyLink: 'Kopier lenke til seksjonen',
     fallback: 'Dette dokumentet er ikke oversatt ennå — viser den engelske versjonen.',
-    noMatch: (q) => <>❕ Ingen seksjoner samsvarer med <strong>&quot;{q}&quot;</strong>. Prøv et bredere søk, f.eks. ett nøkkelord.</>,
+    noMatch: (q) => <>❕ Ingen seksjoner samsvarer med <strong>&quot;{q}&quot;</strong> i dette dokumentet. Prøv et bredere søk, f.eks. ett nøkkelord.</>,
     found: (m, s) => <>🔍 Fant <strong>{m}</strong> treff i <strong>{s}</strong> seksjon{s !== 1 ? 'er' : ''}. Hele seksjoner vises så du kan lese dem i kontekst.</>,
+    searchingOthers: 'Søker i de andre dokumentene…',
+    foundInOthers: 'Funnet i andre dokumenter — klikk for å åpne:',
   },
   es: {
     title: 'Visor de README', search: 'Buscar en títulos o texto…', clear: 'Limpiar búsqueda',
     hide: '⇤ Ocultar secciones', show: '⇥ Mostrar secciones', sections: 'Secciones',
     loading: 'Cargando README…', copyLink: 'Copiar enlace a la sección',
     fallback: 'Este documento aún no está traducido — mostrando la versión en inglés.',
-    noMatch: (q) => <>❕ Ninguna sección coincide con <strong>&quot;{q}&quot;</strong>. Prueba una búsqueda más amplia, p. ej. una sola palabra.</>,
+    noMatch: (q) => <>❕ Ninguna sección coincide con <strong>&quot;{q}&quot;</strong> en este documento. Prueba una búsqueda más amplia, p. ej. una sola palabra.</>,
     found: (m, s) => <>🔍 {m} coincidencia{m !== 1 ? 's' : ''} en <strong>{s}</strong> sección{s !== 1 ? 'es' : ''}. Se muestran secciones completas para leerlas en contexto.</>,
+    searchingOthers: 'Buscando en los demás documentos…',
+    foundInOthers: 'Encontrado en otros documentos — haz clic para abrir:',
   },
+};
+
+// Single source of truth for the document picker AND the cross-document search.
+// Keep in sync if you add a help doc to the viewer.
+const DOC_OPTIONS = [
+  'README.md',
+  'docs/andres-robot-help.md',
+  'docs/ai-bots-help.md',
+  'docs/tavus-bot-help.md',
+  'docs/nora-api-due-diligence.md',
+  'docs/self-sim-reality-help.md',
+  'docs/red-cross-qa-help.md',
+  'docs/enonic-red-cross-help.md',
+  'docs/cybersecurity-help.md',
+  'docs/api-config-help.md',
+  'docs/ai-study-buddy.md',
+  'docs/language-agents-help.md',
+  'docs/agi-hub-help.md',
+  'docs/heretic-help.md',
+  'docs/security-center-help.md',
+  'docs/prompt-managers-help.md',
+  'docs/architecture.md',
+  'docs/deployment.md',
+  'docs/n8n.md',
+  'docs/agents.md',
+  'docs/admin-dev.md',
+];
+
+// Fetch a doc's markdown for the cross-document search, memoized in a caller-owned
+// cache keyed by `${path}|${lang}`. Module-level (stable) so it needn't be an
+// effect dependency. README.md uses /api/readme; docs/* use /api/docs/read.
+const fetchDocMarkdown = async (path, lng, cache) => {
+  const key = `${path}|${lng}`;
+  if (cache[key] != null) return cache[key];
+  try {
+    const res = path.startsWith('docs/')
+      ? await fetch(`/api/docs/read?path=${encodeURIComponent(path)}&lang=${lng}`)
+      : await fetch(`/api/readme?lang=${lng}`);
+    const data = await res.json();
+    const md = (data && data.markdown) || '';
+    cache[key] = md;
+    return md;
+  } catch { cache[key] = ''; return ''; }
 };
 
 /**
@@ -283,6 +332,41 @@ export default function ReadmeViewer() {
     if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [debouncedQuery, visible, docPath]);
 
+  // ── Cross-document search ──────────────────────────────────────────────────
+  // When the current document has NO match for the query, scan the OTHER docs in
+  // the picker and suggest where the term actually lives (e.g. "ARTEX" → the
+  // Cybersecurity help doc). Keeps the viewer's per-doc model but removes the
+  // "it's not indexed" dead-end. Fetches are cached and only fire on 0 matches.
+  const [crossHits, setCrossHits] = useState([]);       // [{ path, count }]
+  const [crossSearching, setCrossSearching] = useState(false);
+  const docCacheRef = useRef({});                        // `${path}|${lang}` -> markdown
+
+  useEffect(() => {
+    const q = debouncedQuery.trim().toLowerCase();
+    // Only look elsewhere when the current doc yields nothing for a real query.
+    if (!q || q.length < 2 || matchingSectionCount > 0) {
+      setCrossHits([]); setCrossSearching(false);
+      return;
+    }
+    let cancelled = false;
+    setCrossSearching(true);
+    (async () => {
+      const others = DOC_OPTIONS.filter(p => p !== docPath);
+      const hits = [];
+      await Promise.all(others.map(async (p) => {
+        const md = await fetchDocMarkdown(p, lang, docCacheRef.current);
+        const count = md ? (md.toLowerCase().split(q).length - 1) : 0;
+        if (count > 0) hits.push({ path: p, count });
+      }));
+      if (!cancelled) {
+        hits.sort((a, b) => b.count - a.count);
+        setCrossHits(hits);
+        setCrossSearching(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [debouncedQuery, matchingSectionCount, docPath, lang]);
+
   const highlight = (s) => {
     if (!debouncedQuery.trim()) return s || '';
     const esc = debouncedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -434,27 +518,7 @@ export default function ReadmeViewer() {
         </div>
         <select value={docPath} onChange={(e) => setDocPath(e.target.value)}
                 style={{ padding: '10px 12px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
-          <option value="README.md">README.md</option>
-          <option value="docs/andres-robot-help.md">docs/andres-robot-help.md</option>
-          <option value="docs/ai-bots-help.md">docs/ai-bots-help.md</option>
-          <option value="docs/tavus-bot-help.md">docs/tavus-bot-help.md</option>
-          <option value="docs/nora-api-due-diligence.md">docs/nora-api-due-diligence.md</option>
-          <option value="docs/self-sim-reality-help.md">docs/self-sim-reality-help.md</option>
-          <option value="docs/red-cross-qa-help.md">docs/red-cross-qa-help.md</option>
-          <option value="docs/enonic-red-cross-help.md">docs/enonic-red-cross-help.md</option>
-          <option value="docs/cybersecurity-help.md">docs/cybersecurity-help.md</option>
-          <option value="docs/api-config-help.md">docs/api-config-help.md</option>
-          <option value="docs/ai-study-buddy.md">docs/ai-study-buddy.md</option>
-          <option value="docs/language-agents-help.md">docs/language-agents-help.md</option>
-          <option value="docs/agi-hub-help.md">docs/agi-hub-help.md</option>
-          <option value="docs/heretic-help.md">docs/heretic-help.md</option>
-          <option value="docs/security-center-help.md">docs/security-center-help.md</option>
-          <option value="docs/prompt-managers-help.md">docs/prompt-managers-help.md</option>
-          <option value="docs/architecture.md">docs/architecture.md</option>
-          <option value="docs/deployment.md">docs/deployment.md</option>
-          <option value="docs/n8n.md">docs/n8n.md</option>
-          <option value="docs/agents.md">docs/agents.md</option>
-          <option value="docs/admin-dev.md">docs/admin-dev.md</option>
+          {DOC_OPTIONS.map(p => <option key={p} value={p}>{p}</option>)}
         </select>
         <button onClick={() => setShowToc(t => !t)} style={btnStyle} title={ui.sections}>
           {showToc ? ui.hide : ui.show}
@@ -480,6 +544,37 @@ export default function ReadmeViewer() {
           color:  matchingSectionCount === 0 ? '#92400e' : '#1e40af',
         }}>
           {matchingSectionCount === 0 ? ui.noMatch(debouncedQuery) : ui.found(totalMatches, matchingSectionCount)}
+
+          {/* Cross-document suggestions (only when the current doc has no match) */}
+          {matchingSectionCount === 0 && crossSearching && (
+            <div style={{ marginTop: 8, fontSize: 12.5, color: '#92400e', fontStyle: 'italic' }}>
+              ⏳ {ui.searchingOthers}
+            </div>
+          )}
+          {matchingSectionCount === 0 && !crossSearching && crossHits.length > 0 && (
+            <div style={{ marginTop: 10 }}>
+              <div style={{ fontSize: 12.5, fontWeight: 700, marginBottom: 6 }}>{ui.foundInOthers}</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {crossHits.map(h => (
+                  <button
+                    key={h.path}
+                    onClick={() => setDocPath(h.path)}  /* keep the query so it highlights in the new doc */
+                    style={{
+                      border: '1px solid #fcd34d', background: '#fff', borderRadius: 6,
+                      padding: '5px 10px', cursor: 'pointer', fontSize: 12, color: '#92400e',
+                      display: 'inline-flex', alignItems: 'center', gap: 6,
+                    }}
+                  >
+                    📄 {h.path}
+                    <span style={{
+                      fontSize: 10, background: '#f59e0b', color: '#fff',
+                      padding: '1px 6px', borderRadius: 999, fontWeight: 700,
+                    }}>{h.count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
