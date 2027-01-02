@@ -72,6 +72,46 @@ offline; the live panel uses the shared web-search service. Market figures vary 
 source — they're labelled as such and should be checked against major financial data
 providers before you rely on them.
 
+## 🤖 ARTEX — agentic-AI attacks (Threat Library + Knowledge)
+
+Added January 2027 after the **FBI FLASH advisory (FLASH-20261113-001, Nov 2026)** warned
+that threat actors have weaponized **ARTEX**. It appears in two places: a **Top Cyber
+Attacks** card (class *AI / Agentic*, severity Critical) in the **Threat Library**, and a
+full **Knowledge** article, *"ARTEX: Defending Against Agentic-AI Attacks"* (category
+*threats*). Content is paraphrased and source-credited (FBI, Microsoft, CrowdStrike, Sophos,
+Illumio).
+
+**What ARTEX is:** an open-source **agentic-AI offensive / pentest framework** — *not* a
+malware family. The AI agent runs on the attacker's own infrastructure and drives the
+intrusion, **delivering** malware (e.g. a remote-access trojan) along the way. It automates
+the full kill chain — reconnaissance → exploitation → privilege escalation — at **machine
+speed**, with some intrusions reaching privileged access in **under three hours**. It has
+been weaponized since ~August 2026 against finance, healthcare, government, technology and
+defense targets.
+
+**Key honest point (Microsoft):** ARTEX introduces **no new attack techniques** — it runs
+*known* ones faster and more relentlessly. So the fundamentals still work; they just have to
+be **automated**, because you can't out-type a machine.
+
+**How to defend (what the module recommends):**
+
+- **Shrink and inventory the external attack surface now** (the FBI's top recommendation);
+  restrict admin / cloud / backup interfaces to trusted networks.
+- **Rate-limit high-impact APIs** and **return generic errors** — no stack traces, SQL
+  errors or internal paths to unauthenticated users (they feed the agent's recon).
+- **Least privilege + protect credentials and app secrets**; alert on credential additions
+  and anomalous app-only activity.
+- **Detect on behavior, not just signatures** — rapid bursts of varied requests and
+  machine-speed progression between stages; use decoys / honeytokens for early warning (the
+  FBI's IP/domain indicators are historical — corroborate before blocking).
+- **Contain at machine speed** with automated EDR/XDR isolation, preserving evidence first.
+- **Run regular red-team exercises** to test that detection and auto-containment actually
+  fire under machine-speed pressure.
+
+**One-line takeaway:** ARTEX weaponizes *known* techniques at machine speed — defense =
+reduce exposure, harden APIs, protect credentials, detect on behavior, and automate
+containment.
+
 ## Asking the AI Study Companion
 
 You can also ask the app's help assistant (AI Study Companion) questions like

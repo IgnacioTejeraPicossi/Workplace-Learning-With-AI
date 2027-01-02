@@ -70,6 +70,46 @@ Hva fanen dekker:
 frakoblet; live-panelet bruker den delte web-søk-tjenesten. Markedstall varierer etter kilde
 — de er merket som sådan og bør sjekkes mot store finansdataleverandører før du stoler på dem.
 
+## 🤖 ARTEX — agentiske KI-angrep (Threat Library + Knowledge)
+
+Lagt til i januar 2027 etter at **FBIs FLASH-varsel (FLASH-20261113-001, nov. 2026)** advarte
+om at trusselaktører har våpengjort **ARTEX**. Det vises to steder: et **Top Cyber
+Attacks**-kort (klasse *KI / Agentisk*, alvorlighet Kritisk) i **Threat Library**, og en full
+**Knowledge**-artikkel, *"ARTEX: Defending Against Agentic-AI Attacks"* (kategori *threats*).
+Innholdet er omskrevet og kildekreditert (FBI, Microsoft, CrowdStrike, Sophos, Illumio).
+
+**Hva ARTEX er:** et åpen kildekode **offensivt / pentest-rammeverk for agentisk KI** — *ikke*
+en skadevarefamilie. KI-agenten kjører på angriperens egen infrastruktur og styrer
+innbruddet, og **leverer** skadevare (f.eks. en fjerntilgangs-trojaner) underveis. Den
+automatiserer hele angrepskjeden — rekognosering → utnyttelse → privilegieeskalering — i
+**maskinfart**, med noen innbrudd som når privilegert tilgang på **under tre timer**.
+Våpengjort siden ~august 2026 mot mål innen finans, helse, offentlig sektor, teknologi og
+forsvar.
+
+**Viktig ærlig poeng (Microsoft):** ARTEX introduserer **ingen nye angrepsteknikker** — den
+kjører *kjente* teknikker raskere og mer utrettelig. Så grunnprinsippene virker fortsatt; de
+må bare **automatiseres**, for du kan ikke skrive raskere enn en maskin.
+
+**Hvordan forsvare seg (det modulen anbefaler):**
+
+- **Krymp og kartlegg den eksterne angrepsflaten nå** (FBIs viktigste anbefaling); begrens
+  admin- / sky- / backup-grensesnitt til klarerte nettverk.
+- **Ratebegrens API-er med stor påvirkning** og **returner generiske feil** — ingen stack
+  traces, SQL-feil eller interne stier til uautentiserte brukere (de mater agentens
+  rekognosering).
+- **Minste privilegium + beskytt legitimasjon og applikasjonshemmeligheter**; varsle om
+  legitimasjonstillegg og unormal app-only-aktivitet.
+- **Oppdag på atferd, ikke bare signaturer** — raske byger av varierte forespørsler og
+  progresjon mellom faser i maskinfart; bruk lokkemidler / honeytokens for tidlig varsling
+  (FBIs IP-/domeneindikatorer er historiske — bekreft før du blokkerer).
+- **Inneslutt i maskinfart** med automatisk EDR/XDR-isolering, og bevar bevis først.
+- **Kjør jevnlige red-team-øvelser** for å teste at deteksjon og automatisk inneslutning
+  faktisk utløses under maskinfart-press.
+
+**Oppsummering på én linje:** ARTEX våpengjør *kjente* teknikker i maskinfart — forsvar =
+reduser eksponering, herd API-er, beskytt legitimasjon, oppdag på atferd, og automatiser
+inneslutning.
+
 ## Spørre AI Study Companion
 
 Du kan også spørre appens hjelpeassistent (AI Study Companion) om ting som «hva er

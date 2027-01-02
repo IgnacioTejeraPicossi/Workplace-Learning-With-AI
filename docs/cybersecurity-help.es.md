@@ -72,6 +72,49 @@ sin conexión; el panel en vivo usa el servicio compartido de búsqueda web. Las
 mercado varían según la fuente — están etiquetadas como tales y conviene contrastarlas con
 proveedores de datos financieros antes de fiarse.
 
+## 🤖 ARTEX — ataques de IA agéntica (Threat Library + Knowledge)
+
+Añadido en enero de 2027 tras el **aviso FLASH del FBI (FLASH-20261113-001, nov-2026)** que
+alertó de que actores maliciosos han *weaponizado* **ARTEX**. Aparece en dos sitios: una
+tarjeta de **Top Cyber Attacks** (clase *IA / Agéntica*, severidad Crítica) en la **Threat
+Library**, y un artículo completo de **Knowledge**, *"ARTEX: Defending Against Agentic-AI
+Attacks"* (categoría *threats*). El contenido está parafraseado y con fuentes citadas (FBI,
+Microsoft, CrowdStrike, Sophos, Illumio).
+
+**Qué es ARTEX:** un **framework ofensivo / de pentest de IA agéntica** de código abierto —
+*no* una familia de malware. El agente de IA corre en la infraestructura del propio atacante
+y dirige la intrusión, **entregando** malware (p. ej. un troyano de acceso remoto) por el
+camino. Automatiza toda la cadena de ataque — reconocimiento → explotación → escalada de
+privilegios — a **velocidad de máquina**, con algunas intrusiones llegando a acceso
+privilegiado en **menos de tres horas**. Weaponizado desde ~agosto de 2026 contra objetivos
+de finanzas, sanidad, gobierno, tecnología y defensa.
+
+**Punto honesto clave (Microsoft):** ARTEX **no introduce técnicas nuevas** — ejecuta las
+*conocidas* más rápido y sin descanso. Así que los fundamentos siguen valiendo; solo hay que
+**automatizarlos**, porque no puedes teclear más rápido que una máquina.
+
+**Cómo defenderse (lo que recomienda el módulo):**
+
+- **Reducir e inventariar la superficie de ataque externa ya** (la principal recomendación
+  del FBI); restringir interfaces de admin / cloud / backup a redes de confianza.
+- **Limitar la tasa (rate-limit) de APIs de alto impacto** y **devolver errores genéricos** —
+  sin stack traces, errores SQL ni rutas internas a usuarios no autenticados (alimentan el
+  reconocimiento del agente).
+- **Mínimo privilegio + proteger credenciales y secretos de aplicación**; alertar sobre
+  adiciones de credenciales y actividad app-only anómala.
+- **Detectar por comportamiento, no solo por firmas** — ráfagas rápidas de peticiones
+  variadas y progresión entre fases a velocidad de máquina; usar señuelos / honeytokens para
+  alerta temprana (los indicadores de IP/dominio del FBI son históricos — corrobóralos antes
+  de bloquear).
+- **Contener a velocidad de máquina** con aislamiento automático EDR/XDR, preservando primero
+  la evidencia.
+- **Ejecutar ejercicios de red-team periódicos** para comprobar que la detección y la
+  contención automática realmente se disparan bajo presión a velocidad de máquina.
+
+**Resumen en una línea:** ARTEX *weaponiza* técnicas *conocidas* a velocidad de máquina —
+defensa = reducir exposición, endurecer APIs, proteger credenciales, detectar por
+comportamiento y automatizar la contención.
+
 ## Preguntar al AI Study Companion
 
 También puedes preguntar al asistente de ayuda de la app (AI Study Companion) cosas como
